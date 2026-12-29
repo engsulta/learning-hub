@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-tone="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+@@meta@@
+<title>@@title@@</title>
+<style>
+@@css@@
+</style></head>
+<body id="top">
+<header><a class="home" href="@@home@@">← Learning hub</a><div class="tools"><button id="theme" type="button">Light</button><button id="print" type="button">Print</button></div></header>
+<main><article><div class="hero"><div class="lead"><b>@@topic@@</b>@@pills@@</div><h1>@@title@@</h1><p>@@summary@@</p></div><dl>@@facts@@</dl></article>
+<nav aria-label="Lesson sections"><div>@@nav@@</div></nav>
+@@body@@
+<footer><a href="#top">Back to top ↑</a></footer></main>
+<script>
+const root=document.documentElement,$$=(s,r=document)=>[...r.querySelectorAll(s)],theme=document.getElementById('theme');
+const store={get(){try{return localStorage.getItem('tone')}catch{}},set(v){try{localStorage.setItem('tone',v)}catch{}}};
+function tone(v){root.dataset.tone=v;theme.textContent=v==='dark'?'Light':'Dark'}
+tone((new URLSearchParams(location.search).get('tone')||store.get())==='light'?'light':'dark');
+theme.onclick=()=>{const v=root.dataset.tone==='dark'?'light':'dark';tone(v);store.set(v)};
+document.getElementById('print').onclick=()=>print();
+// Inside the hub the outer page owns the theme and the way back.
+if(window.parent!==window){
+ root.classList.add('framed');
+ addEventListener('message',e=>{if(e.source===window.parent&&(e.data?.tone==='light'||e.data?.tone==='dark'))tone(e.data.tone)});
+}
+const links=$$('nav a');
+function track(){const seen=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();links.forEach(a=>a.classList.toggle('on',a===seen))}
+addEventListener('scroll',track,{passive:true});addEventListener('resize',track);addEventListener('load',track);track();
+$$('.copy').forEach(b=>b.onclick=async()=>{
+ const code=b.parentNode.nextElementSibling;
+ try{await navigator.clipboard.writeText(code.textContent);b.textContent='Copied'}
+ catch{getSelection().selectAllChildren(code);b.textContent='Selected'}
+ setTimeout(()=>b.textContent='Copy',1800)});
+$$('.steps').forEach(fig=>{
+ const notes=$$('.stepper li',fig),[prev,next]=$$('.stepper button',fig);let now=1;
+ function go(n){now=n;
+  notes.forEach((li,i)=>li.classList.toggle('on',i+1===n));
+  $$('[data-step]',fig).forEach(el=>el.classList.toggle('off',+el.dataset.step>n));
+  $$('[data-only]',fig).forEach(el=>el.classList.toggle('off',+el.dataset.only!==n));
+  prev.disabled=n===1;next.textContent=n===notes.length?'Replay':'Next →'}
+ prev.onclick=()=>go(now-1);next.onclick=()=>go(now===notes.length?1:now+1);
+ addEventListener('beforeprint',()=>go(notes.length));
+ fig.classList.add('live');go(1)});
+addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true));
+</script></body></html>

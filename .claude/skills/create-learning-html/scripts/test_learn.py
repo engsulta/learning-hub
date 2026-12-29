@@ -1,0 +1,118 @@
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import learn
+from diagrams import KINDS
+
+LESSON = '''# Title & more
+Summary: A **short** idea.
+Source: [Docs](https://example.com)
+Kind: note
+Learned: 2026-01-02
+
+## The big idea
+```flow
+T | why
+One | a
+Two | b
+```
+## How it works
+```layers
+T | why
+Top | a
+Bottom | b
+```
+## Check yourself
+```quiz
+Q1 | A1
+Q2 | A2
+Q3 | A3
+```
+## Keep this
+| A | B |
+| --- | --- |
+| `x \\| y` | 2 |
+'''
+
+
+class Case(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        root = Path(self.tmp.name).resolve()
+        (root / 'topics.json').write_text('[{"id":"git","title":"Git","about":""}]')
+        self.addCleanup(setattr, learn, 'REPO', learn.REPO)
+        learn.REPO = root
+
+    def lesson(self, text=LESSON, topic='git', slug='one'):
+        folder = learn.REPO / topic / slug
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / 'lesson.md').write_text(text)
+        return folder / 'lesson.md'
+
+    def fails(self, text, message):
+        with self.assertRaisesRegex(ValueError, message):
+            learn.render(self.lesson(text))
+
+    def test_render(self):
+        page = learn.render(self.lesson())
+        self.assertIn('<title>Title &amp; more</title>', page)
+        self.assertIn('content="A short idea."', page)
+        self.assertIn('<code>x | y</code>', page)
+        self.assertNotIn('@@', page)
+
+    def test_raw_html_is_escaped(self):
+        page = learn.render(self.lesson(LESSON.replace('## Keep this', '## Keep this\n<script>bad()</script>')))
+        self.assertIn('&lt;script&gt;bad()', page)
+
+    def test_structure_errors(self):
+        self.fails(LESSON.replace('Kind: note', 'Kind: blog'), 'Kind must be')
+        self.fails(LESSON.replace('## Keep this', '## Other'), 'Unknown section')
+        self.fails(LESSON.replace('Q3 | A3\n', ''), 'three questions')
+        self.fails(LESSON + 'ghp_' + 'a' * 36, 'secret')
+
+    def test_any_html_in_any_folder(self):
+        self.lesson()
+        self.lesson(topic='new-topic/deep', slug='two')
+        for name, text in {'git/hand.html': '<title>Mine</title><p></script>', 'git/app/index.html': '<title>App</title>',
+                           'git/app/more.html': '', 'git/app/img/a.js': '1', '.hidden/x.html': '', 'loose.html': '<title>Loose</title>'}.items():
+            path = learn.REPO / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text)
+        (learn.REPO / 'empty').mkdir()
+        (learn.REPO / 'empty/.gitkeep').touch()
+        learn.publish()
+        folders, pages = learn.scan()
+        self.assertEqual([f['id'] for f in folders], ['git', 'empty', 'git/app', 'new-topic', 'new-topic/deep'])
+        self.assertEqual({p['id']: p['folder'] for p in pages},
+                         {'git/one': 'git', 'new-topic/deep/two': 'new-topic/deep', 'git/hand.html': 'git',
+                          'git/app/index.html': 'git/app', 'git/app/more.html': 'git/app', 'loose.html': ''})
+        self.assertIn('href="../../../index.html"', (learn.REPO / 'new-topic/deep/two/index.html').read_text())
+        site = learn.REPO / '_site'
+        self.assertTrue((site / 'index.html').exists() and (site / 'git/app/img/a.js').exists())
+        self.assertFalse(list(site.rglob('*.md')) + list(site.rglob('.*')))
+
+    def test_drawing(self):
+        def draw(inner, steps=''):
+            return KINDS['drawing'](['T | why', *steps.splitlines(), f'<svg viewBox="0 0 400 200">{inner}</svg>'], 'd1')
+        page = draw('<path class="line arrow" d="M0 0H9" data-step="2"/>', 'step | a\nstep | b')
+        self.assertIn('marker-end="url(#d1)"', page)
+        for bad, message in (('<script/>', 'not supported'), ('<rect onclick="x"/>', 'not supported'), ('<rect class="red"/>', 'Unknown'),
+                             ('<text x="390" y="50">A long label at the edge</text>', 'outside'), ('<rect data-step="1"/>', 'no matching')):
+            with self.assertRaisesRegex(ValueError, message):
+                draw(bad)
+
+    def test_every_diagram(self):
+        samples = {'timeline': 'T | w\n1 | a\n2 | b', 'compare': 'T | w\nA | 1 | 2\n* B | 3', 'decision': 'T | w\nWhy?\nA | 1\nB | 2',
+                   'tree': 'T | w\nroot\n  a | n\n    b\n  c', 'cycle': 'T | w\na\n* b\nc', 'sequence': 'T | w\nA | B | hi\nB | A | < ok'}
+        for name, text in samples.items():
+            page = KINDS[name](text.splitlines(), 'd1')
+            for tag in ('ul', 'li', 'ol', 'div', 'svg'):
+                self.assertEqual(page.count(f'<{tag}>') + page.count(f'<{tag} '), page.count(f'</{tag}>'), name)
+
+
+if __name__ == '__main__':
+    unittest.main()
