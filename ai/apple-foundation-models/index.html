@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" data-tone="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="learning-title" content="Apple Foundation Models: start on the phone, move up only when you must">
+<meta name="learning-summary" content="Your iOS app can use a language model that is already on the phone, with no API key and no bill. Let it understand language, let your own code do the facts, and move to a cloud model only when a test proves you need one.">
+<meta name="learning-kind" content="Today I learned">
+<meta name="learning-learned" content="2026-12-29">
+<meta name="learning-level" content="Intermediate">
+<meta name="learning-tags" content="foundation models, on-device ai, private cloud compute, tool calling, swift, ios 27">
+<meta name="learning-series" content="">
+<meta name="learning-part" content="">
+<meta name="learning-minutes" content="10">
+<title>Apple Foundation Models: start on the phone, move up only when you must</title>
+<style>
+:root{--bg:#f4f6f2;--paper:#fff;--ink:#172a23;--soft:#50655b;--rule:#d6e0d9;--a:#126b49;--tint:#e1f3e8;--note:#fff2da;--warm:#834409;--blue:#3559ad;--sky:#e8eefb;--hero:#123d32;color-scheme:light}
+:root[data-tone=dark]{--bg:#0e1411;--paper:#171f1b;--ink:#e7eee9;--soft:#aab8b0;--rule:#303d36;--a:#56d99f;--tint:#1b3529;--note:#3a2e1c;--warm:#ffda99;--blue:#9bbaff;--sky:#1f2a40;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:74px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:break-word}
+h1,h2,h3{line-height:1.15;letter-spacing:-.03em;font-family:"Avenir Next",system-ui,sans-serif;text-wrap:balance}
+a{color:var(--a);text-underline-offset:3px}
+button{font:inherit;font-weight:600;cursor:pointer;background:none;color:inherit;border:1px solid var(--rule);border-radius:8px;padding:7px 13px}
+button:hover:enabled{background:var(--tint);color:var(--a)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hero{background:var(--hero);color:#fff;padding:30px 34px;position:relative;isolation:isolate}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 106% -20%,transparent 0 15px,#88dbaf22 16px 17px);-webkit-mask-image:linear-gradient(95deg,transparent 55%,#000);mask-image:linear-gradient(95deg,transparent 55%,#000)}
+.hero h1{font-size:clamp(30px,5vw,46px);max-width:800px;margin:18px 0 12px}
+.hero p{margin:0;max-width:62ch;color:#e3f3eb;font-size:18px}
+main,header,nav>div{max-width:1010px;margin:auto;padding:0 28px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:22px;font-size:13px}
+header a{font-weight:650;text-decoration:none}
+.tools{display:flex;gap:8px}
+article{border:1px solid var(--rule);border-radius:18px;background:var(--paper);overflow:hidden}
+.lead{display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-size:13px;font-weight:600;color:#c7e9d8}
+.lead b{margin-right:auto}
+.lead span{border:1px solid #63917e;border-radius:22px;padding:4px 11px;background:#1a493b}
+dl{display:grid;grid-template-columns:110px 1fr;gap:0 18px;padding:8px 34px;margin:0;font-size:15px}
+dt,dd{padding:11px 0;margin:0;border-bottom:1px solid var(--rule)}dt{color:var(--soft);font-weight:600}
+dt:last-of-type,dd:last-of-type{border:0}
+dd em{font-style:normal;font-size:13px;background:var(--tint);color:var(--a);border-radius:20px;padding:3px 10px;margin-right:4px;white-space:nowrap}
+nav{position:sticky;top:0;background:var(--bg);z-index:2;margin-top:14px;border-bottom:1px solid var(--rule)}
+nav>div{display:flex;gap:2px;padding:9px 0;overflow-x:auto;font-size:14px}
+nav a{flex:none;color:inherit;text-decoration:none;font-weight:600;border-radius:8px;padding:6px 12px}
+nav a:hover,nav a.on{background:var(--tint);color:var(--a)}
+section{padding:30px 0 34px}section+section{border-top:1px solid var(--rule)}
+h2{display:flex;align-items:center;gap:13px;font-size:clamp(23px,3vw,29px);margin:0 0 20px}
+h2 span{flex:none;border-radius:50%;background:var(--ink);color:var(--bg);font:600 16px system-ui;width:32px;height:32px;display:grid;place-items:center;letter-spacing:0}
+h3{margin:34px 0 10px;font-size:20px}h3 a{color:inherit;text-decoration:none}h3 a:hover{color:var(--a)}
+p,section>ul,section>ol{max-width:72ch}li+li{margin-top:6px}
+aside{background:var(--note);color:var(--warm);border-left:4px solid currentColor;padding:14px 20px;margin:20px 0;border-radius:0 10px 10px 0;max-width:78ch}
+.table{overflow:auto;border:1px solid var(--rule);border-radius:12px;background:var(--paper);margin:20px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}
+th,td{padding:11px 15px;vertical-align:top;min-width:110px}td{border-top:1px solid var(--rule)}
+th{background:var(--tint);color:var(--a)}td:first-child{font-weight:600}
+code{font:.88em/1.55 ui-monospace,Menlo,monospace;background:var(--tint);color:var(--a);padding:2px 5px;border-radius:4px}
+.snippet{background:#13241e;color:#daf4e5;border-radius:13px;overflow:hidden;margin:20px 0}
+.snippet>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 10px 8px 18px;color:#a8e7c6;border-bottom:1px solid #385347;font-size:13px}
+.copy{border-color:#486657;padding:4px 10px}
+pre{overflow:auto;padding:16px 18px;margin:0}pre code{font-size:13.5px;color:inherit;background:none;padding:0}
+pre i{font-style:normal}pre .c{color:#8fb09f}pre .s{color:#ffd79a}pre .n{color:#ffb3a0}pre .k{color:#8fc7ff}
+.shot{margin:22px 0;text-align:center}.shot img{max-width:100%;max-height:560px;border-radius:12px;border:1px solid var(--rule)}
+
+figcaption{color:var(--soft);font-size:15px;max-width:70ch;margin:16px auto 0;text-align:center}
+.diagram{margin:22px 0;padding:20px 22px;border:1px solid var(--rule);border-radius:14px;background:var(--paper)}
+.kicker{color:var(--soft);font-weight:650;font-size:14px;margin-bottom:14px}
+.diagram ol,.diagram ul{list-style:none;margin:0;padding:0}.diagram li+li{margin-top:0}
+.chain{display:flex;gap:32px}
+.chain li{position:relative;flex:1 1 0;min-width:0;display:grid;align-content:center;gap:4px;text-align:center;padding:13px 10px;font-size:14px;line-height:1.45;border:1px solid var(--rule);border-radius:10px}
+.chain span,.layers span,.timeline span,.tree span{color:var(--soft)}
+.chain li:not(:last-child):after{content:"→";position:absolute;left:100%;top:50%;width:32px;transform:translateY(-50%);color:var(--a);font-size:18px}
+.chain.tall{flex-direction:column;gap:28px;max-width:520px;margin:auto}
+.chain.tall li:not(:last-child):after{content:"↓";left:0;width:100%;top:100%;transform:none;height:28px}
+.chain .key,.layers .key,.tree .key,.compare .key{border-color:var(--a);background:var(--tint)}
+.layers ol{display:grid;gap:6px;max-width:680px;margin:auto}
+.layers li{display:grid;grid-template-columns:minmax(110px,1fr) 2fr;gap:16px;padding:13px 18px;border:1px solid var(--rule);border-radius:9px;font-size:15px}
+.timeline ol{max-width:680px;margin:auto}
+.timeline li{position:relative;display:grid;grid-template-columns:minmax(90px,1fr) 3fr;gap:38px;padding:0 0 20px;font-size:15px}
+.timeline li:last-child{padding:0}.timeline b{text-align:right}
+.timeline li:before{content:"";position:absolute;left:calc((100% - 38px)/4 + 14px);top:7px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--a);z-index:1}
+.timeline li:not(:last-child):after{content:"";position:absolute;left:calc((100% - 38px)/4 + 18px);top:14px;bottom:-7px;width:2px;background:var(--rule)}
+.timeline .key:before{background:var(--a)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.cols>div{border:1px solid var(--rule);border-radius:11px;padding:15px 18px;font-size:15px}
+.cols ul{margin-top:8px}.cols li{padding:7px 0;border-top:1px solid var(--rule)}
+.question{width:fit-content;margin:auto;font-weight:650;border-radius:10px;background:var(--tint);padding:10px 22px;text-align:center;position:relative}
+.question:after{content:"";position:absolute;left:50%;top:100%;height:20px;border-left:2px solid var(--rule)}
+.diagram .branches{display:flex;margin-top:38px}
+.branches li{position:relative;flex:1 1 0;min-width:0;padding:0 8px;text-align:center;font-size:14px;display:grid;gap:7px;align-content:start}
+.branches li:before,.branches li:after{content:"";position:absolute;top:-18px;width:50%;height:15px;border-top:2px solid var(--rule)}
+.branches li:before{left:0;border-right:2px solid var(--rule)}.branches li:after{right:0}
+.branches li:first-child:before{border-top-color:transparent}.branches li:last-child:after{display:none}
+.branches b{color:var(--a)}.branches span{padding:10px;border:1px solid var(--rule);border-radius:9px}
+.branches .key span{border-color:var(--a);background:var(--tint)}
+.tree ul ul{margin-left:19px;border-left:2px solid var(--rule);padding-left:20px}
+.tree li>div{display:inline-flex;flex-wrap:wrap;gap:3px 12px;border:1px solid var(--rule);border-radius:8px;padding:6px 13px;margin:4px 0;font-size:15px}
+
+.scroll{overflow-x:auto}
+.art svg{display:block;width:100%;height:auto;margin:auto;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.art svg text{fill:var(--ink);font-size:15px;text-anchor:middle}
+.art svg .strong{font-size:16px;font-weight:650}.art svg .sub{font-size:13px;fill:var(--soft)}
+.art svg .mono{font:13px ui-monospace,Menlo,monospace}.art svg .msg{font-size:13.5px}
+.art svg text.start{text-anchor:start}.art svg text.end{text-anchor:end}
+.art svg text.accent{fill:var(--a)}.art svg text.warm{fill:var(--warm)}.art svg text.blue{fill:var(--blue)}
+.art .box{fill:var(--bg);stroke:var(--soft);stroke-width:1.4}
+.art .box.accent{fill:var(--tint);stroke:var(--a)}.art .box.warm{fill:var(--note);stroke:var(--warm)}.art .box.blue{fill:var(--sky);stroke:var(--blue)}
+.art .box.ghost{fill:none;stroke-dasharray:6 5}.art .box.solid{fill:var(--a);stroke:var(--a)}
+.art svg text.solid{fill:var(--paper)}
+.art .line{fill:none;stroke:var(--soft);stroke-width:2}
+.art .line.accent{stroke:var(--a)}.art .line.warm{stroke:var(--warm)}.art .line.blue{stroke:var(--blue)}
+.art .dashed{stroke-dasharray:6 5}.art .life{stroke:var(--rule);stroke-width:2}
+.art .dot{fill:var(--a)}.art .dot.warm{fill:var(--warm)}.art .dot.blue{fill:var(--blue)}
+.art .head{fill:var(--soft);fill:context-stroke}
+.art [data-step],.art [data-only]{transition:opacity .3s}.art .off{opacity:0;visibility:hidden}
+.stepper{display:flex;align-items:center;gap:14px;margin-top:16px;padding-top:16px;border-top:1px solid var(--rule)}
+.stepper ol{flex:1}.stepper li{text-align:center}.stepper li b{color:var(--a)}
+.stepper button{flex:none}.stepper button:disabled{opacity:.35;cursor:default}
+.live .stepper li:not(.on){display:none}.steps:not(.live) .stepper button{display:none}
+
+.quiz{display:grid;gap:10px;max-width:780px}
+details{border:1px solid var(--rule);border-radius:12px;background:var(--paper)}
+summary{cursor:pointer;font-weight:600;padding:14px 18px;list-style:none;display:flex;gap:16px;justify-content:space-between}
+summary::-webkit-details-marker{display:none}summary:after{content:"Show";color:var(--a);font-size:14px;flex:none}
+details[open] summary:after{content:"Hide"}details p{margin:0;padding:0 18px 16px;color:var(--soft)}
+footer{padding:20px 0 50px;color:var(--soft);border-top:1px solid var(--rule);font-size:14px}
+
+.framed header{display:none}.framed main{padding-top:20px}
+@media(max-width:760px){
+.chain{flex-direction:column;gap:28px}.chain li:not(:last-child):after{content:"↓";left:0;width:100%;top:100%;transform:none;height:28px}
+.diagram .branches{flex-direction:column;gap:14px;margin-top:20px}.branches li:before,.branches li:after,.question:after{display:none}
+.branches li{border:1px solid var(--rule);border-radius:9px;padding:10px}.branches span{border:0;padding:0}
+}
+@media(max-width:620px){
+main,header{padding-inline:14px}.hero{padding:22px}.hero p{font-size:16px}
+dl{display:block;padding:10px 22px}dt{border:0;padding-bottom:0}dd{padding-top:2px}
+.diagram{padding:16px 14px}.layers li,.timeline li{grid-template-columns:1fr;gap:2px}
+.timeline li{padding-left:26px}.timeline li:last-child{padding-left:26px}.timeline b{text-align:left}.timeline li:before{left:0}.timeline li:not(:last-child):after{left:4px}
+.tree ul ul{margin-left:8px;padding-left:12px}.stepper{flex-wrap:wrap;justify-content:space-between}.stepper ol{order:-1;flex:0 0 100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{header,nav,.copy,.stepper button{display:none!important}.live .stepper li{display:list-item!important}article,.diagram,.snippet,tr,details{break-inside:avoid}h2,h3{break-after:avoid}pre{white-space:pre-wrap}.hero,.snippet{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+</style></head>
+<body id="top">
+<header><a class="home" href="../../index.html">← Learning hub</a><div class="tools"><button id="theme" type="button">Light</button><button id="print" type="button">Print</button></div></header>
+<main><article><div class="hero"><div class="lead"><b>AI</b><span>Today I learned</span><span>Intermediate</span><span>10 min read</span></div><h1>Apple Foundation Models: start on the phone, move up only when you must</h1><p>Your iOS app can use a language model that is already on the phone, with no API key and no bill. Let it understand language, let your own code do the facts, and move to a cloud model only when a test proves you need one.</p></div><dl><dt>Source</dt><dd>My study notes, checked against <a href="https://developer.apple.com/videos/play/wwdc2026/241/" target="_blank" rel="noopener noreferrer">WWDC26: What&#x27;s new in Foundation Models</a>, <a href="https://developer.apple.com/videos/play/wwdc2026/319/" target="_blank" rel="noopener noreferrer">WWDC26: Private Cloud Compute</a> and Apple&#x27;s documentation</dd><dt>Learned</dt><dd>29 December 2026</dd><dt>Tags</dt><dd><em>foundation models</em> <em>on-device ai</em> <em>private cloud compute</em> <em>tool calling</em> <em>swift</em> <em>ios 27</em></dd></dl></article>
+<nav aria-label="Lesson sections"><div><a href="#idea">Idea</a><a href="#how">How</a><a href="#practice">Practice</a><a href="#watch">Watch out</a><a href="#check">Check</a><a href="#keep">Keep</a></div></nav>
+<section id="idea"><h2><span>1</span>The big idea</h2><p>Adding AI to an app used to mean a server, an API key and a bill that grows with every user. Apple&#x27;s <code>FoundationModels</code> framework removes all three for many features, because the model already sits on the phone.</p><p>Think of who you ask for help. A quick question goes to the colleague beside you: instant and free. A hard one goes to a specialist in another building. For something rare, you hire a consultant who sends an invoice. You don&#x27;t start with the consultant.</p><figure class="diagram art steps"><div class="kicker">Three places your request can go</div><div class="scroll" tabindex="0"><svg viewBox="0 0 780 300" role="img" aria-label="Three places your request can go. On the phone. Works offline, no request limit, no cost. Best for short, clear jobs. Apple's cloud, called Private Cloud Compute (PCC). Reasons better and reads more, but needs a network and has a daily limit. An outside provider such as Claude or Gemini. Strongest choice for the hardest work, and you pay for every request." style="min-width:560px"><defs><marker id="d1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs>
+  <rect class="box" x="24" y="40" width="190" height="220" rx="24" /><text class="strong" x="119" y="72">iPhone</text>
+  <rect class="box" x="44" y="92" width="150" height="44" rx="9" /><text x="119" y="119">Your app</text>
+  <path class="line accent arrow" d="M119 140V172" marker-end="url(#d1)" />
+  <rect class="box accent" x="44" y="178" width="150" height="62" rx="9" /><text class="strong" x="119" y="205">On-device</text><text class="sub" x="119" y="226">free, offline</text>
+  <g data-step="2"><path class="line blue arrow" d="M198 114H300" marker-end="url(#d1)" /><text class="sub" x="256" y="104">network</text>
+  <rect class="box blue" x="308" y="78" width="190" height="130" rx="16" /><text class="strong" x="403" y="116">Apple cloud</text><text class="sub" x="403" y="140">Private Cloud Compute</text><text class="sub" x="403" y="162">no token bill</text><text class="sub" x="403" y="184">daily limit per user</text></g>
+  <g data-step="3"><path class="line warm arrow" d="M198 124C250 270 420 282 562 200" marker-end="url(#d1)" />
+  <rect class="box warm" x="570" y="78" width="186" height="130" rx="16" /><text class="strong" x="663" y="116">Provider</text><text class="sub" x="663" y="140">Claude, Gemini, others</text><text class="sub" x="663" y="162">API key and login</text><text class="sub" x="663" y="184">you pay per token</text></g>
+</svg></div><div class="stepper"><button type="button" class="prev" aria-label="Previous step">←</button><ol aria-live="polite"><li><b>1.</b> On the phone. Works offline, no request limit, no cost. Best for short, clear jobs.</li><li><b>2.</b> Apple&#x27;s cloud, called Private Cloud Compute (PCC). Reasons better and reads more, but needs a network and has a daily limit.</li><li><b>3.</b> An outside provider such as Claude or Gemini. Strongest choice for the hardest work, and you pay for every request.</li></ol><button type="button" class="next" aria-label="Next step">Next →</button></div><figcaption>Every step to the right adds power, and also adds conditions. Start at the left.</figcaption></figure><p>The nice part: your Swift code looks nearly the same in all three cases. You change the model you pass in, not the feature.</p><p>Everything below uses one imaginary grocery app, <strong>SmartBasket</strong>. It already has a catalog, search, a cart, order history and prices.</p></section><section id="how"><h2><span>2</span>How it works</h2><h3 id="part-2"><a href="#part-2">The model turns a sentence into a Swift value</a></h3><p>A shopper types: &quot;Something for breakfast, high in protein, no dairy, under €5.&quot; Your search API can&#x27;t read that. The model&#x27;s job is only to translate it.</p><figure class="diagram flow"><div class="kicker">From words to products</div><ol class="chain"><li><b>Sentence</b><span>&quot;breakfast, no dairy, under €5&quot;</span></li><li class="key"><b>Model</b><span>Fills in the fields of a Swift struct</span></li><li><b>Struct</b><span><code>dietaryNeeds</code>, <code>maximumPrice</code>…</span></li><li><b>Your search API</b><span>Real products, real prices</span></li></ol><figcaption>The model translates. Your existing API still finds the products.</figcaption></figure><p>You describe the shape with <code>@Generable</code>, and the framework guarantees you get that shape back. This is called <strong>guided generation</strong>: no JSON parsing and no &quot;please answer in JSON&quot;.</p><h3 id="part-4"><a href="#part-4">The model can call your code</a></h3><p>A <strong>tool</strong> is a Swift function you allow the model to use. The model decides <em>when</em> to call it. Your code decides what it does, and what it refuses to do.</p><figure class="diagram art"><div class="kicker">&quot;Find the cheapest organic milk and add two&quot;</div><div class="scroll" tabindex="0"><svg role="img" aria-label="User to Model: cheapest organic milk, add two. Model to Your tool: search &quot;milk&quot;, organic only. Your tool to Search API: query. Search API to Your tool: &lt; names and live prices. Your tool to Model: &lt; 2 results. Model to User: &lt; &quot;€1.49. Add two?&quot;" viewBox="0 0 800 378" style="min-width:600px"><defs><marker id="d5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs><path class="life" d="M100 40V372"/><rect class="box accent" x="12" y="4" width="176" height="36" rx="9"/><text class="strong" x="100" y="27">User</text><path class="life" d="M300 40V372"/><rect class="box accent" x="212" y="4" width="176" height="36" rx="9"/><text class="strong" x="300" y="27">Model</text><path class="life" d="M500 40V372"/><rect class="box accent" x="412" y="4" width="176" height="36" rx="9"/><text class="strong" x="500" y="27">Your tool</text><path class="life" d="M700 40V372"/><rect class="box accent" x="612" y="4" width="176" height="36" rx="9"/><text class="strong" x="700" y="27">Search API</text><text class="msg" x="200" y="72">cheapest organic milk,</text><text class="msg" x="200" y="90">add two</text><path class="line" marker-end="url(#d5)" d="M100 101H297"/><text class="msg" x="400" y="137">search &quot;milk&quot;, organic</text><text class="msg" x="400" y="155">only</text><path class="line" marker-end="url(#d5)" d="M300 166H497"/><text class="msg" x="600" y="202">query</text><path class="line" marker-end="url(#d5)" d="M500 213H697"/><text class="msg" x="600" y="249">names and live prices</text><path class="line dashed" marker-end="url(#d5)" d="M700 260H503"/><text class="msg" x="400" y="296">2 results</text><path class="line dashed" marker-end="url(#d5)" d="M500 307H303"/><text class="msg" x="200" y="343">&quot;€1.49. Add two?&quot;</text><path class="line dashed" marker-end="url(#d5)" d="M300 354H103"/></svg></div><figcaption>The model asks, your app acts, and the user approves before the cart changes.</figcaption></figure><p>After the user says yes, normal app code calls the cart API. Useful tools here would be search, stock check, promotions, past orders and basket total. The on-device model supports tools too, so you don&#x27;t need a cloud model for this.</p><h3 id="part-6"><a href="#part-6">The difference that shapes your design: how much it can read</a></h3><p>A model reads a limited amount at once: your instructions, the conversation, tool results and its own answer together. That space is the <strong>context window</strong>, counted in <strong>tokens</strong> (pieces of words).</p><figure class="diagram art"><div class="kicker">Context window, drawn to scale</div><div class="scroll" tabindex="0"><svg viewBox="0 0 720 190" role="img" aria-label="Context window, drawn to scale" style="min-width:560px"><defs><marker id="d7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs>
+  <text class="start strong" x="30" y="34">On-device</text><rect class="box solid" x="30" y="46" width="80" height="36" rx="6" /><text class="start" x="124" y="70">about 4,000 tokens</text>
+  <text class="start strong" x="30" y="122">Apple cloud (PCC)</text><rect class="box blue" x="30" y="134" width="640" height="36" rx="6" /><text x="350" y="158">32,000 tokens</text>
+</svg></div><figcaption>On the phone, send a small summary instead of the full order history.</figcaption></figure><p>Newer hardware may differ, so read <code>contextSize</code> from the model instead of writing 4,000 in your code.</p><p>PCC also adds <strong>reasoning</strong>: the model writes private working notes before it answers. You choose light, moderate or deep. Those notes use up context space and time.</p><h3 id="part-8"><a href="#part-8">What arrived when</a></h3><figure class="diagram timeline"><div class="kicker">Two years of Foundation Models</div><ol><li><b>iOS 26</b><span>On-device model, <code>@Generable</code>, tools, streaming</span></li><li><b>iOS 26.4</b><span>Read the context size and count tokens</span></li><li class="key"><b>iOS 27</b><span>Image input, PCC, a common <code>LanguageModel</code> protocol, Dynamic Profiles, the Evaluations framework</span></li></ol><figcaption>iOS 26 gave you the phone model. iOS 27 added eyes, a cloud and other companies&#x27; models.</figcaption></figure><p><strong>Dynamic Profiles</strong> let one conversation switch model, instructions and tools, for example from reading a photo on the phone to planning in the cloud. <strong>Evaluations</strong> measures how often your feature is right. See them at <a href="https://developer.apple.com/videos/play/wwdc2026/241/?time=730" target="_blank" rel="noopener noreferrer">12:10</a> and <a href="https://developer.apple.com/videos/play/wwdc2026/241/?time=958" target="_blank" rel="noopener noreferrer">15:58</a>.</p><h3 id="part-10"><a href="#part-10">Who pays, and who is allowed</a></h3><div class="table" tabindex="0"><table><thead><tr><th></th><th>On-device</th><th>Apple cloud (PCC)</th><th>Outside provider</th></tr></thead><tbody><tr><td>Cost to you</td><td>€0</td><td>€0 if you are eligible</td><td>Per token</td></tr><tr><td>API key or login</td><td>None</td><td>None</td><td>Usually both</td></tr><tr><td>Needs a network</td><td>No</td><td>Yes</td><td>Yes</td></tr><tr><td>Limit</td><td>No request limit</td><td>Daily, per user</td><td>Set by the provider</td></tr><tr><td>Device</td><td>Apple Intelligence device</td><td>Apple Intelligence device</td><td>Any, if it goes through your server</td></tr><tr><td>Who may use it</td><td>Any app</td><td>Small developers with Apple&#x27;s approval</td><td>Anyone with an account</td></tr></tbody></table></div><p><strong>PCC has a gate.</strong> You must be in the App Store Small Business Program, have fewer than 2 million first-time downloads, and hold an entitlement (a permission Apple assigns to your account). If you outgrow it, you get <a href="https://developer.apple.com/private-cloud-compute" target="_blank" rel="noopener noreferrer">six months to move</a>. A personal project probably qualifies. A large marketplace app does not.</p><p><strong>The user&#x27;s iCloud+ plan can raise the daily limit</strong>, starting with the 27.3 releases:</p><div class="table" tabindex="0"><table><thead><tr><th>Plan</th><th>Daily allowance</th></tr></thead><tbody><tr><td>Free or 50 GB</td><td>Standard</td></tr><tr><td>200 GB</td><td>Up to 2×</td></tr><tr><td>2 TB</td><td>Up to 5×</td></tr><tr><td>6 TB</td><td>Up to 10×</td></tr><tr><td>12 TB</td><td>Up to 20×</td></tr></tbody></table></div><p>Apple publishes no exact number of requests. The increase is <a href="https://support.apple.com/en-us/127901" target="_blank" rel="noopener noreferrer">not available in the EU, UK, China, Brazil or South Korea</a> at the moment. When the limit is reached, requests fail; you never get a surprise bill.</p><p><strong>Why free matters at scale.</strong> 100,000 users × 5 requests × 30 days is 15 million requests a month. These prices are made up to show the size of the effect:</p><div class="table" tabindex="0"><table><thead><tr><th>Price per request</th><th>Per month</th></tr></thead><tbody><tr><td>On-device</td><td>€0</td></tr><tr><td>€0.0001</td><td>€1,500</td></tr><tr><td>€0.001</td><td>€15,000</td></tr><tr><td>€0.01</td><td>€150,000</td></tr></tbody></table></div></section><section id="practice"><h2><span>3</span>In practice</h2><h3 id="part-11"><a href="#part-11">Smart search in about 20 lines</a></h3><div class="snippet"><div><span>Smart search · iOS 26</span><button type="button" class="copy">Copy</button></div><pre tabindex="0"><code><i class="k">import</i> FoundationModels
+
+<i class="k">@Generable</i>
+<i class="k">struct</i> ProductSearchIntent {
+    <i class="k">@Guide</i>(description: <i class="s">&quot;Words to search the catalog for&quot;</i>)
+    <i class="k">var</i> keywords: [String]
+    <i class="k">@Guide</i>(description: <i class="s">&quot;Dietary needs the user stated, such as dairy-free&quot;</i>)
+    <i class="k">var</i> dietaryNeeds: [String]
+    <i class="k">@Guide</i>(description: <i class="s">&quot;Price limit in euros. Leave empty if the user gave none&quot;</i>)
+    <i class="k">var</i> maximumPrice: Double?
+}
+
+<i class="k">func</i> readIntent(_ text: String) <i class="k">async</i> <i class="k">throws</i> -&gt; ProductSearchIntent? {
+    <i class="k">guard</i> <i class="k">case</i> .available = SystemLanguageModel.<i class="k">default</i>.availability <i class="k">else</i> {
+        <i class="k">return</i> <i class="k">nil</i> <i class="c">// fall back to normal keyword search</i>
+    }
+    <i class="k">let</i> session = LanguageModelSession(
+        instructions: <i class="s">&quot;Extract grocery search filters. Use only what the user says.&quot;</i>
+    )
+    <i class="k">return</i> <i class="k">try</i> <i class="k">await</i> session.respond(to: text, generating: ProductSearchIntent.<i class="k">self</i>).content
+}</code></pre></div><p>Tested on a Mac with the on-device model: for &quot;breakfast, high in protein, no dairy, under €5&quot; it returned a <code>maximumPrice</code> of 5.0. It also put &quot;high in protein&quot; under <code>dietaryNeeds</code>, which is not quite the right place. The shape is guaranteed; the meaning is not.</p><h3 id="part-13"><a href="#part-13">A tool that searches your catalog</a></h3><div class="snippet"><div><span>Tool calling · iOS 26</span><button type="button" class="copy">Copy</button></div><pre tabindex="0"><code><i class="k">struct</i> SearchProductsTool: Tool {
+    <i class="k">let</i> name = <i class="s">&quot;searchProducts&quot;</i>
+    <i class="k">let</i> description = <i class="s">&quot;Search the grocery catalog. Returns names and live prices.&quot;</i>
+    <i class="k">let</i> catalog: Catalog <i class="c">// your existing API client</i>
+
+    <i class="k">@Generable</i>
+    <i class="k">struct</i> Arguments {
+        <i class="k">@Guide</i>(description: <i class="s">&quot;What to look for, such as milk&quot;</i>)
+        <i class="k">var</i> query: String
+        <i class="k">var</i> organicOnly: Bool
+    }
+
+    <i class="k">func</i> call(arguments: Arguments) <i class="k">async</i> <i class="k">throws</i> -&gt; String {
+        <i class="k">let</i> found = <i class="k">try</i> <i class="k">await</i> catalog.search(arguments.query, organic: arguments.organicOnly)
+        <i class="k">return</i> found.map { <i class="s">&quot;\($0.name): €\($0.price)&quot;</i> }.joined(separator: <i class="s">&quot;\n&quot;</i>)
+    }
+}
+
+<i class="k">let</i> session = LanguageModelSession(
+    tools: [SearchProductsTool(catalog: catalog)],
+    instructions: <i class="s">&quot;Help with groceries. Look products up before you answer.&quot;</i>
+)</code></pre></div><p>With a test catalog, &quot;Find me the cheapest organic milk&quot; made the model call the tool with <code>milk</code> and <code>true</code>, then pick the €1.49 one correctly.</p><h3 id="part-15"><a href="#part-15">Moving up to Apple&#x27;s cloud</a></h3><p>Same session, different model. This follows Apple&#x27;s documentation and has not been run here, because it needs the iOS 27 SDK and the entitlement.</p><div class="snippet"><div><span>Private Cloud Compute · iOS 27</span><button type="button" class="copy">Copy</button></div><pre tabindex="0"><code><i class="k">let</i> model = PrivateCloudComputeLanguageModel()
+
+<i class="k">if</i> model.quotaUsage.isLimitReached {
+    <i class="c">// Offer a simpler plan made on the device</i>
+} <i class="k">else</i> {
+    <i class="k">let</i> session = LanguageModelSession(model: model)
+    <i class="k">let</i> plan = <i class="k">try</i> <i class="k">await</i> session.respond(
+        to: <i class="s">&quot;Plan seven dinners for four people under €80&quot;</i>,
+        contextOptions: ContextOptions(reasoningLevel: .deep)
+    )
+}</code></pre></div><h3 id="part-17"><a href="#part-17">Six features, and where each one starts</a></h3><div class="table" tabindex="0"><table><thead><tr><th>Feature</th><th>Start with</th><th>Your code still does</th></tr></thead><tbody><tr><td>Search in plain language</td><td>On-device</td><td>Search, prices</td></tr><tr><td>Shopping list from a chat message</td><td>On-device</td><td>Match items to products</td></tr><tr><td>&quot;What can I cook?&quot; from a fridge photo (iOS 27)</td><td>On-device</td><td>Let the user correct the ingredients</td></tr><tr><td>&quot;What did I forget this week?&quot;</td><td>On-device</td><td>Work out what they buy often</td></tr><tr><td>Seven dinners for four under €80</td><td>PCC</td><td>Prices, stock, the real total</td></tr><tr><td>Cut my basket from €95 to €75</td><td>PCC</td><td>Compare prices, check the result</td></tr></tbody></table></div><p>The first four each solve one small problem. The last two juggle many rules at once, and may need to try again when a plan breaks the budget. That is the sign you need reasoning.</p><h3 id="part-18"><a href="#part-18">One place decides</a></h3><figure class="diagram layers"><div class="kicker">SmartBasket, top to bottom</div><ol><li><b>SwiftUI and view model</b><span>Show the result, ask for approval</span></li><li><b>Shopping assistant service</b><span>One interface for every AI feature</span></li><li class="key"><b>Model router</b><span>Chooses phone, Apple cloud or provider</span></li><li><b>Tools</b><span>Search, stock, prices, orders</span></li><li><b>Checks in Swift</b><span>Validate before anything is shown or bought</span></li></ol><figcaption>Screens never know which model answered, so you can change it without touching them.</figcaption></figure><figure class="diagram decision"><div class="kicker">How the router chooses</div><div class="question">What does this request need?</div><ul class="branches"><li><b>Exact numbers</b><span>Normal code, no model</span></li><li class="key"><b>A short, clear task</b><span>On-device</span></li><li><b>Many rules at once</b><span>PCC, if eligible and under the limit</span></li><li><b>More than that, or an older device</b><span>Your server and a paid provider</span></li></ul><figcaption>Most requests should leave through the first two doors.</figcaption></figure><p>Send paid requests through your own server. A key inside an app can be extracted, and a server also lets you control limits and spending.</p></section><section id="watch"><h2><span>4</span>Watch out</h2><ul><li><strong>Make missing things optional.</strong> The first version of this struct had <code>var maximumPrice: Double</code>. When the user gave no price, the model still had to fill it, and returned <code>0.0</code> three times out of three. The app would then search for products under €0. With <code>Double?</code> it returned nothing, which is right.</li><li><strong>iOS 27 is not enough.</strong> The phone must support Apple Intelligence: iPhone 15 Pro, iPhone 16 or later. A plain iPhone 15 does not. Region, language and settings count too, so check <code>availability</code> and keep the normal search working.</li><li><strong>Arabic is not on Apple&#x27;s list of <a href="https://support.apple.com/en-us/121115" target="_blank" rel="noopener noreferrer">supported languages</a>.</strong> For Arabic or mixed Arabic and English, plan on another provider and test it with real sentences.</li><li><strong>iCloud+ and ChatGPT subscriptions don&#x27;t pay for your API calls.</strong> Outside providers bill the account behind the key: yours.</li><li><strong>A photo can&#x27;t prove food is safe.</strong> Use it to suggest ingredients, never freshness or allergens.</li></ul><aside>Never let the model be the source of a fact that costs money or health. Totals, discounts, tax, stock, allergens, payment and placing an order belong to normal code, checked data and a clear &quot;yes&quot; from the user.</aside><p>&quot;Find the cheapest basket for lasagna&quot; shows the split. The model lists what lasagna needs. An algorithm finds the cheapest combination.</p></section><section id="check"><h2><span>5</span>Check yourself</h2><div class="quiz"><details><summary><span>The user writes &quot;protein breakfast&quot; with no price. Why is <code>var maximumPrice: Double</code> a bug?</span></summary><p>The model must fill every field, so it invents a value such as 0. Make it optional so &quot;not mentioned&quot; can be expressed.</p></details><details><summary><span>Your app has 5 million downloads. Can meal planning depend on PCC?</span></summary><p>No. The limit is 2 million first-time downloads. Use the phone for simple plans and a paid provider for the hard ones.</p></details><details><summary><span>A user asks what they usually buy. Why not send all their orders to the on-device model?</span></summary><p>It reads only about 4,000 tokens, and counting is not its strength. Calculate the frequent items in code, then send a short summary.</p></details><details><summary><span>The model returned a perfectly valid Swift struct. What do you still not know?</span></summary><p>Whether the content is true. Guided generation guarantees the shape, not the facts.</p></details><details><summary><span>A customer with 2 TB of iCloud+ in Germany hits the PCC limit. What helps?</span></summary><p>Not the plan: the increase isn&#x27;t available in the EU for now. Offer a simpler on-device result or wait for the reset around midnight.</p></details></div></section><section id="keep"><h2><span>6</span>Keep this</h2><div class="table" tabindex="0"><table><thead><tr><th>Remember</th><th>Because</th></tr></thead><tbody><tr><td>Phone, then Apple cloud, then provider</td><td>Each step adds power and conditions</td></tr><tr><td>The model understands, your code decides</td><td>Language is its strength, facts are not</td></tr><tr><td>Optional fields for anything not always said</td><td>Otherwise the model invents a value</td></tr><tr><td>Always check <code>availability</code></td><td>Many iPhones on iOS 27 still have no model</td></tr><tr><td>Measure before moving up</td><td>The phone model may already be good enough</td></tr></tbody></table></div><p><strong>Learn in this order:</strong> <code>LanguageModelSession</code> → <code>@Generable</code> and <code>@Guide</code> → <code>Tool</code> → streaming → context size → PCC → <code>DynamicProfile</code> → <code>LanguageModel</code> → Evaluations → Instruments.</p><p><strong>Build first, all on the phone:</strong> smart search, list from a message, product search as a tool, recipes from what you have, and a suggested basket the user approves. Then add weekly meal planning with PCC and compare the two using the same test sentences.</p><p><strong>Go deeper:</strong> <a href="https://developer.apple.com/documentation/foundationmodels" target="_blank" rel="noopener noreferrer">Foundation Models docs</a> · <a href="https://developer.apple.com/documentation/FoundationModels/adding-server-side-intelligence-with-private-cloud-compute" target="_blank" rel="noopener noreferrer">PCC guide</a> · <a href="https://developer.apple.com/videos/play/wwdc2026/319/?time=430" target="_blank" rel="noopener noreferrer">handling limits, 7:10</a> · <a href="https://developer.apple.com/videos/play/wwdc2026/339/" target="_blank" rel="noopener noreferrer">bring another provider</a></p></section>
+<footer><a href="#top">Back to top ↑</a></footer></main>
+<script>
+const root=document.documentElement,$$=(s,r=document)=>[...r.querySelectorAll(s)],theme=document.getElementById('theme');
+const store={get(){try{return localStorage.getItem('tone')}catch{}},set(v){try{localStorage.setItem('tone',v)}catch{}}};
+function tone(v){root.dataset.tone=v;theme.textContent=v==='dark'?'Light':'Dark'}
+tone((new URLSearchParams(location.search).get('tone')||store.get())==='light'?'light':'dark');
+theme.onclick=()=>{const v=root.dataset.tone==='dark'?'light':'dark';tone(v);store.set(v)};
+document.getElementById('print').onclick=()=>print();
+// Inside the hub the outer page owns the theme and the way back.
+if(window.parent!==window){
+ root.classList.add('framed');
+ addEventListener('message',e=>{if(e.source===window.parent&&(e.data?.tone==='light'||e.data?.tone==='dark'))tone(e.data.tone)});
+}
+const links=$$('nav a');
+function track(){const seen=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();links.forEach(a=>a.classList.toggle('on',a===seen))}
+addEventListener('scroll',track,{passive:true});addEventListener('resize',track);addEventListener('load',track);track();
+$$('.copy').forEach(b=>b.onclick=async()=>{
+ const code=b.parentNode.nextElementSibling;
+ try{await navigator.clipboard.writeText(code.textContent);b.textContent='Copied'}
+ catch{getSelection().selectAllChildren(code);b.textContent='Selected'}
+ setTimeout(()=>b.textContent='Copy',1800)});
+$$('.steps').forEach(fig=>{
+ const notes=$$('.stepper li',fig),[prev,next]=$$('.stepper button',fig);let now=1;
+ function go(n){now=n;
+  notes.forEach((li,i)=>li.classList.toggle('on',i+1===n));
+  $$('[data-step]',fig).forEach(el=>el.classList.toggle('off',+el.dataset.step>n));
+  $$('[data-only]',fig).forEach(el=>el.classList.toggle('off',+el.dataset.only!==n));
+  // On a narrow screen, bring the part that just changed into view.
+  const box=$$('.scroll',fig)[0],fresh=$$(`[data-step="${n}"],[data-only="${n}"]`,fig).pop();
+  if(fresh){const a=box.getBoundingClientRect(),b=fresh.getBoundingClientRect();box.scrollLeft+=b.left+b.width/2-a.left-a.width/2}else if(n===1)box.scrollLeft=0;
+  prev.disabled=n===1;next.textContent=n===notes.length?'Replay':'Next →'}
+ prev.onclick=()=>go(now-1);next.onclick=()=>go(now===notes.length?1:now+1);
+ addEventListener('beforeprint',()=>go(notes.length));
+ fig.classList.add('live');go(1)});
+addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true));
+</script></body></html>

@@ -202,6 +202,9 @@ $$('.steps').forEach(fig=>{
   notes.forEach((li,i)=>li.classList.toggle('on',i+1===n));
   $$('[data-step]',fig).forEach(el=>el.classList.toggle('off',+el.dataset.step>n));
   $$('[data-only]',fig).forEach(el=>el.classList.toggle('off',+el.dataset.only!==n));
+  // On a narrow screen, bring the part that just changed into view.
+  const box=$$('.scroll',fig)[0],fresh=$$(`[data-step="${n}"],[data-only="${n}"]`,fig).pop();
+  if(fresh){const a=box.getBoundingClientRect(),b=fresh.getBoundingClientRect();box.scrollLeft+=b.left+b.width/2-a.left-a.width/2}else if(n===1)box.scrollLeft=0;
   prev.disabled=n===1;next.textContent=n===notes.length?'Replay':'Next →'}
  prev.onclick=()=>go(now-1);next.onclick=()=>go(now===notes.length?1:now+1);
  addEventListener('beforeprint',()=>go(notes.length));
