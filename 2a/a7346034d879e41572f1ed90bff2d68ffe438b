@@ -1,0 +1,57 @@
+.claude/skills/create-learning-html/SKILL.md
+  s_bfa71df5ef6f7f::t_17c6268e7a4e79 1-68
+.claude/skills/create-learning-html/assets/hub.html
+  s_bfa71df5ef6f7f::t_713e5f65d16510 1-153
+.claude/skills/create-learning-html/assets/lesson.css
+  s_bfa71df5ef6f7f::t_697345333a78e4 1-112
+.claude/skills/create-learning-html/assets/lesson.html
+  s_bfa71df5ef6f7f::t_bfdf5ec399efa3 1-46
+.claude/skills/create-learning-html/assets/theme.css
+  s_bfa71df5ef6f7f::t_8eb3885d30e65c 1-14
+.claude/skills/create-learning-html/references/drawing.md
+  s_bfa71df5ef6f7f::t_8f5db4fe5f07bb 1-87
+.claude/skills/create-learning-html/references/format.md
+  s_bfa71df5ef6f7f::t_a751c7d6ef5207 1-48
+.claude/skills/create-learning-html/scripts/diagrams.py
+  s_bfa71df5ef6f7f::t_104e10a1e36be6 1-243
+.claude/skills/create-learning-html/scripts/learn.py
+  s_bfa71df5ef6f7f::t_7d41210c295fa8 1-394
+.claude/skills/create-learning-html/scripts/test_learn.py
+  s_bfa71df5ef6f7f::t_b9880a703ca66e 1-118
+.claude/skills/create-learning-html/scripts/transcript.py
+  s_bfa71df5ef6f7f::t_1a4d97cfbe3753 1-78
+.github/workflows/pages.yml
+  s_bfa71df5ef6f7f::t_efe9efa42fbb70 1-32
+.gitignore
+  s_bfa71df5ef6f7f::t_8ffa1bf1b6f553 1-5
+CLAUDE.md
+  s_bfa71df5ef6f7f::t_9eb8ca43d2c1e7 1-9
+README.md
+  s_bfa71df5ef6f7f::t_ee5a8354d9655e 1-41
+ci-cd/one-page-many-lessons/index.html
+  s_bfa71df5ef6f7f::t_61756b8fd2740c 1-210
+ci-cd/one-page-many-lessons/lesson.md
+  s_bfa71df5ef6f7f::t_1901e2493bac48 1-134
+courses/ai-agents-and-workflows/test-page.html
+  s_bfa71df5ef6f7f::t_5621e3ec45ef97 1-8
+index.html
+  s_bfa71df5ef6f7f::t_f030bcb7ee8743 1-167
+topics.json
+  s_bfa71df5ef6f7f::t_6e507a1a1e5050 1-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2aa7346034d879e41572f1ed90bff2d68ffe438b",
+  "prompts": {},
+  "sessions": {
+    "s_bfa71df5ef6f7f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fcb76e1a-bfaf-4d90-b6cd-5e0fbf5f223e",
+        "model": "unknown"
+      },
+      "human_author": "Ahmed Hamza <34632263+engsulta@users.noreply.github.com>"
+    }
+  }
+}
