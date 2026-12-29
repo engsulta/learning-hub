@@ -1,0 +1,27 @@
+.claude/skills/create-learning-html/assets/lesson.html
+  s_b7fdd73e10b9fa::t_3c72ab0037d7ef 41-43
+ai/apple-foundation-models/index.html
+  s_b7fdd73e10b9fa::t_06d4065221333a 1-246
+ai/apple-foundation-models/lesson.md
+  s_b7fdd73e10b9fa::t_faba03f757ec32 1-261
+ci-cd/one-page-many-lessons/index.html
+  s_b7fdd73e10b9fa::t_b25464b52c2ad8 205-207
+index.html
+  s_b7fdd73e10b9fa::t_bd38f0b5525870 81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0d13584046694fb9b63bf2d7f94aad5c6c814107",
+  "prompts": {},
+  "sessions": {
+    "s_b7fdd73e10b9fa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_b7fdd73e10b9fa",
+        "model": "unknown"
+      },
+      "human_author": "Ahmed Hamza <34632263+engsulta@users.noreply.github.com>"
+    }
+  }
+}
