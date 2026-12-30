@@ -9,7 +9,7 @@
 <body id="top">
 <header><a class="home" href="@@home@@">← Learning hub</a><div class="tools"><button id="theme" type="button">Light</button><button id="print" type="button">Print</button></div></header>
 <main><article><div class="hero"><div class="lead"><b>@@topic@@</b>@@pills@@</div><h1>@@title@@</h1><p>@@summary@@</p></div><dl>@@facts@@</dl></article>
-<nav aria-label="Lesson sections"><div>@@nav@@</div></nav>
+@@tabs@@
 @@body@@
 <footer><a href="#top">Back to top ↑</a></footer></main>
 <script>
@@ -24,9 +24,18 @@ if(window.parent!==window){
  root.classList.add('framed');
  addEventListener('message',e=>{if(e.source===window.parent&&(e.data?.tone==='light'||e.data?.tone==='dark'))tone(e.data.tone)});
 }
-const links=$$('nav a');
-function track(){const seen=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();links.forEach(a=>a.classList.toggle('on',a===seen))}
-addEventListener('scroll',track,{passive:true});addEventListener('resize',track);addEventListener('load',track);track();
+const panels=$$('.panel'),tabs=$$('.tabs button');
+function openTab(p){panels.forEach((x,i)=>{x.hidden=x!==p;tabs[i].setAttribute('aria-selected',x===p);tabs[i].tabIndex=x===p?0:-1})}
+// A link to anything inside a tab opens that tab first.
+function jump(){
+ if(!panels.length)return;
+ const to=location.hash.length>1&&document.getElementById(location.hash.slice(1)),p=to&&to.closest('.panel');
+ if(p&&p.hidden!==false||!panels.some(x=>x.hidden))openTab(p||panels[0]);
+ if(p)to.scrollIntoView();track()}
+tabs.forEach((b,i)=>{b.onclick=()=>{openTab(panels[i]);const top=document.querySelector('.tabs').getBoundingClientRect().top;if(top<0)scrollBy(0,top);track()};
+ b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();n.click()}}});
+function track(){const links=$$('nav a').filter(a=>a.offsetParent);const seen=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();links.forEach(a=>a.classList.toggle('on',a===seen))}
+addEventListener('scroll',track,{passive:true});addEventListener('resize',track);addEventListener('load',track);addEventListener('hashchange',jump);track();jump();
 $$('.copy').forEach(b=>b.onclick=async()=>{
  const code=b.parentNode.nextElementSibling;
  try{await navigator.clipboard.writeText(code.textContent);b.textContent='Copied'}
@@ -45,5 +54,6 @@ $$('.steps').forEach(fig=>{
  prev.onclick=()=>go(now-1);next.onclick=()=>go(now===notes.length?1:now+1);
  addEventListener('beforeprint',()=>go(notes.length));
  fig.classList.add('live');go(1)});
+addEventListener('beforeprint',()=>panels.forEach(p=>p.hidden=false));
 addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true));
 </script></body></html>

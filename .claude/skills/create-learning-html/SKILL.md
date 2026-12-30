@@ -34,7 +34,7 @@ Keep what helps someone understand and use the idea; drop intros, demos and side
 
 ## 3. Choose the topic
 
-Run `learn list` and reuse a folder. If none fits, creating `<new-topic>/` is enough; add an entry to `topics.json` for a proper title and position. Folders can be nested. If the subject already has a lesson, extend it instead of adding a near-duplicate. A course gets its own folder, `courses/<course>/<lesson-slug>/`, and each lesson the same `Series` and a `Part` number so they stay in order.
+Run `learn list` and reuse a folder. If none fits, creating `<new-topic>/` is enough; add an entry to `topics.json` for a proper title and position. Folders can be nested. If the subject already has a lesson, extend it instead of adding a near-duplicate: edit its sections, or add a [tab](references/format.md) for a new part. A course gets its own folder, `courses/<course>/<lesson-slug>/`, and each lesson the same `Series` and a `Part` number so they stay in order.
 
 ## 4. Write `lesson.md`
 

@@ -25,6 +25,16 @@ Part: 3
 | `## Check yourself` | Three to six questions in a `quiz` block. | A quiz |
 | `## Keep this` | A cheat sheet: a short table or list, key links and timestamps, what to learn next. | |
 
+## Tabs
+
+Add a tab when a lesson grows a second part that a reader may want on its own, such as basics and then integration. Name the first tab with `Tab: Basics` in the header, then start the next one with a line:
+
+```text
+# Tab: Add another provider
+```
+
+Each tab has its own full set of sections, drawings and quiz. Two or three tabs is the limit; after that, make separate lessons in a folder. Link to a tab with `#t2`, or to a section in it with `#t2-practice`.
+
 ## Text
 
 Paragraphs, `-` and `1.` lists (one level), `>` callouts, tables, `###` headings, **bold**, *italic*, `code` and http(s) links. In a table cell write a literal pipe as `\|`. Raw HTML is shown as text.

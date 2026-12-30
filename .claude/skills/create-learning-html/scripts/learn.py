@@ -37,7 +37,7 @@ SECTIONS = {  # heading: (anchor, short label, required)
     'Check yourself': ('check', 'Check', True),
     'Keep this': ('keep', 'Keep', True),
 }
-FIELDS = ('Summary', 'Source', 'Kind', 'Learned', 'Level', 'Tags', 'Series', 'Part')
+FIELDS = ('Summary', 'Source', 'Kind', 'Learned', 'Level', 'Tags', 'Series', 'Part', 'Tab')
 SECRET = r'(?i)Bearer\s+[\w.~-]{20,}|\bgh[pousr]_\w{30,}|\bsk-[\w-]{20,}|\bAKIA[0-9A-Z]{16}\b|-----BEGIN [A-Z ]*PRIVATE KEY'
 
 
@@ -128,8 +128,8 @@ def table(rows):
 BLOCK = re.compile(r'#{1,6} |```|\||!\[|[-*] |\d+\. |> ')
 
 
-def body(lines, folder):
-    out, sections, count = [], [], 0
+def body(lines, folder, prefix='', count=0):
+    out, sections = [], []
     lines = list(lines)
     while lines:
         line = lines.pop(0).rstrip()
@@ -140,7 +140,7 @@ def body(lines, folder):
             need(name in SECTIONS, f'Unknown section "{name}". Use: {", ".join(SECTIONS)}')
             order = list(SECTIONS)
             need(not sections or order.index(name) > order.index(sections[-1]), f'"{name}" is out of order')
-            out.append(('</section>' if sections else '') + f'<section id="{SECTIONS[name][0]}"><h2><span>{len(sections) + 1}</span>{name}</h2>')
+            out.append(('</section>' if sections else '') + f'<section id="{prefix}{SECTIONS[name][0]}"><h2><span>{len(sections) + 1}</span>{name}</h2>')
             sections.append(name)
             continue
         need(sections, 'Content must sit under a ## section: ' + line[:60])
@@ -200,6 +200,34 @@ def body(lines, folder):
     return content, sections
 
 
+def panels(lines, folder, first):
+    """One panel per tab. `# Tab: Name` starts a new one with its own set of sections."""
+    groups, fenced = [(first, [])], False
+    for line in lines:
+        fenced ^= line.startswith('```')
+        if not fenced and line.startswith('# Tab: '):
+            groups.append((line[7:].strip(), []))
+        else:
+            groups[-1][1].append(line)
+    need(len(groups) == 1 or first, 'A lesson with tabs needs "Tab: Name" in the header to name the first one')
+    out, tabs, total = [], [], 0
+    for i, (name, part) in enumerate(groups, 1):
+        prefix = f't{i}-' if i > 1 else ''
+        try:
+            content, sections = body(part, folder, prefix, i * 1000 if i > 1 else 0)
+        except ValueError as e:
+            raise ValueError(f'Tab "{name}": {e}' if len(groups) > 1 else str(e)) from None
+        minutes = max(1, round(len(re.sub(r'<svg.*?</svg>|<[^>]+>', ' ', content, flags=re.S).split()) / 200))
+        total += minutes
+        links = ''.join(f'<a href="#{prefix}{SECTIONS[s][0]}">{SECTIONS[s][1]}</a>' for s in sections)
+        nav = f'<nav aria-label="Lesson sections"><div>{links}</div></nav>'
+        if len(groups) == 1:
+            return nav + content, '', total
+        tabs.append(f'<button type="button" role="tab" id="tab-{i}" aria-controls="t{i}">{esc(name)}<small>{minutes} min</small></button>')
+        out.append(f'<div class="panel" role="tabpanel" id="t{i}" aria-labelledby="tab-{i}">{nav}{content}</div>')
+    return ''.join(out), f'<div class="tabs" role="tablist" aria-label="Parts of this lesson">{"".join(tabs)}</div>', total
+
+
 def names():
     """Display names and order for folders. A folder that is not listed still appears, named after itself."""
     return json.loads((REPO / 'topics.json').read_text(encoding='utf-8'))
@@ -230,8 +258,7 @@ def render(source):
     need(re.fullmatch(r'\d{4}-\d\d-\d\d', meta['Learned']), 'Learned must be YYYY-MM-DD')
     learned = date.fromisoformat(meta['Learned'])
     need('Part' not in meta or ('Series' in meta and meta['Part'].isdigit()), 'Part is a number and needs a Series')
-    content, sections = body(lines, source.parent)
-    minutes = max(1, round(len(re.sub(r'<svg.*?</svg>|<[^>]+>', ' ', content, flags=re.S).split()) / 200))
+    content, tabs, minutes = panels(lines, source.parent, meta.get('Tab', ''))
     need(REPO in source.parents, f'Keep lessons inside {REPO}')
     place = source.parent.relative_to(REPO).parts
     need(len(place) > 1, 'Put a lesson in its own folder inside a topic, such as git/rebase/lesson.md')
@@ -252,7 +279,7 @@ def render(source):
         'meta': '\n'.join(f'<meta name="learning-{k}" content="{esc(str(v))}">' for k, v in head.items()),
         'pills': ''.join(f'<span>{esc(p)}</span>' for p in (kind, meta.get('Level'), f'{minutes} min read') if p),
         'facts': ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in facts.items()),
-        'nav': ''.join(f'<a href="#{SECTIONS[s][0]}">{SECTIONS[s][1]}</a>' for s in sections),
+        'tabs': tabs,
         'home': '../' * len(place) + 'index.html', 'css': asset('theme.css') + asset('lesson.css'),
     }
     return fill(asset('lesson.html'), data)

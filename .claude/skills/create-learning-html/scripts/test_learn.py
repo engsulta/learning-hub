@@ -74,6 +74,15 @@ class Case(unittest.TestCase):
         self.fails(LESSON.replace('Q3 | A3\n', ''), 'three questions')
         self.fails(LESSON + 'ghp_' + 'a' * 36, 'secret')
 
+    def test_tabs(self):
+        head, sections = LESSON.split('## The big idea', 1)
+        sections = '## The big idea' + sections
+        page = learn.render(self.lesson(head.replace('Kind:', 'Tab: Basics\nKind:') + sections + '# Tab: More & more\n' + sections))
+        for text in ('id="idea"', 'id="t2-idea"', 'href="#t2-keep"', 'More &amp; more', 'id="t2" aria-labelledby="tab-2"'):
+            self.assertEqual(page.count(text), 1, text)
+        self.fails(LESSON + '# Tab: X\n' + sections, 'name the first one')
+        self.fails(head.replace('Kind:', 'Tab: A\nKind:') + sections + '# Tab: B\n## Keep this\nx', 'Tab "B": Missing')
+
     def test_any_html_in_any_folder(self):
         self.lesson()
         self.lesson(topic='new-topic/deep', slug='two')
