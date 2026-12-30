@@ -99,6 +99,22 @@ figcaption{color:var(--soft);font-size:15px;max-width:70ch;margin:16px auto 0;te
 .tree ul ul{margin-left:19px;border-left:2px solid var(--rule);padding-left:20px}
 .tree li>div{display:inline-flex;flex-wrap:wrap;gap:3px 12px;border:1px solid var(--rule);border-radius:8px;padding:6px 13px;margin:4px 0;font-size:15px}
 
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border-radius:20px;font-size:14px;padding:7px 14px;text-align:left}
+.chips [aria-pressed=true],.spots [aria-pressed=true]{background:var(--a);border-color:var(--a);color:var(--paper)}
+.advice{margin-top:16px;font-size:15px}.advice p{margin:8px 0}.hint,.also{color:var(--soft)}
+.best{border:1px solid var(--a);background:var(--tint);border-radius:12px;padding:15px 18px}
+.best small{color:var(--a);font-weight:650}.best h4{margin:2px 0 6px;font-size:19px}
+.stuck{border-color:var(--warm);background:var(--note)}.stuck small{color:var(--warm)}
+.advice li{display:flex;gap:10px;margin-top:7px}.advice i{font-style:normal;flex:none;width:15px;text-align:center;font-weight:700}
+.advice .yes i{color:var(--a)}.advice .mid i{color:var(--soft)}.advice .no i{color:var(--warm)}
+.advice details{margin-top:12px}.advice h5{font-size:15px;margin:4px 18px 0}.advice details ul{padding:0 18px 14px!important}
+.part{display:grid;grid-template-columns:minmax(120px,1fr) 2.4fr;gap:4px 18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.spots{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.spots button{font-size:14px;padding:8px 6px;line-height:1.25}
+.spots i{display:grid;place-items:center;color:var(--soft);border:1px dashed var(--rule);border-radius:8px}
+.part p{grid-column:2;margin:3px 0 0;color:var(--soft)}
+.sum{margin-top:15px;padding:12px 16px;border-radius:10px;background:var(--tint);font-size:15px}
+
 .scroll{overflow-x:auto}
 .art svg{display:block;width:100%;height:auto;margin:auto;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .art svg text{fill:var(--ink);font-size:15px;text-anchor:middle}
@@ -140,6 +156,7 @@ main,header{padding-inline:14px}.hero{padding:22px}.hero p{font-size:16px}
 dl{display:block;padding:10px 22px}dt{border:0;padding-bottom:0}dd{padding-top:2px}
 .diagram{padding:16px 14px}.layers li,.timeline li{grid-template-columns:1fr;gap:2px}
 .timeline li{padding-left:26px}.timeline li:last-child{padding-left:26px}.timeline b{text-align:left}.timeline li:before{left:0}.timeline li:not(:last-child):after{left:4px}
+.part{grid-template-columns:1fr}.part p{grid-column:1}
 .tree ul ul{margin-left:8px;padding-left:12px}.stepper{flex-wrap:wrap;justify-content:space-between}.stepper ol{order:-1;flex:0 0 100%}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -224,6 +241,25 @@ $$('.steps').forEach(fig=>{
  prev.onclick=()=>go(now-1);next.onclick=()=>go(now===notes.length?1:now+1);
  addEventListener('beforeprint',()=>go(notes.length));
  fig.classList.add('live');go(1)});
+$$('[data-advisor]').forEach(out=>{
+ const {places,needs,none}=JSON.parse(out.dataset.advisor),chips=$$('.chips button',out.parentNode);
+ const mark={'+':'✓','~':'•','-':'✕'},cls={'+':'yes','~':'mid','-':'no'};
+ const list=rs=>`<ul>${rs.map(([m,t,n])=>`<li class="${cls[m]}"><i aria-hidden="true">${mark[m]}</i><span><b>${n}</b> ${t}</span></li>`).join('')}</ul>`;
+ function advise(){
+  const on=needs.filter((_,i)=>chips[i].getAttribute('aria-pressed')==='true');
+  // Ruled out by any "-". Then most "+", and the earlier, simpler place wins a tie.
+  const all=places.map((p,i)=>{const why=on.map(n=>[...n.why[i],n.name]);return{...p,why,no:why.filter(w=>w[0]==='-'),score:why.filter(w=>w[0]==='+').length}});
+  const fit=all.filter(p=>!p.no.length).sort((a,b)=>b.score-a.score),best=fit[0];
+  out.innerHTML=!on.length?'<p class="hint">Choose one or more requirements above.</p>':
+   (best?`<div class="best"><small>Best fit</small><h4>${best.name}</h4><p>${best.text}</p>${list(best.why)}</div>`:`<div class="best stuck"><small>Nothing fits alone</small><p>${none}</p></div>`)+
+   (fit.length>1?`<p class="also"><b>Also possible:</b> ${fit.slice(1).map(p=>p.name).join(', ')}</p>`:'')+
+   (all.length>fit.length?`<details><summary>Why not the others</summary>${all.filter(p=>p.no.length).map(p=>`<h5>${p.name}</h5>${list(p.no)}`).join('')}</details>`:'')}
+ chips.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');advise()});advise()});
+$$('.placement').forEach(fig=>{
+ const sum=$$('.sum',fig)[0],whole=JSON.parse(sum.dataset.whole),parts=$$('.part',fig);
+ function total(){const used=[...new Set(parts.map(p=>$$('[aria-pressed=true]',p)[0].textContent))];
+  sum.innerHTML=`<b>${used.length===1?'Everything in one place':`Split across ${used.length} places`}</b> ${(used.length===1?whole[used[0]]:whole.mixed)||''}`}
+ parts.forEach(p=>$$('button',p).forEach(b=>b.onclick=()=>{$$('button',p).forEach(x=>x.setAttribute('aria-pressed',x===b));$$('p',p)[0].innerHTML=b.dataset.text;total()}));total()});
 addEventListener('beforeprint',()=>panels.forEach(p=>p.hidden=false));
 addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true));
 </script></body></html>

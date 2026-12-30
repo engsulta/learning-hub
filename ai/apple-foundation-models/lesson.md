@@ -482,7 +482,7 @@ Then pass `ollama` as the `cloud` model. Consent, streaming, tools and Stop all 
 
 > The consent sheet must name the provider that will really be used. If your router can switch from Claude to Gemini, a yes to Claude is not a yes to Gemini.
 
-**Where does n8n fit?** It builds AI workflows by connecting boxes on a screen, which is good for learning how agents work. Keep it beside the app, not inside it.
+**Where does n8n fit?** It runs workflows that connect AI with other services, on a server behind your app, not inside it. See [n8n and AI agents in production](https://engsulta.github.io/learning-hub/#/ai/n8n-agents-in-production), then [your iOS app and a hosted agent](https://engsulta.github.io/learning-hub/#/ai/ios-app-to-hosted-agent) and [building custom agents](https://engsulta.github.io/learning-hub/#/ai/building-custom-agents).
 
 ## Check yourself
 ```quiz

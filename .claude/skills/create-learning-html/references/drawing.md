@@ -12,6 +12,8 @@ Pick the picture from the question it answers. One question per picture.
 | Which one do I choose? | `decision` |
 | What contains what? | `tree` |
 | What changed over time? | `timeline` |
+| Which one fits *my* requirements? | `advisor` |
+| What changes if I move this part? | `placement` |
 | What does it look like? What moves or changes state? | `drawing` |
 
 Every block starts with `Title | takeaway`. The takeaway is a full sentence saying what to notice, not a repeat of the title. Start a name with `* ` to highlight it; highlight one thing.
@@ -55,6 +57,31 @@ topics | one folder per topic
 ````
 
 `layers` (top first) and `timeline` (`when | what`) use the same `name | text` lines as `flow`. `<` before a sequence message makes it a dashed reply.
+
+## Interactive blocks
+
+Use these when the answer depends on the reader. One or two per lesson.
+
+````text
+```advisor
+Where should this run? | Requirements choose the place, not taste.
+place On the phone | Swift code and Apple's model.
+place My server | One backend for every platform.
+need Works offline | + The model is on the device. | - It needs a network.
+need Same on Android | - Swift stays on Apple devices. | + One API for all.
+none | Split it: offline part on the phone, shared part on the server.
+```
+```placement
+Where each part runs | Every part can move on its own.
+places Phone | My server
+part Screen | * Phone: Always here.
+part Model | * Phone: Free and offline. | My server: Any model, but it needs a network.
+all Phone | Works offline.
+mixed | If one place is down, the agent stops.
+```
+````
+
+`advisor`: list places simplest first, because the earlier one wins a tie. Each `need` has one reason per place, in order: `+` helps, `~` works with a catch, `-` rules it out. `placement`: `*` marks where a part starts, and leaving out a place means the part cannot run there.
 
 ## Free drawing
 

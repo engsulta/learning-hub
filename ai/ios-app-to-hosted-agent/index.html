@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en" data-tone="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="learning-title" content="Your iOS App and a Hosted Agent: Route, Ask, Pay">
+<meta name="learning-summary" content="Your app should know your backend&#x27;s contract, not who does the thinking behind it. Start on the phone, ask before data leaves it, and enforce money and permissions on the server.">
+<meta name="learning-kind" content="Hands-on">
+<meta name="learning-learned" content="2026-12-30">
+<meta name="learning-level" content="Advanced">
+<meta name="learning-tags" content="swift, urlsession, ai agents, architecture, backend, n8n, privacy, consent, app store, in-app purchase">
+<meta name="learning-series" content="AI agents for mobile apps">
+<meta name="learning-part" content="2">
+<meta name="learning-minutes" content="18">
+<title>Your iOS App and a Hosted Agent: Route, Ask, Pay</title>
+<style>
+:root{--bg:#f4f6f2;--paper:#fff;--ink:#172a23;--soft:#50655b;--rule:#d6e0d9;--a:#126b49;--tint:#e1f3e8;--note:#fff2da;--warm:#834409;--blue:#3559ad;--sky:#e8eefb;--hero:#123d32;color-scheme:light}
+:root[data-tone=dark]{--bg:#0e1411;--paper:#171f1b;--ink:#e7eee9;--soft:#aab8b0;--rule:#303d36;--a:#56d99f;--tint:#1b3529;--note:#3a2e1c;--warm:#ffda99;--blue:#9bbaff;--sky:#1f2a40;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:74px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:break-word}
+h1,h2,h3{line-height:1.15;letter-spacing:-.03em;font-family:"Avenir Next",system-ui,sans-serif;text-wrap:balance}
+a{color:var(--a);text-underline-offset:3px}
+button{font:inherit;font-weight:600;cursor:pointer;background:none;color:inherit;border:1px solid var(--rule);border-radius:8px;padding:7px 13px}
+button:hover:enabled{background:var(--tint);color:var(--a)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hero{background:var(--hero);color:#fff;padding:30px 34px;position:relative;isolation:isolate}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 106% -20%,transparent 0 15px,#88dbaf22 16px 17px);-webkit-mask-image:linear-gradient(95deg,transparent 55%,#000);mask-image:linear-gradient(95deg,transparent 55%,#000)}
+.hero h1{font-size:clamp(30px,5vw,46px);max-width:800px;margin:18px 0 12px}
+.hero p{margin:0;max-width:62ch;color:#e3f3eb;font-size:18px}
+main,header,nav>div{max-width:1010px;margin:auto;padding:0 28px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:22px;font-size:13px}
+header a{font-weight:650;text-decoration:none}
+.tools{display:flex;gap:8px}
+article{border:1px solid var(--rule);border-radius:18px;background:var(--paper);overflow:hidden}
+.lead{display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-size:13px;font-weight:600;color:#c7e9d8}
+.lead b{margin-right:auto}
+.lead span{border:1px solid #63917e;border-radius:22px;padding:4px 11px;background:#1a493b}
+dl{display:grid;grid-template-columns:110px 1fr;gap:0 18px;padding:8px 34px;margin:0;font-size:15px}
+dt,dd{padding:11px 0;margin:0;border-bottom:1px solid var(--rule)}dt{color:var(--soft);font-weight:600}
+dt:last-of-type,dd:last-of-type{border:0}
+dd em{font-style:normal;font-size:13px;background:var(--tint);color:var(--a);border-radius:20px;padding:3px 10px;margin-right:4px;white-space:nowrap}
+nav{position:sticky;top:0;background:var(--bg);z-index:2;margin-top:14px;border-bottom:1px solid var(--rule)}
+nav>div{display:flex;gap:2px;padding:9px 0;overflow-x:auto;font-size:14px}
+nav a{flex:none;color:inherit;text-decoration:none;font-weight:600;border-radius:8px;padding:6px 12px}
+nav a:hover,nav a.on{background:var(--tint);color:var(--a)}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:10px;margin-top:18px;overflow-x:auto;padding:2px}
+.tabs button{flex:1 0 auto;display:grid;gap:1px;text-align:left;font-size:17px;padding:12px 18px;border-radius:12px;background:var(--paper)}
+.tabs small{font-size:13px;font-weight:400;color:var(--soft)}
+.tabs [aria-selected=true]{border-color:var(--a);background:var(--tint);color:var(--a)}
+section{padding:30px 0 34px}section+section{border-top:1px solid var(--rule)}
+h2{display:flex;align-items:center;gap:13px;font-size:clamp(23px,3vw,29px);margin:0 0 20px}
+h2 span{flex:none;border-radius:50%;background:var(--ink);color:var(--bg);font:600 16px system-ui;width:32px;height:32px;display:grid;place-items:center;letter-spacing:0}
+h3{margin:34px 0 10px;font-size:20px}h3 a{color:inherit;text-decoration:none}h3 a:hover{color:var(--a)}
+p,section>ul,section>ol{max-width:72ch}li+li{margin-top:6px}
+aside{background:var(--note);color:var(--warm);border-left:4px solid currentColor;padding:14px 20px;margin:20px 0;border-radius:0 10px 10px 0;max-width:78ch}
+.table{overflow:auto;border:1px solid var(--rule);border-radius:12px;background:var(--paper);margin:20px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}
+th,td{padding:11px 15px;vertical-align:top;min-width:110px}td{border-top:1px solid var(--rule)}
+th{background:var(--tint);color:var(--a)}td:first-child{font-weight:600}
+code{font:.88em/1.55 ui-monospace,Menlo,monospace;background:var(--tint);color:var(--a);padding:2px 5px;border-radius:4px}
+.snippet{background:#13241e;color:#daf4e5;border-radius:13px;overflow:hidden;margin:20px 0}
+.snippet>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 10px 8px 18px;color:#a8e7c6;border-bottom:1px solid #385347;font-size:13px}
+.copy{border-color:#486657;padding:4px 10px}
+pre{overflow:auto;padding:16px 18px;margin:0}pre code{font-size:13.5px;color:inherit;background:none;padding:0}
+pre i{font-style:normal}pre .c{color:#8fb09f}pre .s{color:#ffd79a}pre .n{color:#ffb3a0}pre .k{color:#8fc7ff}
+.shot{margin:22px 0;text-align:center}.shot img{max-width:100%;max-height:560px;border-radius:12px;border:1px solid var(--rule)}
+
+figcaption{color:var(--soft);font-size:15px;max-width:70ch;margin:16px auto 0;text-align:center}
+.diagram{margin:22px 0;padding:20px 22px;border:1px solid var(--rule);border-radius:14px;background:var(--paper)}
+.kicker{color:var(--soft);font-weight:650;font-size:14px;margin-bottom:14px}
+.diagram ol,.diagram ul{list-style:none;margin:0;padding:0}.diagram li+li{margin-top:0}
+.chain{display:flex;gap:32px}
+.chain li{position:relative;flex:1 1 0;min-width:0;display:grid;align-content:center;gap:4px;text-align:center;padding:13px 10px;font-size:14px;line-height:1.45;border:1px solid var(--rule);border-radius:10px}
+.chain span,.layers span,.timeline span,.tree span{color:var(--soft)}
+.chain li:not(:last-child):after{content:"→";position:absolute;left:100%;top:50%;width:32px;transform:translateY(-50%);color:var(--a);font-size:18px}
+.chain.tall{flex-direction:column;gap:28px;max-width:520px;margin:auto}
+.chain.tall li:not(:last-child):after{content:"↓";left:0;width:100%;top:100%;transform:none;height:28px}
+.chain .key,.layers .key,.tree .key,.compare .key{border-color:var(--a);background:var(--tint)}
+.layers ol{display:grid;gap:6px;max-width:680px;margin:auto}
+.layers li{display:grid;grid-template-columns:minmax(110px,1fr) 2fr;gap:16px;padding:13px 18px;border:1px solid var(--rule);border-radius:9px;font-size:15px}
+.timeline ol{max-width:680px;margin:auto}
+.timeline li{position:relative;display:grid;grid-template-columns:minmax(90px,1fr) 3fr;gap:38px;padding:0 0 20px;font-size:15px}
+.timeline li:last-child{padding:0}.timeline b{text-align:right}
+.timeline li:before{content:"";position:absolute;left:calc((100% - 38px)/4 + 14px);top:7px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--a);z-index:1}
+.timeline li:not(:last-child):after{content:"";position:absolute;left:calc((100% - 38px)/4 + 18px);top:14px;bottom:-7px;width:2px;background:var(--rule)}
+.timeline .key:before{background:var(--a)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.cols>div{border:1px solid var(--rule);border-radius:11px;padding:15px 18px;font-size:15px}
+.cols ul{margin-top:8px}.cols li{padding:7px 0;border-top:1px solid var(--rule)}
+.question{width:fit-content;margin:auto;font-weight:650;border-radius:10px;background:var(--tint);padding:10px 22px;text-align:center;position:relative}
+.question:after{content:"";position:absolute;left:50%;top:100%;height:20px;border-left:2px solid var(--rule)}
+.diagram .branches{display:flex;margin-top:38px}
+.branches li{position:relative;flex:1 1 0;min-width:0;padding:0 8px;text-align:center;font-size:14px;display:grid;gap:7px;align-content:start}
+.branches li:before,.branches li:after{content:"";position:absolute;top:-18px;width:50%;height:15px;border-top:2px solid var(--rule)}
+.branches li:before{left:0;border-right:2px solid var(--rule)}.branches li:after{right:0}
+.branches li:first-child:before{border-top-color:transparent}.branches li:last-child:after{display:none}
+.branches b{color:var(--a)}.branches span{padding:10px;border:1px solid var(--rule);border-radius:9px}
+.branches .key span{border-color:var(--a);background:var(--tint)}
+.tree ul ul{margin-left:19px;border-left:2px solid var(--rule);padding-left:20px}
+.tree li>div{display:inline-flex;flex-wrap:wrap;gap:3px 12px;border:1px solid var(--rule);border-radius:8px;padding:6px 13px;margin:4px 0;font-size:15px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border-radius:20px;font-size:14px;padding:7px 14px;text-align:left}
+.chips [aria-pressed=true],.spots [aria-pressed=true]{background:var(--a);border-color:var(--a);color:var(--paper)}
+.advice{margin-top:16px;font-size:15px}.advice p{margin:8px 0}.hint,.also{color:var(--soft)}
+.best{border:1px solid var(--a);background:var(--tint);border-radius:12px;padding:15px 18px}
+.best small{color:var(--a);font-weight:650}.best h4{margin:2px 0 6px;font-size:19px}
+.stuck{border-color:var(--warm);background:var(--note)}.stuck small{color:var(--warm)}
+.advice li{display:flex;gap:10px;margin-top:7px}.advice i{font-style:normal;flex:none;width:15px;text-align:center;font-weight:700}
+.advice .yes i{color:var(--a)}.advice .mid i{color:var(--soft)}.advice .no i{color:var(--warm)}
+.advice details{margin-top:12px}.advice h5{font-size:15px;margin:4px 18px 0}.advice details ul{padding:0 18px 14px!important}
+.part{display:grid;grid-template-columns:minmax(120px,1fr) 2.4fr;gap:4px 18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.spots{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.spots button{font-size:14px;padding:8px 6px;line-height:1.25}
+.spots i{display:grid;place-items:center;color:var(--soft);border:1px dashed var(--rule);border-radius:8px}
+.part p{grid-column:2;margin:3px 0 0;color:var(--soft)}
+.sum{margin-top:15px;padding:12px 16px;border-radius:10px;background:var(--tint);font-size:15px}
+
+.scroll{overflow-x:auto}
+.art svg{display:block;width:100%;height:auto;margin:auto;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.art svg text{fill:var(--ink);font-size:15px;text-anchor:middle}
+.art svg .strong{font-size:16px;font-weight:650}.art svg .sub{font-size:13px;fill:var(--soft)}
+.art svg .mono{font:13px ui-monospace,Menlo,monospace}.art svg .msg{font-size:13.5px}
+.art svg text.start{text-anchor:start}.art svg text.end{text-anchor:end}
+.art svg text.accent{fill:var(--a)}.art svg text.warm{fill:var(--warm)}.art svg text.blue{fill:var(--blue)}
+.art .box{fill:var(--bg);stroke:var(--soft);stroke-width:1.4}
+.art .box.accent{fill:var(--tint);stroke:var(--a)}.art .box.warm{fill:var(--note);stroke:var(--warm)}.art .box.blue{fill:var(--sky);stroke:var(--blue)}
+.art .box.ghost{fill:none;stroke-dasharray:6 5}.art .box.solid{fill:var(--a);stroke:var(--a)}
+.art svg text.solid{fill:var(--paper)}
+.art .line{fill:none;stroke:var(--soft);stroke-width:2}
+.art .line.accent{stroke:var(--a)}.art .line.warm{stroke:var(--warm)}.art .line.blue{stroke:var(--blue)}
+.art .dashed{stroke-dasharray:6 5}.art .life{stroke:var(--rule);stroke-width:2}
+.art .dot{fill:var(--a)}.art .dot.warm{fill:var(--warm)}.art .dot.blue{fill:var(--blue)}
+.art .head{fill:var(--soft);fill:context-stroke}
+.art [data-step],.art [data-only]{transition:opacity .3s}.art .off{opacity:0;visibility:hidden}
+.stepper{display:flex;align-items:center;gap:14px;margin-top:16px;padding-top:16px;border-top:1px solid var(--rule)}
+.stepper ol{flex:1}.stepper li{text-align:center}.stepper li b{color:var(--a)}
+.stepper button{flex:none}.stepper button:disabled{opacity:.35;cursor:default}
+.live .stepper li:not(.on){display:none}.steps:not(.live) .stepper button{display:none}
+
+.quiz{display:grid;gap:10px;max-width:780px}
+details{border:1px solid var(--rule);border-radius:12px;background:var(--paper)}
+summary{cursor:pointer;font-weight:600;padding:14px 18px;list-style:none;display:flex;gap:16px;justify-content:space-between}
+summary::-webkit-details-marker{display:none}summary:after{content:"Show";color:var(--a);font-size:14px;flex:none}
+details[open] summary:after{content:"Hide"}details p{margin:0;padding:0 18px 16px;color:var(--soft)}
+footer{padding:20px 0 50px;color:var(--soft);border-top:1px solid var(--rule);font-size:14px}
+
+.framed header{display:none}.framed main{padding-top:20px}
+@media(max-width:760px){
+.chain{flex-direction:column;gap:28px}.chain li:not(:last-child):after{content:"↓";left:0;width:100%;top:100%;transform:none;height:28px}
+.diagram .branches{flex-direction:column;gap:14px;margin-top:20px}.branches li:before,.branches li:after,.question:after{display:none}
+.branches li{border:1px solid var(--rule);border-radius:9px;padding:10px}.branches span{border:0;padding:0}
+}
+@media(max-width:620px){
+.tabs button{flex:1 1 0;min-width:0;font-size:15px;line-height:1.3;padding:10px 13px;align-content:start}
+main,header{padding-inline:14px}.hero{padding:22px}.hero p{font-size:16px}
+dl{display:block;padding:10px 22px}dt{border:0;padding-bottom:0}dd{padding-top:2px}
+.diagram{padding:16px 14px}.layers li,.timeline li{grid-template-columns:1fr;gap:2px}
+.timeline li{padding-left:26px}.timeline li:last-child{padding-left:26px}.timeline b{text-align:left}.timeline li:before{left:0}.timeline li:not(:last-child):after{left:4px}
+.part{grid-template-columns:1fr}.part p{grid-column:1}
+.tree ul ul{margin-left:8px;padding-left:12px}.stepper{flex-wrap:wrap;justify-content:space-between}.stepper ol{order:-1;flex:0 0 100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{header,nav,.tabs,.copy,.stepper button{display:none!important}.live .stepper li{display:list-item!important}article,.diagram,.snippet,tr,details{break-inside:avoid}h2,h3{break-after:avoid}pre{white-space:pre-wrap}.hero,.snippet{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+</style></head>
+<body id="top">
+<header><a class="home" href="../../index.html">← Learning hub</a><div class="tools"><button id="theme" type="button">Light</button><button id="print" type="button">Print</button></div></header>
+<main><article><div class="hero"><div class="lead"><b>AI</b><span>Hands-on</span><span>Advanced</span><span>18 min read</span></div><h1>Your iOS App and a Hosted Agent: Route, Ask, Pay</h1><p>Your app should know your backend&#x27;s contract, not who does the thinking behind it. Start on the phone, ask before data leaves it, and enforce money and permissions on the server.</p></div><dl><dt>Source</dt><dd>Architecture study with tested Swift code, checked against <a href="https://developer.apple.com/app-store/review/guidelines/" target="_blank" rel="noopener noreferrer">Apple&#x27;s App Review Guidelines</a>, <a href="https://docs.n8n.io/" target="_blank" rel="noopener noreferrer">n8n</a> and provider documentation in December 2026</dd><dt>Learned</dt><dd>30 December 2026</dd><dt>Series</dt><dd>AI agents for mobile apps · part 2</dd><dt>Tags</dt><dd><em>swift</em> <em>urlsession</em> <em>ai agents</em> <em>architecture</em> <em>backend</em> <em>n8n</em> <em>privacy</em> <em>consent</em> <em>app store</em> <em>in-app purchase</em></dd></dl></article>
+<div class="tabs" role="tablist" aria-label="Parts of this lesson"><button type="button" role="tab" id="tab-1" aria-controls="t1">Connect the app<small>8 min</small></button><button type="button" role="tab" id="tab-2" aria-controls="t2">Route, ask, pay<small>10 min</small></button></div>
+<div class="panel" role="tabpanel" id="t1" aria-labelledby="tab-1"><nav aria-label="Lesson sections"><div><a href="#idea">Idea</a><a href="#how">How</a><a href="#practice">Practice</a><a href="#watch">Watch out</a><a href="#check">Check</a><a href="#keep">Keep</a></div></nav><section id="idea"><h2><span>1</span>The big idea</h2><p><a href="https://engsulta.github.io/learning-hub/#/ai/n8n-agents-in-production" target="_blank" rel="noopener noreferrer">Part 1</a> ended with an agent on a server. Now an iPhone wants to use it. The tempting shortcut is to put the agent&#x27;s URL and key into the app. Then your app knows about n8n, and anyone who opens the app file can find the key.</p><p>You solved this problem before. A view model doesn&#x27;t know whether data comes from Core Data or the network, because a repository hides it. Your <strong>backend</strong> plays that role here. The app says <em>what</em> it wants. Who does it, a model, Python code or n8n, is a private detail.</p><figure class="diagram art steps"><div class="kicker">One request from the phone to an agent and back</div><div class="scroll" tabindex="0"><svg viewBox="0 0 800 320" role="img" aria-label="One request from the phone to an agent and back. The app sends the text, an ID it made itself, and the user's sign-in token. No provider key. Your backend checks who this is and what they may spend. Then it answers at once: &quot;accepted&quot;. It hands the work to an agent. Today that is n8n. Tomorrow it could be Python. The agent asks a model and uses tools. This can take a minute. The result is stored. The app asks for it by ID, or a notification tells the user it is ready." style="min-width:560px"><defs><marker id="d1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs>
+  <rect class="box" x="16" y="70" width="140" height="170" rx="22" /><text class="strong" x="86" y="104">iPhone</text><text class="sub" x="86" y="130">text, run ID,</text><text class="sub" x="86" y="150">user token</text>
+  <path class="line accent arrow" d="M160 122H232" data-step="1" marker-end="url(#d1)" />
+  <g data-step="2"><rect class="box accent" x="240" y="70" width="170" height="170" rx="16" /><text class="strong" x="325" y="104">Your backend</text><text class="sub" x="325" y="132">who is this?</text><text class="sub" x="325" y="152">within the limit?</text><text class="sub" x="325" y="172">save the run</text></g>
+  <g data-only="2"><path class="line dashed arrow" d="M234 160H162" marker-end="url(#d1)" /><text class="sub" x="198" y="180">accepted</text></g>
+  <g data-step="3"><path class="line arrow" d="M414 140H478" marker-end="url(#d1)" /><rect class="box blue" x="486" y="98" width="126" height="88" rx="14" /><text class="strong" x="549" y="134">Agent</text><text class="sub" x="549" y="158">n8n or code</text></g>
+  <g data-step="4"><path class="line arrow" d="M616 126L664 84" marker-end="url(#d1)" /><rect class="box" x="670" y="50" width="116" height="60" rx="11" /><text x="728" y="85">Model</text><path class="line arrow" d="M616 160L664 206" marker-end="url(#d1)" /><rect class="box" x="670" y="180" width="116" height="60" rx="11" /><text x="728" y="215">Tools</text></g>
+  <g data-step="5"><path class="line dashed accent arrow" d="M486 200C460 226 440 220 416 212" marker-end="url(#d1)" /><path class="line dashed accent arrow" d="M234 206H162" marker-end="url(#d1)" /><text class="sub" x="198" y="226">result</text><text class="strong" x="325" y="280">Result stored under the run ID</text></g>
+</svg></div><div class="stepper"><button type="button" class="prev" aria-label="Previous step">←</button><ol aria-live="polite"><li><b>1.</b> The app sends the text, an ID it made itself, and the user&#x27;s sign-in token. No provider key.</li><li><b>2.</b> Your backend checks who this is and what they may spend. Then it answers at once: &quot;accepted&quot;.</li><li><b>3.</b> It hands the work to an agent. Today that is n8n. Tomorrow it could be Python.</li><li><b>4.</b> The agent asks a model and uses tools. This can take a minute.</li><li><b>5.</b> The result is stored. The app asks for it by ID, or a notification tells the user it is ready.</li></ol><button type="button" class="next" aria-label="Next step">Next →</button></div><figcaption>The app talks to one address. Everything behind it can be replaced without an App Store release.</figcaption></figure></section><section id="how"><h2><span>2</span>How it works</h2><h3 id="part-2"><a href="#part-2">Five ways to build it</a></h3><figure class="diagram compare"><div class="kicker">From simplest to most flexible</div><div class="cols"><div class="key"><b>1. On the phone</b><ul><li>App → Apple&#x27;s model</li><li>No server, works offline</li></ul></div><div><b>2. One cloud call</b><ul><li>App → your backend → provider</li><li>A stronger model, still no agent</li></ul></div><div><b>3. Hosted workflow</b><ul><li>App → your backend → n8n → services</li><li>Many outside services</li></ul></div><div><b>4. Hosted code agent</b><ul><li>App → your backend → agent framework → tools</li><li>The agent is your product</li></ul></div></div><figcaption>Take the first one that can do the job.</figcaption></figure><p>The fifth, <strong>hybrid</strong>, puts a small router in the app. It picks one of the four for each request. The <a href="#t2">second tab</a> builds it.</p><div class="table" tabindex="0"><table><thead><tr><th></th><th>1 Phone</th><th>2 Cloud call</th><th>3 n8n</th><th>4 Code agent</th><th>5 Hybrid</th></tr></thead><tbody><tr><td>Logic runs</td><td>In the app</td><td>In your backend</td><td>In n8n</td><td>In your backend</td><td>Both</td></tr><tr><td>Prompts are in</td><td>The app</td><td>Your backend</td><td>The workflow</td><td>Your code</td><td>Both</td></tr><tr><td>Keys are in</td><td>None needed</td><td>Your backend</td><td>n8n&#x27;s encrypted store</td><td>Your server&#x27;s secret store</td><td>Server only</td></tr><tr><td>Leaves the phone</td><td>Nothing</td><td>What you send</td><td>What you send, plus what tools fetch</td><td>The same</td><td>Only what the user allows</td></tr><tr><td>Who picks the next step</td><td>Your code, or the phone&#x27;s model</td><td>Your code</td><td>The workflow, or the agent in it</td><td>The agent, within your limits</td><td>The router first</td></tr><tr><td>Waiting time</td><td>Shortest, no network</td><td>Seconds</td><td>Seconds to minutes</td><td>Seconds to minutes</td><td>Depends on the route</td></tr><tr><td>Cost to you</td><td>None per request</td><td>Per token</td><td>Tokens and a server</td><td>Tokens and a server</td><td>Lowest for its power</td></tr><tr><td>Works offline</td><td>Yes</td><td>No</td><td>No</td><td>No</td><td>The simple part does</td></tr><tr><td>Growing</td><td>Every user brings a phone</td><td>Easy</td><td>Add workers</td><td>Add servers</td><td>Phones take the small jobs</td></tr><tr><td>Change a prompt</td><td>App release</td><td>Deploy the backend</td><td>Publish the workflow</td><td>Deploy the backend</td><td>Depends on where it is</td></tr></tbody></table></div><h3 id="part-4"><a href="#part-4">Can the app call n8n directly?</a></h3><p>Technically yes. A webhook is just a URL. Even so, put your backend in between:</p><div class="table" tabindex="0"><table><thead><tr><th>Without a backend</th><th>With one</th></tr></thead><tbody><tr><td>The webhook&#x27;s secret ships in the app, where it can be extracted</td><td>The secret stays on the server</td></tr><tr><td>n8n can&#x27;t easily tell which customer is calling</td><td>The backend knows the signed-in user</td></tr><tr><td>Anyone can start runs that you pay for</td><td>Limits are checked first</td></tr><tr><td>A new workflow address needs an app release</td><td>The app never sees the address</td></tr></tbody></table></div><p>Two exceptions are fine: a prototype on your own phone, and a public form where every caller is equal and calls are limited. n8n&#x27;s newer <a href="https://docs.n8n.io/build/build-and-manage-agents/api/set-up-the-api-channel.md" target="_blank" rel="noopener noreferrer">API channel for agents</a> also expects a server as the caller. It is in Preview and needs version 2.49 or later, while the course project uses 2.32.5.</p><h3 id="part-5"><a href="#part-5">Long jobs: never keep the line open</a></h3><p>A phone goes into a tunnel, or the user locks it. If the answer only exists in that open connection, it is lost. So split the job: start it, get a receipt, collect the result later.</p><figure class="diagram art"><div class="kicker">A run that takes a minute</div><div class="scroll" tabindex="0"><svg role="img" aria-label="App to Backend: PUT /runs/ID with the text. Backend to App: &lt; 202, running. Backend to Agent: do the work. App to Backend: GET /runs/ID. Backend to App: &lt; still running. Agent to Backend: &lt; result. Backend to App: push: your result is ready. App to Backend: GET /runs/ID. Backend to App: &lt; done, with the answer" viewBox="0 0 600 519" style="min-width:450px"><defs><marker id="d6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs><path class="life" d="M100 40V513"/><rect class="box accent" x="12" y="4" width="176" height="36" rx="9"/><text class="strong" x="100" y="27">App</text><path class="life" d="M300 40V513"/><rect class="box accent" x="212" y="4" width="176" height="36" rx="9"/><text class="strong" x="300" y="27">Backend</text><path class="life" d="M500 40V513"/><rect class="box accent" x="412" y="4" width="176" height="36" rx="9"/><text class="strong" x="500" y="27">Agent</text><text class="msg" x="200" y="72">PUT /runs/ID with the</text><text class="msg" x="200" y="90">text</text><path class="line" marker-end="url(#d6)" d="M100 101H297"/><text class="msg" x="200" y="137">202, running</text><path class="line dashed" marker-end="url(#d6)" d="M300 148H103"/><text class="msg" x="400" y="184">do the work</text><path class="line" marker-end="url(#d6)" d="M300 195H497"/><text class="msg" x="200" y="231">GET /runs/ID</text><path class="line" marker-end="url(#d6)" d="M100 242H297"/><text class="msg" x="200" y="278">still running</text><path class="line dashed" marker-end="url(#d6)" d="M300 289H103"/><text class="msg" x="400" y="325">result</text><path class="line dashed" marker-end="url(#d6)" d="M500 336H303"/><text class="msg" x="200" y="372">push: your result is</text><text class="msg" x="200" y="390">ready</text><path class="line" marker-end="url(#d6)" d="M300 401H103"/><text class="msg" x="200" y="437">GET /runs/ID</text><path class="line" marker-end="url(#d6)" d="M100 448H297"/><text class="msg" x="200" y="484">done, with the answer</text><path class="line dashed" marker-end="url(#d6)" d="M300 495H103"/></svg></div><figcaption>The connection may drop at any time. The run ID survives.</figcaption></figure><p><strong>The app creates the ID.</strong> This is the trick that makes retries safe. If the first request got through but its reply was lost, the app sends the same ID again, and the server sees a run it already knows.</p><div class="table" tabindex="0"><table><thead><tr><th>How to learn it is done</th><th>Use it when</th></tr></thead><tbody><tr><td>Ask every few seconds</td><td>The user is watching, and it takes under a minute</td></tr><tr><td>Stream the text</td><td>You want words to appear as they are written</td></tr><tr><td>A visible push notification</td><td>It takes minutes and the user has left</td></tr></tbody></table></div><p>A <em>silent</em> push is not enough. Apple treats it as low priority and <a href="https://developer.apple.com/documentation/usernotifications/pushing-background-updates-to-your-app" target="_blank" rel="noopener noreferrer">does not guarantee delivery</a>. Use it only to refresh early, and always check again when the app opens.</p></section><section id="practice"><h2><span>3</span>In practice</h2><h3 id="part-7"><a href="#part-7">The app&#x27;s side, complete</a></h3><div class="snippet"><div><span>HostedAgent.swift</span><button type="button" class="copy">Copy</button></div><pre tabindex="0"><code><i class="k">import</i> Foundation
+
+<i class="k">struct</i> AgentRun: Codable, Sendable {
+    <i class="k">enum</i> Status: String, Codable, Sendable { <i class="k">case</i> running, <i class="k">done</i>, failed }
+    <i class="k">let</i> id: UUID
+    <i class="k">let</i> status: Status
+    <i class="k">let</i> answer: String?
+}
+
+<i class="k">enum</i> HostedAgentError: Error { <i class="k">case</i> signInNeeded, busy, failed }
+
+<i class="k">struct</i> HostedAgent: Sendable {
+    <i class="k">let</i> baseURL: URL                               <i class="c">// your backend, never n8n or a provider</i>
+    <i class="k">let</i> token: <i class="k">@Sendable</i> () <i class="k">async</i> <i class="k">throws</i> -&gt; String <i class="c">// the user&#x27;s login token</i>
+    <i class="k">var</i> session = URLSession.shared
+    <i class="k">var</i> pause = Duration.seconds(<i class="n">2</i>)
+
+    <i class="k">func</i> run(_ text: String, id: UUID = UUID()) <i class="k">async</i> <i class="k">throws</i> -&gt; String {
+        <i class="k">var</i> run = <i class="k">try</i> <i class="k">await</i> send(<i class="s">&quot;PUT&quot;</i>, id, body: [<i class="s">&quot;text&quot;</i>: text])
+        <i class="k">while</i> run.status == .running {
+            <i class="k">try</i> <i class="k">await</i> Task.sleep(<i class="k">for</i>: pause)       <i class="c">// throws at once if the user cancels</i>
+            run = <i class="k">try</i> <i class="k">await</i> send(<i class="s">&quot;GET&quot;</i>, id)
+        }
+        <i class="k">guard</i> run.status == .<i class="k">done</i>, <i class="k">let</i> answer = run.answer <i class="k">else</i> { <i class="k">throw</i> HostedAgentError.failed }
+        <i class="k">return</i> answer
+    }
+
+    <i class="k">private</i> <i class="k">func</i> send(_ method: String, _ id: UUID, body: [String: String]? = <i class="k">nil</i>) <i class="k">async</i> <i class="k">throws</i> -&gt; AgentRun {
+        <i class="k">var</i> request = URLRequest(url: baseURL.appending(path: <i class="s">&quot;runs/\(id.uuidString)&quot;</i>))
+        request.httpMethod = method
+        request.httpBody = <i class="k">try</i> body.map { <i class="k">try</i> JSONEncoder().encode($<i class="n">0</i>) }
+        request.setValue(<i class="s">&quot;application/json&quot;</i>, forHTTPHeaderField: <i class="s">&quot;Content-Type&quot;</i>)
+        request.setValue(<i class="s">&quot;Bearer \(try await token())&quot;</i>, forHTTPHeaderField: <i class="s">&quot;Authorization&quot;</i>)
+
+        <i class="k">let</i> (data, response) = <i class="k">try</i> <i class="k">await</i> session.data(<i class="k">for</i>: request)
+        <i class="k">switch</i> (response <i class="k">as</i>? HTTPURLResponse)?.statusCode ?? <i class="n">0</i> {
+        <i class="k">case</i> <i class="n">200</i>..&lt;<i class="n">300</i>: <i class="k">return</i> <i class="k">try</i> JSONDecoder().decode(AgentRun.<i class="k">self</i>, <i class="k">from</i>: data)
+        <i class="k">case</i> <i class="n">401</i>: <i class="k">throw</i> HostedAgentError.signInNeeded
+        <i class="k">case</i> <i class="n">429</i>, <i class="n">503</i>: <i class="k">throw</i> HostedAgentError.busy
+        <i class="k">default</i>: <i class="k">throw</i> HostedAgentError.failed
+        }
+    }
+}</code></pre></div><p>Save the ID before you send, and pass the same one after a restart. The app then picks up the running job instead of paying for a second one.</p><p>Cancelling stops the <em>waiting</em>, not the server. If a run is expensive, add a <code>DELETE /runs/ID</code> that tells the backend to stop too.</p><h3 id="part-9"><a href="#part-9">The answer should have a shape</a></h3><p>For anything more than text, return fields, not a paragraph your app must take apart:</p><div class="snippet"><div><span>Itinerary.swift</span><button type="button" class="copy">Copy</button></div><pre tabindex="0"><code><i class="k">struct</i> Itinerary: Codable, Sendable {
+    <i class="k">struct</i> Option: Codable, Sendable, Identifiable {
+        <i class="k">let</i> id: String            <i class="c">// the server&#x27;s offer ID, used when booking</i>
+        <i class="k">let</i> title: String
+        <i class="k">let</i> priceInCents: Int
+        <i class="k">let</i> expiresAt: Date
+    }
+    <i class="k">let</i> summary: String           <i class="c">// written by the model</i>
+    <i class="k">let</i> options: [Option]         <i class="c">// copied from the search service, never from the model</i>
+}</code></pre></div><p>Prices come from the service that found them. The model may describe them, but it must not be the one that types them. For <code>expiresAt</code>, set the decoder&#x27;s <code>dateDecodingStrategy</code> to the format your server sends.</p><h3 id="part-11"><a href="#part-11">Three stand-ins while you develop</a></h3><div class="table" tabindex="0"><table><thead><tr><th>Stand-in</th><th>What it proves</th><th>Cost</th></tr></thead><tbody><tr><td>A fake provider in Swift</td><td>Screens and routing</td><td>Free</td></tr><tr><td>Your backend on the Mac with a fake agent</td><td>Networking, errors, cancelling</td><td>Free</td></tr><tr><td>Your backend on the Mac with Ollama</td><td>The whole path with a real model</td><td>Free</td></tr></tbody></table></div><p>Tested this way: the Swift client above ran against a small local Python server with a fake agent. A normal run, a cancelled one and a rejected sign-in all behaved. That server is in <a href="https://engsulta.github.io/learning-hub/#/ai/building-custom-agents" target="_blank" rel="noopener noreferrer">Part 3</a>.</p></section><section id="watch"><h2><span>4</span>Watch out</h2><ul><li><strong>A key in the app is a public key.</strong> Hiding it in a file, in code or behind a &quot;secret&quot; name only slows people down a little.</li><li><strong>Don&#x27;t trust an ID from the chat.</strong> &quot;Show order 4711&quot; must still pass the check &quot;does 4711 belong to this user?&quot; on your server.</li><li><strong><code>localhost</code> on a real iPhone is the iPhone.</strong> The simulator can reach your Mac that way. A device needs the Mac&#x27;s network address.</li><li><strong>One request can cost far more than another.</strong> An agent may make eight model calls for one question. Limit rounds and money, not only requests.</li><li><strong>Show what is happening.</strong> &quot;Searching flights…&quot; makes twenty seconds bearable. A spinner doesn&#x27;t.</li></ul></section><section id="check"><h2><span>5</span>Check yourself</h2><div class="quiz"><details><summary><span>Can your iOS app safely contain a commercial API key?</span></summary><p>No. Whatever is in the app can be read by its users. The key belongs on your server, and the app sends only the user&#x27;s own token.</p></details><details><summary><span>The user taps Send, the train enters a tunnel, and no reply arrives. How do you avoid a second run?</span></summary><p>Send the same run ID again. The server recognizes it and returns the existing run.</p></details><details><summary><span>You replace n8n with Python behind the backend. What changes in the app?</span></summary><p>Nothing, if the contract stays the same. That is the reason for the backend.</p></details><details><summary><span>Can Apple Foundation Models replace a whole hosted workflow?</span></summary><p>Sometimes, when the tools are on the phone too and the app is open. Not when the work must continue while the app is closed, or needs secrets of other systems.</p></details><details><summary><span>Why return an offer ID and price from the search service instead of letting the model write them?</span></summary><p>The model can mistype or invent a number. An ID from the service can be checked again when booking.</p></details></div></section><section id="keep"><h2><span>6</span>Keep this</h2><div class="table" tabindex="0"><table><thead><tr><th>Rule</th><th>Why</th></tr></thead><tbody><tr><td>The app knows one address: yours</td><td>Everything behind it can change</td></tr><tr><td>The app makes the run ID</td><td>Retries are safe</td></tr><tr><td>Start, receipt, collect</td><td>Phones lose connections</td></tr><tr><td>Fields from services, words from the model</td><td>Facts stay facts</td></tr><tr><td>Take the simplest of the five</td><td>Each step adds cost and waiting</td></tr></tbody></table></div><p><strong>Next:</strong> <a href="#t2">who chooses the route, who agrees, and who pays</a>.</p></section></div><div class="panel" role="tabpanel" id="t2" aria-labelledby="tab-2"><nav aria-label="Lesson sections"><div><a href="#t2-idea">Idea</a><a href="#t2-how">How</a><a href="#t2-practice">Practice</a><a href="#t2-watch">Watch out</a><a href="#t2-check">Check</a><a href="#t2-keep">Keep</a></div></nav><section id="t2-idea"><h2><span>1</span>The big idea</h2><p>This is the app you want to build: small jobs stay on the phone, hard ones may go to a provider, big ones go to an agent. The user agrees first and stays in control of the money.</p><p>It sounds like one feature. It is really four questions, asked in this order:</p><figure class="diagram flow"><div class="kicker">Four questions before anything leaves the phone</div><ol class="chain"><li><b>Can the phone do it?</b><span>Then stop here: free and private</span></li><li class="key"><b>May the data leave?</b><span>Ask, and name the receiver</span></li><li><b>May it cost this much?</b><span>Estimate, compare with the limit</span></li><li><b>Is it really allowed?</b><span>The server checks sign-in and budget again</span></li></ol><figcaption>The first &quot;no&quot; ends the trip, and the phone&#x27;s own model answers instead.</figcaption></figure><p>The first three run in the app, for speed and honesty. The last one runs on the server, because an app can be changed by whoever owns the phone.</p></section><section id="t2-how"><h2><span>2</span>How it works</h2><h3 id="part-2002"><a href="#part-2002">Who is responsible for what</a></h3><figure class="diagram art"><div class="kicker">The router and its helpers</div><div class="scroll" tabindex="0"><svg viewBox="0 0 800 350" role="img" aria-label="The router and its helpers" style="min-width:560px"><defs><marker id="d2003" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs>
+  <rect class="box ghost" x="14" y="14" width="490" height="322" rx="18" /><text class="start strong" x="34" y="42">In the app</text>
+  <rect class="box accent" x="180" y="120" width="150" height="74" rx="13" /><text class="strong" x="255" y="152">AIRouter</text><text class="sub" x="255" y="174">picks one</text>
+  <rect class="box" x="34" y="66" width="122" height="46" rx="9" /><text x="95" y="94">Your screens</text><path class="line arrow" d="M126 116L176 142" marker-end="url(#d2003)" />
+  <rect class="box" x="34" y="232" width="138" height="52" rx="9" /><text x="103" y="263">ConsentManager</text>
+  <rect class="box" x="184" y="232" width="138" height="52" rx="9" /><text x="253" y="263">CostEstimator</text>
+  <rect class="box" x="334" y="232" width="138" height="52" rx="9" /><text x="403" y="263">UsageTracker</text>
+  <path class="line both" d="M200 198L130 228" marker-end="url(#d2003)" marker-start="url(#d2003)" /><path class="line both" d="M255 200V226" marker-end="url(#d2003)" marker-start="url(#d2003)" /><path class="line both" d="M310 198L380 228" marker-end="url(#d2003)" marker-start="url(#d2003)" />
+  <path class="line accent arrow" d="M334 140L372 98" marker-end="url(#d2003)" /><rect class="box accent" x="350" y="48" width="138" height="46" rx="9" /><text x="419" y="76">On-device</text>
+  <path class="line arrow" d="M334 162H526" marker-end="url(#d2003)" /><text class="sub" x="426" y="152">with consent</text>
+  <rect class="box ghost" x="526" y="14" width="260" height="322" rx="18" /><text class="start strong" x="546" y="42">On your server</text>
+  <rect class="box blue" x="546" y="66" width="220" height="46" rx="9" /><text x="656" y="94">Sign-in, real budget</text>
+  <rect class="box blue" x="546" y="136" width="220" height="46" rx="9" /><text x="656" y="164">Provider keys</text>
+  <rect class="box blue" x="546" y="206" width="220" height="46" rx="9" /><text x="656" y="234">Agents and tools</text>
+  <rect class="box blue" x="546" y="276" width="220" height="46" rx="9" /><text x="656" y="304">Payment records</text>
+</svg></div><figcaption>The app asks and explains. The server decides and counts.</figcaption></figure><div class="table" tabindex="0"><table><thead><tr><th>Concern</th><th>In the app</th><th>On the server</th></tr></thead><tbody><tr><td>Which route</td><td>Yes, it knows about offline and the phone&#x27;s model</td><td>May refuse or choose a cheaper model</td></tr><tr><td>Consent</td><td>Shows the sheet, remembers the choice</td><td>Records it, refuses without it</td></tr><tr><td>Price</td><td>Shows an estimate</td><td>Knows the real cost afterwards</td></tr><tr><td>Limit</td><td>Shows what is left</td><td><strong>Enforces it</strong></td></tr><tr><td>Keys, prompts for paid models</td><td>Never</td><td>Yes</td></tr><tr><td>Dangerous actions</td><td>Shows the exact action and asks</td><td>Checks that the approval matches the action</td></tr></tbody></table></div><h3 id="part-2004"><a href="#part-2004">Didn&#x27;t the first lesson say &quot;don&#x27;t write your own provider protocol&quot;?</a></h3><p>It did: <a href="https://engsulta.github.io/learning-hub/#/ai/apple-foundation-models" target="_blank" rel="noopener noreferrer">Apple&#x27;s `LanguageModel`</a> already is that protocol, <em>for models</em>. But a hosted agent is not a model. It is a whole service that takes a task and returns a result minutes later. So this lesson&#x27;s <code>AIProvider</code> sits one level higher and means &quot;anything that can finish this task&quot;. Inside an on-device or direct provider, keep using Apple&#x27;s types.</p><h3 id="part-2005"><a href="#part-2005">Which route fits which request?</a></h3><figure class="diagram advisor"><div class="kicker">Choose an architecture for a feature</div><div class="chips" role="group" aria-label="Requirements"><button type="button" aria-pressed="false">Simple text change</button><button type="button" aria-pressed="false">Complex reasoning</button><button type="button" aria-pressed="false">Several outside services</button><button type="button" aria-pressed="false">Sensitive personal data</button><button type="button" aria-pressed="false">Must work offline</button><button type="button" aria-pressed="false">User refuses paid cloud use</button></div><div class="advice" aria-live="polite" data-advisor="{&quot;places&quot;: [{&quot;name&quot;: &quot;On the phone&quot;, &quot;text&quot;: &quot;Apple Foundation Models in your app. Free, private, limited.&quot;}, {&quot;name&quot;: &quot;Your backend and one model call&quot;, &quot;text&quot;: &quot;Your server adds the key, limits usage and calls a provider once.&quot;}, {&quot;name&quot;: &quot;Your backend and a hosted agent&quot;, &quot;text&quot;: &quot;Your server passes the task to n8n or a code agent with tools.&quot;}, {&quot;name&quot;: &quot;Hybrid with consent&quot;, &quot;text&quot;: &quot;The phone does the private part and sends only a small, approved part out.&quot;}], &quot;needs&quot;: [{&quot;name&quot;: &quot;Simple text change&quot;, &quot;why&quot;: [[&quot;+&quot;, &quot;Short rewriting and summaries are what this model is for.&quot;], [&quot;~&quot;, &quot;Works, but adds a network and a bill.&quot;], [&quot;~&quot;, &quot;Far more machinery than you need.&quot;], [&quot;~&quot;, &quot;The phone alone is enough.&quot;]]}, {&quot;name&quot;: &quot;Complex reasoning&quot;, &quot;why&quot;: [[&quot;-&quot;, &quot;The phone&amp;#x27;s model is too small for this.&quot;], [&quot;+&quot;, &quot;Pick a strong model for this one call.&quot;], [&quot;+&quot;, &quot;It can use a strong model and check its own steps.&quot;], [&quot;+&quot;, &quot;The router sends only the hard requests out.&quot;]]}, {&quot;name&quot;: &quot;Several outside services&quot;, &quot;why&quot;: [[&quot;-&quot;, &quot;Their secrets can&amp;#x27;t live in an app.&quot;], [&quot;-&quot;, &quot;One call can&amp;#x27;t act in several systems.&quot;], [&quot;+&quot;, &quot;This is what agents and workflows are for.&quot;], [&quot;+&quot;, &quot;The app hands this part to the agent.&quot;]]}, {&quot;name&quot;: &quot;Sensitive personal data&quot;, &quot;why&quot;: [[&quot;+&quot;, &quot;Nothing leaves the phone.&quot;], [&quot;~&quot;, &quot;Needs clear permission, and you become responsible for the data.&quot;], [&quot;~&quot;, &quot;Every connected service may see it.&quot;], [&quot;+&quot;, &quot;It stays on the phone, and only what the user approves leaves.&quot;]]}, {&quot;name&quot;: &quot;Must work offline&quot;, &quot;why&quot;: [[&quot;+&quot;, &quot;The model is already there.&quot;], [&quot;-&quot;, &quot;No network, no answer.&quot;], [&quot;-&quot;, &quot;No network, no answer.&quot;], [&quot;~&quot;, &quot;Only the simple part works offline.&quot;]]}, {&quot;name&quot;: &quot;User refuses paid cloud use&quot;, &quot;why&quot;: [[&quot;+&quot;, &quot;It costs nothing per request.&quot;], [&quot;-&quot;, &quot;Every request costs money.&quot;], [&quot;-&quot;, &quot;Every request costs money.&quot;], [&quot;~&quot;, &quot;Falls back to the phone when the user says no.&quot;]]}], &quot;none&quot;: &quot;These requirements pull in opposite directions. For example, no app can reach outside services while offline. Split the feature: do the offline part now, and queue the rest until there is a network and a yes.&quot;}"></div><figcaption>Select everything that is true for your feature. The simplest route that fits wins.</figcaption></figure></section><section id="t2-practice"><h2><span>3</span>In practice</h2><h3 id="part-2007"><a href="#part-2007">The router</a></h3><div class="snippet"><div><span>AIRouter.swift · iOS 26</span><button type="button" class="copy">Copy</button></div><pre tabindex="0"><code><i class="k">import</i> FoundationModels
+
+<i class="k">struct</i> AITask: Sendable {
+    <i class="k">var</i> prompt: String
+    <i class="k">var</i> needsServices = <i class="k">false</i>      <i class="c">// orders, flights, a CRM…</i>
+    <i class="k">var</i> isHard = <i class="k">false</i>             <i class="c">// more reasoning than the phone&#x27;s model manages</i>
+    <i class="k">var</i> isPersonal = <i class="k">false</i>         <i class="c">// the consent sheet says so clearly</i>
+}
+
+<i class="c">/// Anything that can finish a task: a model, or a whole agent on a server.</i>
+<i class="k">protocol</i> AIProvider: Sendable {
+    <i class="k">var</i> name: String { get }
+    <i class="k">var</i> leavesDevice: Bool { get }
+    <i class="k">func</i> run(_ task: AITask) <i class="k">async</i> <i class="k">throws</i> -&gt; String
+}
+
+<i class="k">struct</i> AIRouter: Sendable {
+    <i class="k">let</i> onDevice: <i class="k">any</i> AIProvider
+    <i class="k">let</i> cloud: <i class="k">any</i> AIProvider           <i class="c">// one model call, through your backend</i>
+    <i class="k">let</i> hosted: <i class="k">any</i> AIProvider          <i class="c">// an agent with tools, on your backend</i>
+    <i class="k">let</i> consent: ConsentManager
+    <i class="k">let</i> costs: CostEstimator
+    <i class="k">let</i> usage: UsageTracker
+
+    <i class="k">func</i> run(_ task: AITask) <i class="k">async</i> <i class="k">throws</i> -&gt; (answer: String, by: String) {
+        <i class="k">let</i> choice = task.needsServices ? hosted : task.isHard ? cloud : onDevice
+        <i class="k">guard</i> choice.leavesDevice <i class="k">else</i> { <i class="k">return</i> (<i class="k">try</i> <i class="k">await</i> choice.run(task), choice.name) }
+
+        <i class="k">let</i> cents = costs.cents(<i class="k">for</i>: task)
+        <i class="k">guard</i> <i class="k">await</i> consent.allows(choice.name, task: task, cents: cents),
+              <i class="k">await</i> usage.reserve(cents: cents)
+        <i class="k">else</i> { <i class="k">return</i> (<i class="k">try</i> <i class="k">await</i> onDevice.run(task), onDevice.name) }
+
+        <i class="k">do</i> {
+            <i class="k">return</i> (<i class="k">try</i> <i class="k">await</i> choice.run(task), choice.name)
+        } <i class="k">catch</i> <i class="k">is</i> CancellationError {
+            <i class="k">throw</i> CancellationError()
+        } <i class="k">catch</i> <i class="k">where</i> !task.needsServices {
+            <i class="k">return</i> (<i class="k">try</i> <i class="k">await</i> onDevice.run(task), onDevice.name)
+        }
+    }
+}</code></pre></div><p>Look at the last <code>catch</code>. A failed <em>question</em> may fall back to the phone&#x27;s model. A failed task that <em>needs services</em> must not, because the phone&#x27;s model would invent flights. There, the error is the honest answer.</p><p>The router returns <em>who</em> answered, so the screen can say &quot;Answered on this iPhone&quot;.</p><h3 id="part-2009"><a href="#part-2009">The helpers</a></h3><div class="snippet"><div><span>Providers and helpers</span><button type="button" class="copy">Copy</button></div><pre tabindex="0"><code><i class="k">struct</i> OnDeviceProvider: AIProvider {
+    <i class="k">let</i> name = <i class="s">&quot;On this iPhone&quot;</i>, leavesDevice = <i class="k">false</i>
+    <i class="k">func</i> run(_ task: AITask) <i class="k">async</i> <i class="k">throws</i> -&gt; String {
+        <i class="k">try</i> <i class="k">await</i> LanguageModelSession().respond(to: task.prompt).content
+    }
+}
+
+<i class="k">struct</i> RemoteProvider: AIProvider {
+    <i class="k">let</i> name: String, leavesDevice = <i class="k">true</i>
+    <i class="k">let</i> agent: HostedAgent              <i class="c">// the client from the first tab</i>
+    <i class="k">func</i> run(_ task: AITask) <i class="k">async</i> <i class="k">throws</i> -&gt; String { <i class="k">try</i> <i class="k">await</i> agent.run(task.prompt) }
+}
+
+<i class="k">struct</i> MockProvider: AIProvider {
+    <i class="k">let</i> name: String
+    <i class="k">var</i> leavesDevice = <i class="k">false</i>
+    <i class="k">var</i> reply: Result&lt;String, <i class="k">any</i> Error&gt; = .success(<i class="s">&quot;ok&quot;</i>)
+    <i class="k">func</i> run(_ task: AITask) <i class="k">async</i> <i class="k">throws</i> -&gt; String { <i class="k">try</i> reply.get() }
+}
+
+<i class="k">struct</i> ConsentManager: Sendable {
+    <i class="c">/// Shows a sheet with the provider&#x27;s name, what is sent and the price.</i>
+    <i class="k">let</i> ask: <i class="k">@Sendable</i> (_ provider: String, _ task: AITask, _ cents: Double) <i class="k">async</i> -&gt; Bool
+    <i class="k">func</i> allows(_ provider: String, task: AITask, cents: Double) <i class="k">async</i> -&gt; Bool {
+        <i class="k">await</i> ask(provider, task, cents)
+    }
+}
+
+<i class="k">struct</i> CostEstimator: Sendable {
+    <i class="k">var</i> centsPerThousandCharacters: Double      <i class="c">// sent by your backend, not written here</i>
+    <i class="k">func</i> cents(<i class="k">for</i> task: AITask) -&gt; Double {
+        Double(task.prompt.count) / <i class="n">1_000</i> * centsPerThousandCharacters
+    }
+}
+
+<i class="k">actor</i> UsageTracker {
+    <i class="k">let</i> monthlyLimit: Double
+    <i class="k">private</i>(set) <i class="k">var</i> spent = <i class="n">0.0</i>
+    <i class="k">init</i>(monthlyLimit: Double) { <i class="k">self</i>.monthlyLimit = monthlyLimit }
+
+    <i class="k">func</i> reserve(cents: Double) -&gt; Bool {
+        <i class="k">guard</i> spent + cents &lt;= monthlyLimit <i class="k">else</i> { <i class="k">return</i> <i class="k">false</i> }
+        spent += cents
+        <i class="k">return</i> <i class="k">true</i>
+    }
+}</code></pre></div><p><code>UsageTracker</code> is an actor, so two requests at the same moment can&#x27;t both use the last cent. Its number is only what the app <em>shows</em>. The server keeps the real one, and corrects this estimate after each run. The estimate also ignores the length of the answer, which often costs more than the question. Ask your backend for a better one before you show prices.</p><h3 id="part-2011"><a href="#part-2011">Test the promises, not the models</a></h3><div class="snippet"><div><span>RouterTests.swift</span><button type="button" class="copy">Copy</button></div><pre tabindex="0"><code><i class="k">func</i> router(yes: Bool, limit: Double = <i class="n">100</i>, cloud: Result&lt;String, <i class="k">any</i> Error&gt; = .success(<i class="s">&quot;cloud&quot;</i>)) -&gt; AIRouter {
+    AIRouter(
+        onDevice: MockProvider(name: <i class="s">&quot;phone&quot;</i>, reply: .success(<i class="s">&quot;phone&quot;</i>)),
+        cloud: MockProvider(name: <i class="s">&quot;c&quot;</i>, leavesDevice: <i class="k">true</i>, reply: cloud),
+        hosted: MockProvider(name: <i class="s">&quot;h&quot;</i>, leavesDevice: <i class="k">true</i>, reply: cloud),
+        consent: ConsentManager { _, _, _ <i class="k">in</i> yes },
+        costs: CostEstimator(centsPerThousandCharacters: <i class="n">1000</i>),
+        usage: UsageTracker(monthlyLimit: limit))
+}
+
+<i class="k">@Test</i> <i class="k">func</i> routes() <i class="k">async</i> <i class="k">throws</i> {
+    <i class="k">let</i> hard = AITask(prompt: <i class="s">&quot;Plan&quot;</i>, isHard: <i class="k">true</i>)
+    <i class="k">#expect</i>(<i class="k">try</i> <i class="k">await</i> router(yes: <i class="k">true</i>).run(hard).answer == <i class="s">&quot;cloud&quot;</i>)
+    <i class="k">#expect</i>(<i class="k">try</i> <i class="k">await</i> router(yes: <i class="k">false</i>).run(hard).answer == <i class="s">&quot;phone&quot;</i>)            <i class="c">// a no is respected</i>
+    <i class="k">#expect</i>(<i class="k">try</i> <i class="k">await</i> router(yes: <i class="k">true</i>, limit: <i class="n">3</i>).run(hard).answer == <i class="s">&quot;phone&quot;</i>)   <i class="c">// so is the limit</i>
+}</code></pre></div><p>These checks, and four more for failures and cancelling, passed on Xcode 27.1. No provider was called.</p><h3 id="part-2013"><a href="#part-2013">Change the provider without touching the screens</a></h3><p>During development, your backend uses Ollama. In production, it uses a paid provider. The app can&#x27;t tell. On the backend, a move to another service that speaks OpenAI&#x27;s format is often three settings: address, key and model name.</p><p><strong>But the same format is not the same behavior.</strong> This is what the vendors themselves say:</p><div class="table" tabindex="0"><table><thead><tr><th>What differs</th><th>Example, checked December 2026</th></tr></thead><tbody><tr><td>Remembering the conversation</td><td>Ollama <a href="https://docs.ollama.com/api/openai-compatibility" target="_blank" rel="noopener noreferrer">supports only the stateless kind</a> of OpenAI&#x27;s Responses API. You resend the history</td></tr><tr><td>Guaranteed tool arguments</td><td>Claude&#x27;s OpenAI-compatible endpoint <a href="https://platform.claude.com/docs/en/api/openai-sdk" target="_blank" rel="noopener noreferrer">ignores `strict`</a>, so arguments may not match your schema</td></tr><tr><td>Purpose</td><td>Anthropic describes that endpoint as meant for testing and comparing, not as a long-term production solution for most uses</td></tr><tr><td>How much fits</td><td>Ollama&#x27;s <a href="https://docs.ollama.com/faq" target="_blank" rel="noopener noreferrer">default context is 4,096 tokens</a>. Cloud models read far more</td></tr><tr><td>Choosing tools</td><td>A smaller model may skip a tool, or call the wrong one, with exactly the same prompt</td></tr></tbody></table></div><p>So keep the app&#x27;s contract stable, check every tool argument yourself, and run your test questions again after every change.</p><h3 id="part-2014"><a href="#part-2014">Who pays?</a></h3><figure class="diagram compare"><div class="kicker">Three ways to pay for AI</div><div class="cols"><div><b>You pay</b><ul><li>Simplest for users</li><li>Needs hard limits per user</li><li>One viral week can hurt</li><li>Good for small features</li></ul></div><div class="key"><b>The user pays you</b><ul><li>Subscription or credits</li><li>In the app this normally means in-app purchase</li><li>Your server counts what is used</li><li>Good for a real product</li></ul></div><div><b>The user brings a key</b><ul><li>They pay the provider</li><li>You must store a secret of theirs</li><li>Few people have a key</li><li>Good for developer tools</li></ul></div></div><figcaption>Decide this early. It changes your backend, your screens and your App Store review.</figcaption></figure><p>What Apple&#x27;s <a href="https://developer.apple.com/app-store/review/guidelines/" target="_blank" rel="noopener noreferrer">guidelines</a> say:</p><ul><li><strong>3.1.1:</strong> unlocking features in the app, including subscriptions and credits, must use in-app purchase. Bought credits may not expire.</li><li><strong>3.1.1(a):</strong> links to other ways of paying depend on the country&#x27;s store. The United States store has its own rules.</li><li><strong>3.1.3(b):</strong> what users bought on your website may work in the app, if it is also offered as an in-app purchase.</li><li><strong>5.1.2:</strong> say clearly when personal data goes to third-party AI, and get explicit permission first.</li></ul><p><strong>Bring your own key</strong> isn&#x27;t mentioned by name. Guideline 3.1.1 does forbid unlocking features with your own mechanisms &quot;such as license keys&quot;. A provider key pays for a service outside your app, which is different, but it is a gray area. Ask App Review before you build a business on it. If you do it: keep the key in the Keychain, send it only to that provider, let the user delete it, and suggest a key with a spending limit.</p><h3 id="part-2016"><a href="#part-2016">A consent sheet that is honest</a></h3><div class="table" tabindex="0"><table><thead><tr><th>It should say</th><th>Example</th></tr></thead><tbody><tr><td>Who receives it</td><td>&quot;Claude, by Anthropic, through our server&quot;</td></tr><tr><td>What exactly</td><td>&quot;This note, 412 words. Not your other notes&quot;</td></tr><tr><td>Why</td><td>&quot;The iPhone&#x27;s model can&#x27;t plan this&quot;</td></tr><tr><td>Price or allowance</td><td>&quot;About 2 of your 100 credits&quot;</td></tr><tr><td>A real alternative</td><td>&quot;Use the simpler answer on this iPhone&quot;</td></tr></tbody></table></div><p>Remember a yes per provider and per kind of data. Let the user take it back in Settings.</p></section><section id="t2-watch"><h2><span>4</span>Watch out</h2><ul><li><strong>A limit in the app is a display.</strong> Someone can remove it. The server must refuse.</li><li><strong>Silent fallback confuses people.</strong> If the phone answered instead of the cloud, say so.</li><li><strong>Consent for Claude is not consent for Gemini.</strong> If the server can switch provider, the sheet must name all of them.</li><li><strong>Prices change.</strong> Load them from your server. A price written in the app is wrong after the first update.</li><li><strong>Reserve before, correct after.</strong> If you only count when the answer arrives, twenty requests at once can all pass the limit.</li></ul></section><section id="t2-check"><h2><span>5</span>Check yourself</h2><div class="quiz"><details><summary><span>Why must the server check the budget if the app already did?</span></summary><p>The app runs on someone else&#x27;s device and can be changed. The app&#x27;s number is for display.</p></details><details><summary><span>The cloud is down and the user asked for flight options. Why not fall back to the phone&#x27;s model?</span></summary><p>It has no access to flights and would make them up. An honest error is better than an invented flight.</p></details><details><summary><span>You change the backend from Ollama to a paid provider. The API format is the same. What can still break?</span></summary><p>Tool choice, argument format, the length of text it can read, and writing style. Run your test questions again.</p></details><details><summary><span>A user pays for AI credits in your app. What does Apple require?</span></summary><p>Normally in-app purchase, and bought credits may not expire. Rules for external payment links differ by country.</p></details><details><summary><span>Two hard requests start at the same moment, with budget for one. What does the actor change?</span></summary><p>It handles one <code>reserve</code> at a time. The second sees the reduced budget and stays on the phone.</p></details></div></section><section id="t2-keep"><h2><span>6</span>Keep this</h2><div class="table" tabindex="0"><table><thead><tr><th>Piece</th><th>One sentence</th></tr></thead><tbody><tr><td><code>AIProvider</code></td><td>Anything that can finish a task</td></tr><tr><td><code>AIRouter</code></td><td>Phone first, then ask, then send</td></tr><tr><td><code>ConsentManager</code></td><td>Names the receiver and the data</td></tr><tr><td><code>CostEstimator</code></td><td>A guess, shown before</td></tr><tr><td><code>UsageTracker</code></td><td>A display in the app, the truth on the server</td></tr></tbody></table></div><p><strong>Build in this order:</strong> router with mocks → on-device provider → consent sheet → backend with a fake agent → Ollama behind the backend → a paid provider with a spending cap → payment.</p><p><strong>Continue:</strong> Part 3, <a href="https://engsulta.github.io/learning-hub/#/ai/building-custom-agents" target="_blank" rel="noopener noreferrer">Building custom AI agents</a>, opens the box marked &quot;agent&quot; and asks where its loop should run.</p></section></div>
+<footer><a href="#top">Back to top ↑</a></footer></main>
+<script>
+const root=document.documentElement,$$=(s,r=document)=>[...r.querySelectorAll(s)],theme=document.getElementById('theme');
+const store={get(){try{return localStorage.getItem('tone')}catch{}},set(v){try{localStorage.setItem('tone',v)}catch{}}};
+function tone(v){root.dataset.tone=v;theme.textContent=v==='dark'?'Light':'Dark'}
+tone((new URLSearchParams(location.search).get('tone')||store.get())==='light'?'light':'dark');
+theme.onclick=()=>{const v=root.dataset.tone==='dark'?'light':'dark';tone(v);store.set(v)};
+document.getElementById('print').onclick=()=>print();
+// Inside the hub the outer page owns the theme and the way back.
+if(window.parent!==window){
+ root.classList.add('framed');
+ addEventListener('message',e=>{if(e.source===window.parent&&(e.data?.tone==='light'||e.data?.tone==='dark'))tone(e.data.tone)});
+}
+const panels=$$('.panel'),tabs=$$('.tabs button');
+function openTab(p){panels.forEach((x,i)=>{x.hidden=x!==p;tabs[i].setAttribute('aria-selected',x===p);tabs[i].tabIndex=x===p?0:-1})}
+// A link to anything inside a tab opens that tab first.
+function jump(){
+ if(!panels.length)return;
+ const to=location.hash.length>1&&document.getElementById(location.hash.slice(1)),p=to&&to.closest('.panel');
+ if(p&&p.hidden!==false||!panels.some(x=>x.hidden))openTab(p||panels[0]);
+ if(p)to.scrollIntoView();track()}
+tabs.forEach((b,i)=>{b.onclick=()=>{openTab(panels[i]);const top=document.querySelector('.tabs').getBoundingClientRect().top;if(top<0)scrollBy(0,top);track()};
+ b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();n.click()}}});
+function track(){const links=$$('nav a').filter(a=>a.offsetParent);const seen=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();links.forEach(a=>a.classList.toggle('on',a===seen))}
+addEventListener('scroll',track,{passive:true});addEventListener('resize',track);addEventListener('load',track);addEventListener('hashchange',jump);track();jump();
+$$('.copy').forEach(b=>b.onclick=async()=>{
+ const code=b.parentNode.nextElementSibling;
+ try{await navigator.clipboard.writeText(code.textContent);b.textContent='Copied'}
+ catch{getSelection().selectAllChildren(code);b.textContent='Selected'}
+ setTimeout(()=>b.textContent='Copy',1800)});
+$$('.steps').forEach(fig=>{
+ const notes=$$('.stepper li',fig),[prev,next]=$$('.stepper button',fig);let now=1;
+ function go(n){now=n;
+  notes.forEach((li,i)=>li.classList.toggle('on',i+1===n));
+  $$('[data-step]',fig).forEach(el=>el.classList.toggle('off',+el.dataset.step>n));
+  $$('[data-only]',fig).forEach(el=>el.classList.toggle('off',+el.dataset.only!==n));
+  // On a narrow screen, bring the part that just changed into view.
+  const box=$$('.scroll',fig)[0],fresh=$$(`[data-step="${n}"],[data-only="${n}"]`,fig).pop();
+  if(fresh){const a=box.getBoundingClientRect(),b=fresh.getBoundingClientRect();box.scrollLeft+=b.left+b.width/2-a.left-a.width/2}else if(n===1)box.scrollLeft=0;
+  prev.disabled=n===1;next.textContent=n===notes.length?'Replay':'Next →'}
+ prev.onclick=()=>go(now-1);next.onclick=()=>go(now===notes.length?1:now+1);
+ addEventListener('beforeprint',()=>go(notes.length));
+ fig.classList.add('live');go(1)});
+$$('[data-advisor]').forEach(out=>{
+ const {places,needs,none}=JSON.parse(out.dataset.advisor),chips=$$('.chips button',out.parentNode);
+ const mark={'+':'✓','~':'•','-':'✕'},cls={'+':'yes','~':'mid','-':'no'};
+ const list=rs=>`<ul>${rs.map(([m,t,n])=>`<li class="${cls[m]}"><i aria-hidden="true">${mark[m]}</i><span><b>${n}</b> ${t}</span></li>`).join('')}</ul>`;
+ function advise(){
+  const on=needs.filter((_,i)=>chips[i].getAttribute('aria-pressed')==='true');
+  // Ruled out by any "-". Then most "+", and the earlier, simpler place wins a tie.
+  const all=places.map((p,i)=>{const why=on.map(n=>[...n.why[i],n.name]);return{...p,why,no:why.filter(w=>w[0]==='-'),score:why.filter(w=>w[0]==='+').length}});
+  const fit=all.filter(p=>!p.no.length).sort((a,b)=>b.score-a.score),best=fit[0];
+  out.innerHTML=!on.length?'<p class="hint">Choose one or more requirements above.</p>':
+   (best?`<div class="best"><small>Best fit</small><h4>${best.name}</h4><p>${best.text}</p>${list(best.why)}</div>`:`<div class="best stuck"><small>Nothing fits alone</small><p>${none}</p></div>`)+
+   (fit.length>1?`<p class="also"><b>Also possible:</b> ${fit.slice(1).map(p=>p.name).join(', ')}</p>`:'')+
+   (all.length>fit.length?`<details><summary>Why not the others</summary>${all.filter(p=>p.no.length).map(p=>`<h5>${p.name}</h5>${list(p.no)}`).join('')}</details>`:'')}
+ chips.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');advise()});advise()});
+$$('.placement').forEach(fig=>{
+ const sum=$$('.sum',fig)[0],whole=JSON.parse(sum.dataset.whole),parts=$$('.part',fig);
+ function total(){const used=[...new Set(parts.map(p=>$$('[aria-pressed=true]',p)[0].textContent))];
+  sum.innerHTML=`<b>${used.length===1?'Everything in one place':`Split across ${used.length} places`}</b> ${(used.length===1?whole[used[0]]:whole.mixed)||''}`}
+ parts.forEach(p=>$$('button',p).forEach(b=>b.onclick=()=>{$$('button',p).forEach(x=>x.setAttribute('aria-pressed',x===b));$$('p',p)[0].innerHTML=b.dataset.text;total()}));total()});
+addEventListener('beforeprint',()=>panels.forEach(p=>p.hidden=false));
+addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true));
+</script></body></html>

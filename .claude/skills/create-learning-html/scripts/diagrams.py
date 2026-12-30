@@ -1,4 +1,5 @@
 """Turn small text blocks into themed diagrams. Every block starts with `Title | takeaway`."""
+import json
 import math
 import re
 import xml.etree.ElementTree as ET
@@ -171,6 +172,70 @@ def sequence(lines, uid):
                  f'style="min-width:{len(actors) * 150}px">{head}{"".join(parts)}</svg></div>')
 
 
+# ---- Interactive blocks --------------------------------------------------------------------
+
+def data(value):
+    return esc(json.dumps(value, ensure_ascii=False))
+
+
+def advisor(lines, _):
+    """`place Name | text` lines, simplest first, then `need Name | + why | ~ why | - why` with one reason per place.
+    Optional `none | text` answers when every place is ruled out."""
+    places, needs, none = [], [], 'No single place meets all of these. Split the work, or drop one requirement.'
+    for line in lines[1:]:
+        kind, _, rest = line.partition(' ')
+        if kind == 'place':
+            need(not needs, 'List every place before the first need')
+            name, text = cells(rest, 2)
+            places.append({'name': INLINE(name), 'text': INLINE(text)})
+        elif kind == 'need':
+            name, *why = cells(rest, len(places) + 1)
+            need(all(re.match(r'[+~-] \S', w) for w in why), f'Start every reason with +, ~ or - : {name}')
+            needs.append({'name': INLINE(name), 'why': [[w[0], INLINE(w[2:])] for w in why]})
+        elif kind == 'none':
+            none = cells(rest.lstrip('| '), 1)[0]
+        else:
+            need(False, f'advisor lines start with place, need or none: {line[:50]}')
+    need(len(places) > 1 and len(needs) > 1, 'advisor needs two or more places and two or more needs')
+    chips = ''.join(f'<button type="button" aria-pressed="false">{n["name"]}</button>' for n in needs)
+    return frame('advisor', lines[0], f'<div class="chips" role="group" aria-label="Requirements">{chips}</div>'
+                 f'<div class="advice" aria-live="polite" data-advisor="{data({"places": places, "needs": needs, "none": INLINE(none)})}"></div>')
+
+
+def placement(lines, _):
+    """`places A | B`, then `part Name | A: text | * B: text` (* is where it starts). `all A | text` and `mixed | text` sum it up."""
+    places, parts, whole = [], [], {}
+    for line in lines[1:]:
+        kind, _, rest = line.partition(' ')
+        if kind == 'places':
+            places = cells(rest, 2, 4)
+        elif kind == 'part':
+            name, *options = cells(rest, 2, len(places) + 1)
+            texts, start = {}, ''
+            for option in options:
+                where, sep, text = option.partition(': ')
+                where, key = marked(where)
+                need(sep and where in places and where not in texts, f'Write each option as `Place: text`, using a name from places: {option[:50]}')
+                texts[where] = INLINE(text)
+                start = where if key or not start else start
+            parts.append((name, texts, start))
+        elif kind == 'all':
+            where, text = cells(rest, 2)
+            need(where in places, f'Unknown place: {where}')
+            whole[where] = INLINE(text)
+        elif kind == 'mixed':
+            whole['mixed'] = INLINE(cells(rest.lstrip('| '), 1)[0])
+        else:
+            need(False, f'placement lines start with places, part, all or mixed: {line[:50]}')
+    need(places and len(parts) > 1, 'placement needs a places line and two or more parts')
+    rows = ''
+    for name, texts, start in parts:
+        buttons = ''.join(f'<button type="button" aria-pressed="{str(p == start).lower()}" data-text="{esc(texts[p])}">{esc(p)}</button>' if p in texts
+                          else '<i aria-hidden="true">–</i>' for p in places)
+        rows += f'<div class="part" role="group" aria-label="{esc(name)}"><b>{INLINE(name)}</b><div class="spots">{buttons}</div><p aria-live="polite">{texts[start]}</p></div>'
+    return frame('placement', lines[0], f'{rows}<div class="sum" aria-live="polite" data-whole="{data(whole)}"></div>')
+
+
 # ---- Free drawing -------------------------------------------------------------------------
 
 TAGS = {'svg', 'g', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'path', 'text', 'tspan', 'title'}
@@ -240,4 +305,4 @@ def drawing(lines, uid):
     return frame('art' + (' steps' if steps else ''), lines[0], body)
 
 
-KINDS = {f.__name__: f for f in (flow, layers, timeline, compare, decision, tree, cycle, sequence, drawing)}
+KINDS = {f.__name__: f for f in (flow, layers, timeline, compare, decision, tree, cycle, sequence, advisor, placement, drawing)}

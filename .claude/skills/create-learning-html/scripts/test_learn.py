@@ -114,6 +114,20 @@ class Case(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, message):
                 draw(bad)
 
+    def test_interactive_blocks(self):
+        advisor = 'T | w\nplace A | x\nplace B | y\nneed Offline & fast | + "a" | - b\nneed Cheap | ~ c | + d'
+        page = KINDS['advisor'](advisor.splitlines(), 'd1')
+        self.assertIn('<button type="button" aria-pressed="false">Offline &amp; fast</button>', page)
+        self.assertNotIn('"a"', page.split('data-advisor=')[1])
+        placement = 'T | w\nplaces A | B\npart X | A: one | * B: two\npart Y | A: "q"\nall A | easy\nmixed | hard'
+        page = KINDS['placement'](placement.splitlines(), 'd1')
+        self.assertEqual(page.count('aria-pressed="true"'), 2)
+        self.assertIn('<p aria-live="polite">two</p>', page)
+        for kind, text, message in (('advisor', advisor + '\nneed X | + a', 'Expected 3'), ('advisor', advisor.replace('- b', 'b'), 'Start every reason'),
+                                    ('advisor', advisor + '\nother', 'lines start with'), ('placement', placement.replace('* B', 'C'), 'name from places')):
+            with self.assertRaisesRegex(ValueError, message):
+                KINDS[kind](text.splitlines(), 'd1')
+
     def test_every_diagram(self):
         samples = {'timeline': 'T | w\n1 | a\n2 | b', 'compare': 'T | w\nA | 1 | 2\n* B | 3', 'decision': 'T | w\nWhy?\nA | 1\nB | 2',
                    'tree': 'T | w\nroot\n  a | n\n    b\n  c', 'cycle': 'T | w\na\n* b\nc', 'sequence': 'T | w\nA | B | hi\nB | A | < ok'}
