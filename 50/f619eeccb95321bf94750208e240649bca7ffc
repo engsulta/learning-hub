@@ -1,0 +1,47 @@
+.claude/skills/create-learning-html/assets/lesson.css
+  s_bfa71df5ef6f7f::t_fec73124c7b139 74-89,131
+.claude/skills/create-learning-html/assets/lesson.html
+  s_bfa71df5ef6f7f::t_f4dfe30821c82d 57-75
+.claude/skills/create-learning-html/references/drawing.md
+  s_bfa71df5ef6f7f::t_18da5d70cd9963 15-16,61-85
+.claude/skills/create-learning-html/scripts/diagrams.py
+  s_bfa71df5ef6f7f::t_731a0d3c30ea6e 2,175-238,308
+.claude/skills/create-learning-html/scripts/test_learn.py
+  s_bfa71df5ef6f7f::t_d89d5c01a706f2 117-130
+ai/apple-foundation-models/index.html
+  s_bfa71df5ef6f7f::t_7c7f0e385af72a 102-117,159,311,355-373
+ai/apple-foundation-models/lesson.md
+  s_bfa71df5ef6f7f::t_24298057d26713 485
+ai/building-custom-agents/index.html
+  s_bfa71df5ef6f7f::t_a7fd3f2c445323 1-452
+ai/building-custom-agents/lesson.md
+  s_bfa71df5ef6f7f::t_ccc47867a4836d 1-714
+ai/ios-app-to-hosted-agent/index.html
+  s_bfa71df5ef6f7f::t_d3d568b20e4225 1-410
+ai/ios-app-to-hosted-agent/lesson.md
+  s_bfa71df5ef6f7f::t_e349f85ef5b017 1-466
+ai/n8n-agents-in-production/index.html
+  s_bfa71df5ef6f7f::t_dc926d90c8daa7 1-293
+ai/n8n-agents-in-production/lesson.md
+  s_bfa71df5ef6f7f::t_baa4735e0fe185 1-550
+ci-cd/one-page-many-lessons/index.html
+  s_bfa71df5ef6f7f::t_b1f6c1c9136078 102-117,159,244-262
+index.html
+  s_bfa71df5ef6f7f::t_27175494e3fb16 81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "50f619eeccb95321bf94750208e240649bca7ffc",
+  "prompts": {},
+  "sessions": {
+    "s_bfa71df5ef6f7f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fcb76e1a-bfaf-4d90-b6cd-5e0fbf5f223e",
+        "model": "unknown"
+      },
+      "human_author": "Ahmed Hamza <34632263+engsulta@users.noreply.github.com>"
+    }
+  }
+}
