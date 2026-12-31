@@ -1,0 +1,41 @@
+index.html
+  s_80aef52f9609cd::t_495c218656d87e 81
+topics.json
+  s_80aef52f9609cd::t_7cf67785be29fe 12
+trading/adam-khoo/market-and-economy/01-falls-are-normal/index.html
+  s_80aef52f9609cd::t_f9c627b857225d 1-253
+trading/adam-khoo/market-and-economy/01-falls-are-normal/lesson.md
+  s_80aef52f9609cd::t_c53ac6576a40db 1-140
+trading/adam-khoo/market-and-economy/02-when-rates-move/index.html
+  s_80aef52f9609cd::t_4f463a4e1fc8ec 1-252
+trading/adam-khoo/market-and-economy/02-when-rates-move/lesson.md
+  s_80aef52f9609cd::t_2390c5f446b381 1-136
+trading/adam-khoo/market-and-economy/03-is-it-a-bubble/index.html
+  s_80aef52f9609cd::t_9a3ce4ddd5a7c8 1-240
+trading/adam-khoo/market-and-economy/03-is-it-a-bubble/lesson.md
+  s_80aef52f9609cd::t_6cc68f86d05a0e 1-122
+trading/adam-khoo/market-and-economy/04-scary-headlines/index.html
+  s_80aef52f9609cd::t_80e9a3ebb22da5 1-246
+trading/adam-khoo/market-and-economy/04-scary-headlines/lesson.md
+  s_80aef52f9609cd::t_ceb3ca3c833578 1-152
+trading/adam-khoo/market-and-economy/05-nobody-knows-the-bottom/index.html
+  s_80aef52f9609cd::t_84554a92a31f24 1-258
+trading/adam-khoo/market-and-economy/05-nobody-knows-the-bottom/lesson.md
+  s_80aef52f9609cd::t_c8d318bf2127c6 1-154
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "445eb31ec76e6a4bab838b15e25fbf3baf21865e",
+  "prompts": {},
+  "sessions": {
+    "s_80aef52f9609cd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ab5d2743-4723-41c3-b980-227eac5b9faa",
+        "model": "unknown"
+      },
+      "human_author": "Ahmed Hamza <34632263+engsulta@users.noreply.github.com>"
+    }
+  }
+}
