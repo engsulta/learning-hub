@@ -1,0 +1,49 @@
+index.html
+  s_f4069d7ee81cda::t_85e12fcd08a148 81
+topics.json
+  s_80aef52f9609cd::t_71fe02053b3a9d 9
+trading/business-definitions/index.html
+  s_69f6823d9ecafc::t_a69a4480cfe080 1-274
+trading/business-definitions/lesson.md
+  s_69f6823d9ecafc::t_b2c0839be56751 1-307
+trading/economy-and-markets/index.html
+  s_69f6823d9ecafc::t_12baef9e086cbc 1-281
+trading/economy-and-markets/lesson.md
+  s_80aef52f9609cd::t_bf13e9e556a252 1-318
+trading/valuation/index.html
+  s_69f6823d9ecafc::t_2719e69b663185 1-276
+trading/valuation/lesson.md
+  s_80aef52f9609cd::t_a833f5fdfce6cc 1-246
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6d0ab9d6dc2375bcf342c024502d66ecd8c1641e",
+  "prompts": {},
+  "sessions": {
+    "s_69f6823d9ecafc": {
+      "agent_id": {
+        "tool": "gemini",
+        "id": "d3ac662f-0a74-4d36-bc73-1e0737ad7b1b",
+        "model": "gemini-3.8-flash"
+      },
+      "human_author": "Ahmed Hamza <34632263+engsulta@users.noreply.github.com>"
+    },
+    "s_80aef52f9609cd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ab5d2743-4723-41c3-b980-227eac5b9faa",
+        "model": "unknown"
+      },
+      "human_author": "Ahmed Hamza <34632263+engsulta@users.noreply.github.com>"
+    },
+    "s_f4069d7ee81cda": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cb95-2233-76f2-aa24-97176557996b",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Ahmed Hamza <34632263+engsulta@users.noreply.github.com>"
+    }
+  }
+}
