@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" data-tone="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="learning-title" content="Build a tool loop that knows when to stop">
+<meta name="learning-summary" content="The model proposes a tool call, the application checks and runs it, and the next turn uses the result.">
+<meta name="learning-kind" content="Course">
+<meta name="learning-learned" content="2026-12-31">
+<meta name="learning-level" content="Intermediate">
+<meta name="learning-tags" content="function calling, tools, sandbox, memory, multi-agent">
+<meta name="learning-series" content="AI Agents &amp; Workflows">
+<meta name="learning-part" content="5">
+<meta name="learning-minutes" content="3">
+<title>Build a tool loop that knows when to stop</title>
+<style>
+:root{--bg:#f4f6f2;--paper:#fff;--ink:#172a23;--soft:#50655b;--rule:#d6e0d9;--a:#126b49;--tint:#e1f3e8;--note:#fff2da;--warm:#834409;--blue:#3559ad;--sky:#e8eefb;--hero:#123d32;color-scheme:light}
+:root[data-tone=dark]{--bg:#0e1411;--paper:#171f1b;--ink:#e7eee9;--soft:#aab8b0;--rule:#303d36;--a:#56d99f;--tint:#1b3529;--note:#3a2e1c;--warm:#ffda99;--blue:#9bbaff;--sky:#1f2a40;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:74px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:break-word}
+h1,h2,h3{line-height:1.15;letter-spacing:-.03em;font-family:"Avenir Next",system-ui,sans-serif;text-wrap:balance}
+a{color:var(--a);text-underline-offset:3px}
+button{font:inherit;font-weight:600;cursor:pointer;background:none;color:inherit;border:1px solid var(--rule);border-radius:8px;padding:7px 13px}
+button:hover:enabled{background:var(--tint);color:var(--a)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hero{background:var(--hero);color:#fff;padding:30px 34px;position:relative;isolation:isolate}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 106% -20%,transparent 0 15px,#88dbaf22 16px 17px);-webkit-mask-image:linear-gradient(95deg,transparent 55%,#000);mask-image:linear-gradient(95deg,transparent 55%,#000)}
+.hero h1{font-size:clamp(30px,5vw,46px);max-width:800px;margin:18px 0 12px}
+.hero p{margin:0;max-width:62ch;color:#e3f3eb;font-size:18px}
+main,header,nav>div{max-width:1010px;margin:auto;padding:0 28px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:22px;font-size:13px}
+header a{font-weight:650;text-decoration:none}
+.tools{display:flex;gap:8px}
+article{border:1px solid var(--rule);border-radius:18px;background:var(--paper);overflow:hidden}
+.lead{display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-size:13px;font-weight:600;color:#c7e9d8}
+.lead b{margin-right:auto}
+.lead span{border:1px solid #63917e;border-radius:22px;padding:4px 11px;background:#1a493b}
+dl{display:grid;grid-template-columns:110px 1fr;gap:0 18px;padding:8px 34px;margin:0;font-size:15px}
+dt,dd{padding:11px 0;margin:0;border-bottom:1px solid var(--rule)}dt{color:var(--soft);font-weight:600}
+dt:last-of-type,dd:last-of-type{border:0}
+dd em{font-style:normal;font-size:13px;background:var(--tint);color:var(--a);border-radius:20px;padding:3px 10px;margin-right:4px;white-space:nowrap}
+nav{position:sticky;top:0;background:var(--bg);z-index:2;margin-top:14px;border-bottom:1px solid var(--rule)}
+nav>div{display:flex;gap:2px;padding:9px 0;overflow-x:auto;font-size:14px}
+nav a{flex:none;color:inherit;text-decoration:none;font-weight:600;border-radius:8px;padding:6px 12px}
+nav a:hover,nav a.on{background:var(--tint);color:var(--a)}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:10px;margin-top:18px;overflow-x:auto;padding:2px}
+.tabs button{flex:1 0 auto;display:grid;gap:1px;text-align:left;font-size:17px;padding:12px 18px;border-radius:12px;background:var(--paper)}
+.tabs small{font-size:13px;font-weight:400;color:var(--soft)}
+.tabs [aria-selected=true]{border-color:var(--a);background:var(--tint);color:var(--a)}
+section{padding:30px 0 34px}section+section{border-top:1px solid var(--rule)}
+h2{display:flex;align-items:center;gap:13px;font-size:clamp(23px,3vw,29px);margin:0 0 20px}
+h2 span{flex:none;border-radius:50%;background:var(--ink);color:var(--bg);font:600 16px system-ui;width:32px;height:32px;display:grid;place-items:center;letter-spacing:0}
+h3{margin:34px 0 10px;font-size:20px}h3 a{color:inherit;text-decoration:none}h3 a:hover{color:var(--a)}
+p,section>ul,section>ol{max-width:72ch}li+li{margin-top:6px}
+aside{background:var(--note);color:var(--warm);border-left:4px solid currentColor;padding:14px 20px;margin:20px 0;border-radius:0 10px 10px 0;max-width:78ch}
+.table{overflow:auto;border:1px solid var(--rule);border-radius:12px;background:var(--paper);margin:20px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}
+th,td{padding:11px 15px;vertical-align:top;min-width:110px}td{border-top:1px solid var(--rule)}
+th{background:var(--tint);color:var(--a)}td:first-child{font-weight:600}
+code{font:.88em/1.55 ui-monospace,Menlo,monospace;background:var(--tint);color:var(--a);padding:2px 5px;border-radius:4px}
+.snippet{background:#13241e;color:#daf4e5;border-radius:13px;overflow:hidden;margin:20px 0}
+.snippet>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 10px 8px 18px;color:#a8e7c6;border-bottom:1px solid #385347;font-size:13px}
+.copy{border-color:#486657;padding:4px 10px}
+pre{overflow:auto;padding:16px 18px;margin:0}pre code{font-size:13.5px;color:inherit;background:none;padding:0}
+pre i{font-style:normal}pre .c{color:#8fb09f}pre .s{color:#ffd79a}pre .n{color:#ffb3a0}pre .k{color:#8fc7ff}
+.shot{margin:22px 0;text-align:center}.shot img{max-width:100%;max-height:560px;border-radius:12px;border:1px solid var(--rule)}
+
+figcaption{color:var(--soft);font-size:15px;max-width:70ch;margin:16px auto 0;text-align:center}
+.diagram{margin:22px 0;padding:20px 22px;border:1px solid var(--rule);border-radius:14px;background:var(--paper)}
+.kicker{color:var(--soft);font-weight:650;font-size:14px;margin-bottom:14px}
+.diagram ol,.diagram ul{list-style:none;margin:0;padding:0}.diagram li+li{margin-top:0}
+.chain{display:flex;gap:32px}
+.chain li{position:relative;flex:1 1 0;min-width:0;display:grid;align-content:center;gap:4px;text-align:center;padding:13px 10px;font-size:14px;line-height:1.45;border:1px solid var(--rule);border-radius:10px}
+.chain span,.layers span,.timeline span,.tree span{color:var(--soft)}
+.chain li:not(:last-child):after{content:"→";position:absolute;left:100%;top:50%;width:32px;transform:translateY(-50%);color:var(--a);font-size:18px}
+.chain.tall{flex-direction:column;gap:28px;max-width:520px;margin:auto}
+.chain.tall li:not(:last-child):after{content:"↓";left:0;width:100%;top:100%;transform:none;height:28px}
+.chain .key,.layers .key,.tree .key,.compare .key{border-color:var(--a);background:var(--tint)}
+.layers ol{display:grid;gap:6px;max-width:680px;margin:auto}
+.layers li{display:grid;grid-template-columns:minmax(110px,1fr) 2fr;gap:16px;padding:13px 18px;border:1px solid var(--rule);border-radius:9px;font-size:15px}
+.timeline ol{max-width:680px;margin:auto}
+.timeline li{position:relative;display:grid;grid-template-columns:minmax(90px,1fr) 3fr;gap:38px;padding:0 0 20px;font-size:15px}
+.timeline li:last-child{padding:0}.timeline b{text-align:right}
+.timeline li:before{content:"";position:absolute;left:calc((100% - 38px)/4 + 14px);top:7px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--a);z-index:1}
+.timeline li:not(:last-child):after{content:"";position:absolute;left:calc((100% - 38px)/4 + 18px);top:14px;bottom:-7px;width:2px;background:var(--rule)}
+.timeline .key:before{background:var(--a)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.cols>div{border:1px solid var(--rule);border-radius:11px;padding:15px 18px;font-size:15px}
+.cols ul{margin-top:8px}.cols li{padding:7px 0;border-top:1px solid var(--rule)}
+.question{width:fit-content;margin:auto;font-weight:650;border-radius:10px;background:var(--tint);padding:10px 22px;text-align:center;position:relative}
+.question:after{content:"";position:absolute;left:50%;top:100%;height:20px;border-left:2px solid var(--rule)}
+.diagram .branches{display:flex;margin-top:38px}
+.branches li{position:relative;flex:1 1 0;min-width:0;padding:0 8px;text-align:center;font-size:14px;display:grid;gap:7px;align-content:start}
+.branches li:before,.branches li:after{content:"";position:absolute;top:-18px;width:50%;height:15px;border-top:2px solid var(--rule)}
+.branches li:before{left:0;border-right:2px solid var(--rule)}.branches li:after{right:0}
+.branches li:first-child:before{border-top-color:transparent}.branches li:last-child:after{display:none}
+.branches b{color:var(--a)}.branches span{padding:10px;border:1px solid var(--rule);border-radius:9px}
+.branches .key span{border-color:var(--a);background:var(--tint)}
+.tree ul ul{margin-left:19px;border-left:2px solid var(--rule);padding-left:20px}
+.tree li>div{display:inline-flex;flex-wrap:wrap;gap:3px 12px;border:1px solid var(--rule);border-radius:8px;padding:6px 13px;margin:4px 0;font-size:15px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border-radius:20px;font-size:14px;padding:7px 14px;text-align:left}
+.chips [aria-pressed=true],.spots [aria-pressed=true]{background:var(--a);border-color:var(--a);color:var(--paper)}
+.advice{margin-top:16px;font-size:15px}.advice p{margin:8px 0}.hint,.also{color:var(--soft)}
+.best{border:1px solid var(--a);background:var(--tint);border-radius:12px;padding:15px 18px}
+.best small{color:var(--a);font-weight:650}.best h4{margin:2px 0 6px;font-size:19px}
+.stuck{border-color:var(--warm);background:var(--note)}.stuck small{color:var(--warm)}
+.advice li{display:flex;gap:10px;margin-top:7px}.advice i{font-style:normal;flex:none;width:15px;text-align:center;font-weight:700}
+.advice .yes i{color:var(--a)}.advice .mid i{color:var(--soft)}.advice .no i{color:var(--warm)}
+.advice details{margin-top:12px}.advice h5{font-size:15px;margin:4px 18px 0}.advice details ul{padding:0 18px 14px!important}
+.part{display:grid;grid-template-columns:minmax(120px,1fr) 2.4fr;gap:4px 18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.spots{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.spots button{font-size:14px;padding:8px 6px;line-height:1.25}
+.spots i{display:grid;place-items:center;color:var(--soft);border:1px dashed var(--rule);border-radius:8px}
+.part p{grid-column:2;margin:3px 0 0;color:var(--soft)}
+.sum{margin-top:15px;padding:12px 16px;border-radius:10px;background:var(--tint);font-size:15px}
+
+.scroll{overflow-x:auto}
+.art svg{display:block;width:100%;height:auto;margin:auto;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.art svg text{fill:var(--ink);font-size:15px;text-anchor:middle}
+.art svg .strong{font-size:16px;font-weight:650}.art svg .sub{font-size:13px;fill:var(--soft)}
+.art svg .mono{font:13px ui-monospace,Menlo,monospace}.art svg .msg{font-size:13.5px}
+.art svg text.start{text-anchor:start}.art svg text.end{text-anchor:end}
+.art svg text.accent{fill:var(--a)}.art svg text.warm{fill:var(--warm)}.art svg text.blue{fill:var(--blue)}
+.art .box{fill:var(--bg);stroke:var(--soft);stroke-width:1.4}
+.art .box.accent{fill:var(--tint);stroke:var(--a)}.art .box.warm{fill:var(--note);stroke:var(--warm)}.art .box.blue{fill:var(--sky);stroke:var(--blue)}
+.art .box.ghost{fill:none;stroke-dasharray:6 5}.art .box.solid{fill:var(--a);stroke:var(--a)}
+.art svg text.solid{fill:var(--paper)}
+.art .line{fill:none;stroke:var(--soft);stroke-width:2}
+.art .line.accent{stroke:var(--a)}.art .line.warm{stroke:var(--warm)}.art .line.blue{stroke:var(--blue)}
+.art .dashed{stroke-dasharray:6 5}.art .life{stroke:var(--rule);stroke-width:2}
+.art .dot{fill:var(--a)}.art .dot.warm{fill:var(--warm)}.art .dot.blue{fill:var(--blue)}
+.art .head{fill:var(--soft);fill:context-stroke}
+.art [data-step],.art [data-only]{transition:opacity .3s}.art .off{opacity:0;visibility:hidden}
+.stepper{display:flex;align-items:center;gap:14px;margin-top:16px;padding-top:16px;border-top:1px solid var(--rule)}
+.stepper ol{flex:1}.stepper li{text-align:center}.stepper li b{color:var(--a)}
+.stepper button{flex:none}.stepper button:disabled{opacity:.35;cursor:default}
+.live .stepper li:not(.on){display:none}.steps:not(.live) .stepper button{display:none}
+
+.quiz{display:grid;gap:10px;max-width:780px}
+details{border:1px solid var(--rule);border-radius:12px;background:var(--paper)}
+summary{cursor:pointer;font-weight:600;padding:14px 18px;list-style:none;display:flex;gap:16px;justify-content:space-between}
+summary::-webkit-details-marker{display:none}summary:after{content:"Show";color:var(--a);font-size:14px;flex:none}
+details[open] summary:after{content:"Hide"}details p{margin:0;padding:0 18px 16px;color:var(--soft)}
+footer{padding:20px 0 50px;color:var(--soft);border-top:1px solid var(--rule);font-size:14px}
+
+.framed header{display:none}.framed main{padding-top:20px}
+@media(max-width:760px){
+.chain{flex-direction:column;gap:28px}.chain li:not(:last-child):after{content:"↓";left:0;width:100%;top:100%;transform:none;height:28px}
+.diagram .branches{flex-direction:column;gap:14px;margin-top:20px}.branches li:before,.branches li:after,.question:after{display:none}
+.branches li{border:1px solid var(--rule);border-radius:9px;padding:10px}.branches span{border:0;padding:0}
+}
+@media(max-width:620px){
+.tabs button{flex:1 1 0;min-width:0;font-size:15px;line-height:1.3;padding:10px 13px;align-content:start}
+main,header{padding-inline:14px}.hero{padding:22px}.hero p{font-size:16px}
+dl{display:block;padding:10px 22px}dt{border:0;padding-bottom:0}dd{padding-top:2px}
+.diagram{padding:16px 14px}.layers li,.timeline li{grid-template-columns:1fr;gap:2px}
+.timeline li{padding-left:26px}.timeline li:last-child{padding-left:26px}.timeline b{text-align:left}.timeline li:before{left:0}.timeline li:not(:last-child):after{left:4px}
+.part{grid-template-columns:1fr}.part p{grid-column:1}
+.tree ul ul{margin-left:8px;padding-left:12px}.stepper{flex-wrap:wrap;justify-content:space-between}.stepper ol{order:-1;flex:0 0 100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{header,nav,.tabs,.copy,.stepper button{display:none!important}.live .stepper li{display:list-item!important}article,.diagram,.snippet,tr,details{break-inside:avoid}h2,h3{break-after:avoid}pre{white-space:pre-wrap}.hero,.snippet{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+</style></head>
+<body id="top">
+<header><a class="home" href="../../../index.html">← Learning hub</a><div class="tools"><button id="theme" type="button">Light</button><button id="print" type="button">Print</button></div></header>
+<main><article><div class="hero"><div class="lead"><b>Courses</b><span>Course</span><span>Intermediate</span><span>3 min read</span></div><h1>Build a tool loop that knows when to stop</h1><p>The model proposes a tool call, the application checks and runs it, and the next turn uses the result.</p></div><dl><dt>Source</dt><dd><a href="https://acad.link/ai-agents" target="_blank" rel="noopener noreferrer">AI Agents &amp; Workflows – The Practical Guide</a> · Maximilian Schwarzmüller · Section 5 · 66–96</dd><dt>Learned</dt><dd>31 December 2026</dd><dt>Series</dt><dd>AI Agents &amp; Workflows · part 5</dd><dt>Tags</dt><dd><em>function calling</em> <em>tools</em> <em>sandbox</em> <em>memory</em> <em>multi-agent</em></dd></dl></article>
+
+<nav aria-label="Lesson sections"><div><a href="#idea">Idea</a><a href="#how">How</a><a href="#practice">Practice</a><a href="#check">Check</a><a href="#keep">Keep</a></div></nav><section id="idea"><h2><span>1</span>The big idea</h2><figure class="diagram art"><div class="kicker">A request for a one-page PDF</div><div class="scroll" tabindex="0"><svg role="img" aria-label="Read the task → Choose an action → Check and run → Return evidence → Read the task" viewBox="0 0 720 423"><defs><marker id="d1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs><path class="line" marker-end="url(#d1)" d="M419 87L566 178"/><path class="line" marker-end="url(#d1)" d="M566 252L419 343"/><path class="line" marker-end="url(#d1)" d="M301 343L154 252"/><path class="line" marker-end="url(#d1)" d="M154 178L301 87"/><rect class="box" x="275" y="19" width="170" height="62" rx="12"/><text class="label" x="360" y="55">1. Read the task</text><rect class="box" x="540" y="184" width="170" height="62" rx="12"/><text class="label" x="625" y="220">2. Choose an action</text><rect class="box accent" x="275" y="349" width="170" height="62" rx="12"/><text class="label" x="360" y="385">3. Check and run</text><rect class="box" x="10" y="184" width="170" height="62" rx="12"/><text class="label" x="95" y="220">4. Return evidence</text></svg></div><figcaption>Stop on a final answer or when the budget runs out.</figcaption></figure><p>“Summarize this document” and “Make a PDF of the summary” arrive in the same chat. A fixed sequence would create a file even for the first request. An agent can choose a summary tool, inspect its result and decide whether a file is necessary.</p><p>In n8n the agent node runs this loop. In the Python examples you can see the conversation history, the available functions and the decision to continue.</p></section><section id="how"><h2><span>2</span>How it works</h2><h3 id="part-2"><a href="#part-2">Tell the model what it can request</a></h3><p>A <strong>tool definition</strong> gives a name, purpose and expected arguments. A PDF tool might require a title and body. Its implementation is the function that actually writes a document. The application keeps a registry mapping approved names to functions.</p><p>The first version teaches a text convention for requests and parses the reply. Native function calling supplies a structured request instead. Either way, the app must decide whether to execute it.</p><figure class="diagram art"><div class="kicker">One function call</div><div class="scroll" tabindex="0"><svg role="img" aria-label="App to Model: Offer PDF tool. Model to App: &lt; Call 7, title and body. App to Model: Call 7, disk full. Model to App: &lt; Offer plain text" viewBox="0 0 400 248" style="min-width:300px"><defs><marker id="d3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs><path class="life" d="M100 40V242"/><rect class="box accent" x="12" y="4" width="176" height="36" rx="9"/><text class="strong" x="100" y="27">App</text><path class="life" d="M300 40V242"/><rect class="box accent" x="212" y="4" width="176" height="36" rx="9"/><text class="strong" x="300" y="27">Model</text><text class="msg" x="200" y="72">Offer PDF tool</text><path class="line" marker-end="url(#d3)" d="M100 83H297"/><text class="msg" x="200" y="119">Call 7, title and body</text><path class="line dashed" marker-end="url(#d3)" d="M300 130H103"/><text class="msg" x="200" y="166">Call 7, disk full</text><path class="line" marker-end="url(#d3)" d="M100 177H297"/><text class="msg" x="200" y="213">Offer plain text</text><path class="line dashed" marker-end="url(#d3)" d="M300 224H103"/></svg></div><figcaption>A request for a PDF proves nothing about the file until the writer replies.</figcaption></figure><h3 id="part-4"><a href="#part-4">Preserve the conversation</a></h3><p>Keep the original request, the model&#x27;s call and the matching result. A <strong>call ID</strong> connects a result to its request when several tools are involved. A failure is useful evidence. Reporting it gives the model a chance to offer an alternative without claiming that the file exists.</p><h3 id="part-5"><a href="#part-5">Constrain the action</a></h3><p>A general agent can inspect a spreadsheet, run analysis and write an HTML report. That flexibility needs boundaries. Restrict file operations to the intended working folder and run executable code in an isolated environment. A path check alone cannot contain arbitrary code.</p><p>For a refund, show the order and amount to a person before the write. A rejection must reach the next turn and prevent the transaction. Apply the rule to every path that can issue a refund.</p></section><section id="practice"><h2><span>3</span>In practice</h2><h3 id="part-6"><a href="#part-6">Run a tiny simulation</a></h3><p>Here a fixed list stands in for model replies. The tool reads a fictional inventory. Change <code>stock</code> to <code>delete</code> in the first request to see the application refuse it.</p><div class="snippet"><div><span>loop.py</span><button type="button" class="copy">Copy</button></div><pre tabindex="0"><code>inventory = {<i class="s">&quot;pen&quot;</i>: <i class="n">4</i>}
+tools = {<i class="s">&quot;stock&quot;</i>: <i class="k">lambda</i> item: inventory.get(item, <i class="n">0</i>)}
+replies = [{<i class="s">&quot;tool&quot;</i>: <i class="s">&quot;stock&quot;</i>, <i class="s">&quot;item&quot;</i>: <i class="s">&quot;pen&quot;</i>}, {<i class="s">&quot;done&quot;</i>: <i class="k">True</i>}]
+history = []
+<i class="k">for</i> reply <i class="k">in</i> replies[:<i class="n">3</i>]:
+    <i class="k">if</i> reply.get(<i class="s">&quot;done&quot;</i>):
+        print(<i class="s">&quot;Finished&quot;</i>, history)
+        <i class="k">break</i>
+    name = reply.get(<i class="s">&quot;tool&quot;</i>)
+    item = reply.get(<i class="s">&quot;item&quot;</i>)
+    <i class="k">if</i> name <i class="k">not</i> <i class="k">in</i> tools <i class="k">or</i> <i class="k">not</i> isinstance(item, str):
+        print(<i class="s">&quot;Rejected&quot;</i>)
+        <i class="k">break</i>
+    history.append((name, item, tools[name](item)))
+<i class="k">else</i>:
+    print(<i class="s">&quot;Stopped without a final answer&quot;</i>)</code></pre></div><p>The successful trace records four pens. In a live loop each new reply would depend on the accumulated history. Limit turns and elapsed time so a repeated failure has a predictable end.</p><h3 id="part-8"><a href="#part-8">Decide whether to delegate</a></h3><p>A research tool can return search snippets to a report writer. If nobody opens the pages, the report writer has only snippets. Splitting work across specialists helps when each has distinct tools or a verifiable output. It also introduces a handoff where evidence can disappear.</p><p>Session history serves the current task. Long-term memory stores selected facts outside the conversation for later retrieval. Keep a saved writing preference separate from a temporary authorization.</p></section><section id="check"><h2><span>4</span>Check yourself</h2><div class="quiz"><details><summary><span>The model returns valid PDF arguments. Can the UI show a download link now?</span></summary><p>Wait for a successful write and a usable file reference.</p></details><details><summary><span>Why keep the failed call in history?</span></summary><p>It explains what was tried and lets the model choose a different response.</p></details><details><summary><span>A tool keeps returning the same error. What must terminate the loop?</span></summary><p>The application enforces a turn, time or retry limit even if the model keeps asking.</p></details><details><summary><span>Two agents agree on a claim from one search snippet. How many pages did they verify?</span></summary><p>Zero. Agreement adds no source inspection.</p></details></div></section><section id="keep"><h2><span>5</span>Keep this</h2><ul><li>Lectures 68–77 compare visual agents, <a href="https://github.com/mschwarzmueller/ai-agents-workflows-course/tree/main/code/primitive-agent" target="_blank" rel="noopener noreferrer">manual parsing</a> and <a href="https://github.com/mschwarzmueller/ai-agents-workflows-course/tree/main/code/sdk-backed-agent" target="_blank" rel="noopener noreferrer">native tools</a>.</li><li>Lectures 78–83 explore the <a href="https://github.com/mschwarzmueller/ai-agents-workflows-course/tree/main/code/generic-agent" target="_blank" rel="noopener noreferrer">general agent</a> and <a href="https://github.com/mschwarzmueller/ai-agents-workflows-course/tree/main/code/sandbox-approval" target="_blank" rel="noopener noreferrer">approval checks</a>.</li><li>Lectures 85–95 revisit tool calls, reusable classes, delegation and memory. Compare lecture 87 with the <a href="https://developers.openai.com/api/docs/guides/function-calling/" target="_blank" rel="noopener noreferrer">function calling guide</a>.</li></ul></section>
+<footer><a href="#top">Back to top ↑</a></footer></main>
+<script>
+const root=document.documentElement,$$=(s,r=document)=>[...r.querySelectorAll(s)],theme=document.getElementById('theme');
+const store={get(){try{return localStorage.getItem('tone')}catch{}},set(v){try{localStorage.setItem('tone',v)}catch{}}};
+function tone(v){root.dataset.tone=v;theme.textContent=v==='dark'?'Light':'Dark'}
+tone((new URLSearchParams(location.search).get('tone')||store.get())==='light'?'light':'dark');
+theme.onclick=()=>{const v=root.dataset.tone==='dark'?'light':'dark';tone(v);store.set(v)};
+document.getElementById('print').onclick=()=>print();
+// Inside the hub the outer page owns the theme and the way back.
+if(window.parent!==window){
+ root.classList.add('framed');
+ addEventListener('message',e=>{if(e.source===window.parent&&(e.data?.tone==='light'||e.data?.tone==='dark'))tone(e.data.tone)});
+}
+const panels=$$('.panel'),tabs=$$('.tabs button');
+function openTab(p){panels.forEach((x,i)=>{x.hidden=x!==p;tabs[i].setAttribute('aria-selected',x===p);tabs[i].tabIndex=x===p?0:-1})}
+// A link to anything inside a tab opens that tab first.
+function jump(){
+ if(!panels.length)return;
+ const to=location.hash.length>1&&document.getElementById(location.hash.slice(1)),p=to&&to.closest('.panel');
+ if(p&&p.hidden!==false||!panels.some(x=>x.hidden))openTab(p||panels[0]);
+ if(p)to.scrollIntoView();track()}
+tabs.forEach((b,i)=>{b.onclick=()=>{openTab(panels[i]);const top=document.querySelector('.tabs').getBoundingClientRect().top;if(top<0)scrollBy(0,top);track()};
+ b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();n.click()}}});
+function track(){const links=$$('nav a').filter(a=>a.offsetParent);const seen=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();links.forEach(a=>a.classList.toggle('on',a===seen))}
+addEventListener('scroll',track,{passive:true});addEventListener('resize',track);addEventListener('load',track);addEventListener('hashchange',jump);track();jump();
+$$('.copy').forEach(b=>b.onclick=async()=>{
+ const code=b.parentNode.nextElementSibling;
+ try{await navigator.clipboard.writeText(code.textContent);b.textContent='Copied'}
+ catch{getSelection().selectAllChildren(code);b.textContent='Selected'}
+ setTimeout(()=>b.textContent='Copy',1800)});
+$$('.steps').forEach(fig=>{
+ const notes=$$('.stepper li',fig),[prev,next]=$$('.stepper button',fig);let now=1;
+ function go(n){now=n;
+  notes.forEach((li,i)=>li.classList.toggle('on',i+1===n));
+  $$('[data-step]',fig).forEach(el=>el.classList.toggle('off',+el.dataset.step>n));
+  $$('[data-only]',fig).forEach(el=>el.classList.toggle('off',+el.dataset.only!==n));
+  // On a narrow screen, bring the part that just changed into view.
+  const box=$$('.scroll',fig)[0],fresh=$$(`[data-step="${n}"],[data-only="${n}"]`,fig).pop();
+  if(fresh){const a=box.getBoundingClientRect(),b=fresh.getBoundingClientRect();box.scrollLeft+=b.left+b.width/2-a.left-a.width/2}else if(n===1)box.scrollLeft=0;
+  prev.disabled=n===1;next.textContent=n===notes.length?'Replay':'Next →'}
+ prev.onclick=()=>go(now-1);next.onclick=()=>go(now===notes.length?1:now+1);
+ addEventListener('beforeprint',()=>go(notes.length));
+ fig.classList.add('live');go(1)});
+$$('[data-advisor]').forEach(out=>{
+ const {places,needs,none}=JSON.parse(out.dataset.advisor),chips=$$('.chips button',out.parentNode);
+ const mark={'+':'✓','~':'•','-':'✕'},cls={'+':'yes','~':'mid','-':'no'};
+ const list=rs=>`<ul>${rs.map(([m,t,n])=>`<li class="${cls[m]}"><i aria-hidden="true">${mark[m]}</i><span><b>${n}</b> ${t}</span></li>`).join('')}</ul>`;
+ function advise(){
+  const on=needs.filter((_,i)=>chips[i].getAttribute('aria-pressed')==='true');
+  // Ruled out by any "-". Then most "+", and the earlier, simpler place wins a tie.
+  const all=places.map((p,i)=>{const why=on.map(n=>[...n.why[i],n.name]);return{...p,why,no:why.filter(w=>w[0]==='-'),score:why.filter(w=>w[0]==='+').length}});
+  const fit=all.filter(p=>!p.no.length).sort((a,b)=>b.score-a.score),best=fit[0];
+  out.innerHTML=!on.length?'<p class="hint">Choose one or more requirements above.</p>':
+   (best?`<div class="best"><small>Best fit</small><h4>${best.name}</h4><p>${best.text}</p>${list(best.why)}</div>`:`<div class="best stuck"><small>Nothing fits alone</small><p>${none}</p></div>`)+
+   (fit.length>1?`<p class="also"><b>Also possible:</b> ${fit.slice(1).map(p=>p.name).join(', ')}</p>`:'')+
+   (all.length>fit.length?`<details><summary>Why not the others</summary>${all.filter(p=>p.no.length).map(p=>`<h5>${p.name}</h5>${list(p.no)}`).join('')}</details>`:'')}
+ chips.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');advise()});advise()});
+$$('.placement').forEach(fig=>{
+ const sum=$$('.sum',fig)[0],whole=JSON.parse(sum.dataset.whole),parts=$$('.part',fig);
+ function total(){const used=[...new Set(parts.map(p=>$$('[aria-pressed=true]',p)[0].textContent))];
+  sum.innerHTML=`<b>${used.length===1?'Everything in one place':`Split across ${used.length} places`}</b> ${(used.length===1?whole[used[0]]:whole.mixed)||''}`}
+ parts.forEach(p=>$$('button',p).forEach(b=>b.onclick=()=>{$$('button',p).forEach(x=>x.setAttribute('aria-pressed',x===b));$$('p',p)[0].innerHTML=b.dataset.text;total()}));total()});
+addEventListener('beforeprint',()=>panels.forEach(p=>p.hidden=false));
+addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true));
+</script></body></html>
