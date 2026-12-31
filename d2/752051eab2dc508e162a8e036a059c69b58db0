@@ -1,0 +1,27 @@
+courses/ai-agents-and-workflows/01-getting-started/lesson.md
+  s_f4069d7ee81cda::t_b466d61813bb8e 129,167,240,243-244
+  s_f4069d7ee81cda::t_23e2884e5356cd 1-3,7,10,14-44,46-128,130-166,168-216,219-223
+  s_f4069d7ee81cda::t_ec289ee4adbdbc 224-239,241-242,245-247,249,253-255,257-261,264-271,273,275,277-285,289-315,317,322-325,330-332
+index.html
+  s_f4069d7ee81cda::t_ec289ee4adbdbc 81
+courses/ai-agents-and-workflows/01-getting-started/index.html
+  s_f4069d7ee81cda::t_b466d61813bb8e 178,186,191,194-195
+  s_f4069d7ee81cda::t_23e2884e5356cd 4-5,9,13,170-177,179-185,187-190
+  s_f4069d7ee81cda::t_ec289ee4adbdbc 12,168-169,192-193,196
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d2752051eab2dc508e162a8e036a059c69b58db0",
+  "prompts": {},
+  "sessions": {
+    "s_f4069d7ee81cda": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cb95-2233-76f2-aa24-97176557996b",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Ahmed Hamza <34632263+engsulta@users.noreply.github.com>"
+    }
+  }
+}
