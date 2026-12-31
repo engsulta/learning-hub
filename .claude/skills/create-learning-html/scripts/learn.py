@@ -34,10 +34,10 @@ SECTIONS = {  # heading: (anchor, short label, required)
     'How it works': ('how', 'How', True),
     'In practice': ('practice', 'Practice', False),
     'Watch out': ('watch', 'Watch out', False),
-    'Check yourself': ('check', 'Check', True),
+    'Check yourself': ('check', 'Check', False),
     'Keep this': ('keep', 'Keep', True),
 }
-FIELDS = ('Summary', 'Source', 'Kind', 'Learned', 'Level', 'Tags', 'Series', 'Part', 'Tab')
+FIELDS = ('Summary', 'Source', 'Kind', 'Learned', 'Level', 'Tags', 'Series', 'Part', 'Tab', 'Lectures')
 SECRET = r'(?i)Bearer\s+[\w.~-]{20,}|\bgh[pousr]_\w{30,}|\bsk-[\w-]{20,}|\bAKIA[0-9A-Z]{16}\b|-----BEGIN [A-Z ]*PRIVATE KEY'
 
 
@@ -93,12 +93,38 @@ def quiz(lines):
     return f'<div class="quiz">{"".join(cards)}</div>'
 
 
+def lecture_map(lines):
+    rows, ids = [], []
+    for line in lines:
+        fields = [v.strip() for v in line.split(' | ', 3)]
+        need(len(fields) == 4 and all(fields) and re.fullmatch(r'[0-9]+', fields[0])
+             and fields[1] in ('Video', 'Reading'), 'Use number | Video or Reading | topic | takeaway')
+        number, kind, topic, takeaway = fields
+        ids.append(int(number))
+        rows.append(f'<p data-lecture="{ids[-1]}"><strong>{ids[-1]} · {kind} · {inline(topic)}</strong><br>{inline(takeaway)}</p>')
+    span = str(ids[0]) if len(ids) == 1 else f'{min(ids)}–{max(ids)}'
+    return f'<details class="lectures"><summary>What each lecture adds · {span}</summary>{"".join(rows)}</details>'
+
+
+def check_lectures(span, content):
+    ids = [int(n) for n in re.findall(r'<p data-lecture="([0-9]+)">', content)]
+    if not ids and span is None:
+        return
+    match = re.fullmatch(r'([0-9]+)-([0-9]+)', span or '')
+    need(match, 'Give the lecture range in the header, e.g. Lectures: 26-65')
+    first, last = map(int, match.groups())
+    need(first <= last and len(set(ids)) == len(ids) == last - first + 1
+         and min(ids) == first and max(ids) == last, f'Include each lecture in {span} exactly once')
+
+
 def fence(info, body, count):
     lang, _, label = info.partition(' ')
     need(re.fullmatch(r'[\w+-]+', lang) and body.strip(), 'Give every fence a language and content')
     lines = [l for l in body.splitlines() if l.strip()]
     if lang in diagrams.KINDS:
         return diagrams.KINDS[lang](lines, f'd{count}')
+    if lang == 'lectures':
+        return lecture_map(lines)
     if lang == 'quiz':
         return quiz(lines)
     return (f'<div class="snippet"><div><span>{esc(label or lang)}</span><button type="button" class="copy">Copy</button></div>'
@@ -196,7 +222,8 @@ def body(lines, folder, prefix='', count=0):
     parts = dict(zip(sections, content.split('</section>')))
     for name in ('The big idea', 'How it works'):
         need('<figure' in parts[name], f'Draw something in "{name}": a flow, cycle, layers, drawing…')
-    need('class="quiz"' in parts['Check yourself'], 'Add a quiz block to "Check yourself"')
+    if 'Check yourself' in parts:
+        need('class="quiz"' in parts['Check yourself'], 'Add a quiz block to "Check yourself"')
     return content, sections
 
 
@@ -259,6 +286,10 @@ def render(source):
     learned = date.fromisoformat(meta['Learned'])
     need('Part' not in meta or ('Series' in meta and meta['Part'].isdigit()), 'Part is a number and needs a Series')
     content, tabs, minutes = panels(lines, source.parent, meta.get('Tab', ''))
+    check_lectures(meta.get('Lectures'), content)
+    css = asset('theme.css') + asset('lesson.css')
+    if tabs.count('role="tab"') > 3:
+        css += '.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr))}.tabs button{overflow-wrap:anywhere}'
     need(REPO in source.parents, f'Keep lessons inside {REPO}')
     place = source.parent.relative_to(REPO).parts
     need(len(place) > 1, 'Put a lesson in its own folder inside a topic, such as git/rebase/lesson.md')
@@ -280,7 +311,7 @@ def render(source):
         'pills': ''.join(f'<span>{esc(p)}</span>' for p in (kind, meta.get('Level'), f'{minutes} min read') if p),
         'facts': ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in facts.items()),
         'tabs': tabs,
-        'home': '../' * len(place) + 'index.html', 'css': asset('theme.css') + asset('lesson.css'),
+        'home': '../' * len(place) + 'index.html', 'css': css,
     }
     return fill(asset('lesson.html'), data)
 

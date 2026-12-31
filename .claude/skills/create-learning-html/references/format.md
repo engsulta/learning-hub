@@ -20,9 +20,9 @@ Part: 3
 | --- | --- | --- |
 | `## The big idea` | The mental model. The problem, then the idea, linked to something familiar. | A drawing |
 | `## How it works` | The mechanism, step by step, under `###` headings. | A drawing |
-| `## In practice` | Optional. Code or a worked example the user can repeat. | |
+| `## In practice` | Prefer a guided run with setup, input, command, expected output and interpretation. | |
 | `## Watch out` | Optional. Mistakes, limits and when not to use it. | |
-| `## Check yourself` | Three to six questions in a `quiz` block. | A quiz |
+| `## Check yourself` | Legacy or explicitly requested only. Omit by default. | A quiz |
 | `## Keep this` | A cheat sheet: a short table or list, key links and timestamps, what to learn next. | |
 
 ## Tabs
@@ -33,7 +33,7 @@ Add a tab when a lesson grows a second part that a reader may want on its own, s
 # Tab: Add another provider
 ```
 
-Each tab has its own full set of sections, drawings and quiz. Two or three tabs is the limit; after that, make separate lessons in a folder. Link to a tab with `#t2`, or to a section in it with `#t2-practice`.
+Each tab has its own explanation, drawings and takeaway. For a course section, choose the tab count after reviewing all material. For standalone topics prefer two or three tabs. Link to a tab with `#t2`, or to a section in it with `#t2-practice`.
 
 ## Text
 
@@ -43,7 +43,7 @@ Code fences take a language and an optional label: ` ```swift Counter.swift `.
 
 Images go on their own line as `![caption](picture.png)`, stored in the lesson folder, under 4 MB. They are embedded in the page. Use your own screenshots; draw instead of copying slides.
 
-A quiz has one `Question | answer` per line:
+Only when requested, a quiz has one `Question | answer` per line:
 
 ````text
 ```quiz
@@ -56,3 +56,14 @@ Why does the second call wait? | The actor runs one task at a time, so it queues
 Any HTML file in any folder is published as it is, with no `lesson.md` needed. The hub uses its `<title>` and `<meta name="description">`. For a full card, add `<meta name="learning-summary" content="…">` and the same for `kind`, `learned`, `level`, `tags`, `series`, `part`, `minutes`.
 
 The hub shows it in a sandboxed frame, so storage and network calls that need the site's origin only work from "Full page".
+
+## Lecture maps
+
+Use a header such as `Lectures: 26-65` for a numbered section. Spread the following blocks across the tabs. Each item must appear once across the whole lesson. Use the type from the syllabus and write the takeaway in your own words.
+
+```lectures
+26 | Video | Scope | Run the summarizer locally so you can inspect every intermediate value.
+27 | Reading | Setup | The supplied project already pins its dependencies. Sync it before running the example.
+```
+
+The check verifies numbering, not comprehension. Compare the rows against your source notes and teach the important changes in the main text.

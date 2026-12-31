@@ -74,6 +74,25 @@ class Case(unittest.TestCase):
         self.fails(LESSON.replace('Q3 | A3\n', ''), 'three questions')
         self.fails(LESSON + 'ghp_' + 'a' * 36, 'secret')
 
+    def test_guided_lesson_without_quiz(self):
+        intro, rest = LESSON.split('## Check yourself')
+        src = intro + '## In practice\nRun the example and expect 42.\n## Keep this' + rest.split('## Keep this')[1]
+        head, body = src.split('## The big idea')
+        page = learn.render(self.lesson(head + 'Tab: Start\n## The big idea' + body + '# Tab: Next\n## The big idea' + body))
+        self.assertIn('href="#t2-practice"', page)
+        self.assertNotIn('Check yourself', page)
+        self.assertNotIn('href="#check"', page)
+        self.fails(LESSON.replace('```quiz', '```text'), 'Add a quiz block')
+
+    def test_lectures(self):
+        src = LESSON.replace('Kind: note', 'Kind: course\nLectures: 7-8')
+        src += '\n```lectures\n7 | Video | Input | Read it.\n8 | Reading | Output | Check it.\n```'
+        self.assertIn('What each lecture adds · 7–8', learn.render(self.lesson(src)))
+        self.fails(src.replace('8 | Reading', '7 | Reading'), 'exactly once')
+        self.fails(src.replace('7-8', '7-9'), 'exactly once')
+        self.fails(src.replace('Lectures: 7-8', ''), 'lecture range')
+        self.fails(src.replace('7 | Video', '7 |'), 'takeaway')
+
     def test_tabs(self):
         head, sections = LESSON.split('## The big idea', 1)
         sections = '## The big idea' + sections

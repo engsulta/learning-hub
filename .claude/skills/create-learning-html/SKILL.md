@@ -22,6 +22,18 @@ If there is no transcript, say so and ask for notes or another source. Never wri
 
 Check anything version-dependent (Swift, Xcode, model names, APIs) against current documentation. Where the source is out of date, say what changed.
 
+### Course sections
+
+Before deciding on tabs, inventory the section in syllabus order. Read every full transcript and reading. Check the relevant project versions, fixtures and outputs, including visual steps the transcript leaves implicit. Preserve progress where possible. Record gaps explicitly and distinguish transcript review from watching footage. Never infer coverage from a title, search hits or a completion badge.
+
+For each item write one short explanation of what changes, why it matters and how it connects to the previous step. Include setup, legacy boundaries and recap material. Cross-check demonstrations against the supplied code. Trace a value or a decision through the actual implementation, including a failure. Where narration and code differ, show the consequence.
+
+Only then group items by the questions a learner can now answer. Keep one HTML per section with as many coherent tabs as needed. Keep the [lecture map](references/format.md#lecture-maps) folded at the end of each tab for reference. Build the main explanation around a worked example that stands alone without the videos. Use the strongest small project snippets with file and line links where shareable. Label adaptations, original exercises and illustrative results. Explain input, behavior and observable output. Keep secrets, private paths and raw transcripts out of public pages.
+
+Check coverage against the syllabus again after rendering. Test runnable examples offline, inspect diagrams and try narrow layouts. Report gaps and untested services. When a recurring teaching limitation appears, propose a concrete improvement and add a regression check when possible. Ask the user when a trade-off needs their judgment.
+
+For APIs and tools, link the relevant official guide or method reference beside the worked example. Verify the destination, prefer the language and version used in the lesson, and tell readers which parameter, result or error to look for. Keep the explanation self-contained. Avoid generic homepages and link lists without a learning purpose.
+
 ## 2. Find the lesson inside the source
 
 Decide these before writing:
@@ -30,7 +42,7 @@ Decide these before writing:
 - **The confusion** that sentence clears up. Build the lesson around it, not around the order of the video.
 - **The two or three pictures** that make it click. Choose them with [drawing](references/drawing.md) before writing prose.
 
-Keep what helps someone understand and use the idea; drop intros, demos and side stories. A 40-minute video is usually a 5–8 minute lesson. If it holds two separate ideas, propose two lessons.
+Keep what helps someone understand and use the idea; trim filler and preserve demonstrations that teach a decision. A 40-minute video is usually a 5–8 minute lesson. If it holds two separate ideas, propose two lessons.
 
 ## 3. Choose the topic
 
@@ -47,8 +59,10 @@ Write for the user as a learner:
 - Use short sentences and concrete examples with real names and numbers. No filler, no hype.
 - Put the picture first, then the sentence that explains it.
 - Keep code small and complete enough to run. Run it when you can, and say so when you could not.
-- Write quiz questions that need reasoning ("What happens if…", "Why not…"), not definitions to repeat.
-- Use your own words. Quote at most one short line from a source. Link to the moment in a video, such as `[12:30](https://youtu.be/ID?t=750)`.
+- Omit quizzes and “Check yourself” unless explicitly requested. Teach through worked examples. For every suggested exercise specify the starting folder and prerequisites, exact input and command, expected result, why it happens, and what to inspect if it differs. Label simulated output, variable results, paid calls and external effects.
+- Teach an integration end to end. Show the data path visually, connect configuration and authentication to a complete client call, then interpret the response and one realistic failure. Include an offline route where possible. Make central tools discoverable by name in tabs or headings.
+- Separate project excerpts from runnable programs. Check supplied fixtures for placeholders. Explain what to replace with a concrete example.
+- Use your own words. Keep prose quotations to one short line. For user-supplied code show the smallest excerpt needed to explain the operation. Link to the moment in a video, such as `[12:30](https://youtu.be/ID?t=750)`.
 
 ## 5. Render and look
 
