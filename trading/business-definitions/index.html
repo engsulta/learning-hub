@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" data-tone="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="learning-title" content="Profit, cash and what you own: three views of one business">
+<meta name="learning-summary" content="A business needs three pictures: what it earned, how its cash moved, and what it has and owes. Each one can look healthy while another is in trouble, so read all three.">
+<meta name="learning-kind" content="Today I learned">
+<meta name="learning-learned" content="2026-12-26">
+<meta name="learning-level" content="Beginner">
+<meta name="learning-tags" content="trading, investing, profit, cash flow, balance sheet, margins, EBITDA">
+<meta name="learning-series" content="Trading foundations">
+<meta name="learning-part" content="1">
+<meta name="learning-minutes" content="13">
+<title>Profit, cash and what you own: three views of one business</title>
+<style>
+:root{--bg:#f4f6f2;--paper:#fff;--ink:#172a23;--soft:#50655b;--rule:#d6e0d9;--a:#126b49;--tint:#e1f3e8;--note:#fff2da;--warm:#834409;--blue:#3559ad;--sky:#e8eefb;--hero:#123d32;color-scheme:light}
+:root[data-tone=dark]{--bg:#0e1411;--paper:#171f1b;--ink:#e7eee9;--soft:#aab8b0;--rule:#303d36;--a:#56d99f;--tint:#1b3529;--note:#3a2e1c;--warm:#ffda99;--blue:#9bbaff;--sky:#1f2a40;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:74px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:break-word}
+h1,h2,h3{line-height:1.15;letter-spacing:-.03em;font-family:"Avenir Next",system-ui,sans-serif;text-wrap:balance}
+a{color:var(--a);text-underline-offset:3px}
+button{font:inherit;font-weight:600;cursor:pointer;background:none;color:inherit;border:1px solid var(--rule);border-radius:8px;padding:7px 13px}
+button:hover:enabled{background:var(--tint);color:var(--a)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hero{background:var(--hero);color:#fff;padding:30px 34px;position:relative;isolation:isolate}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 106% -20%,transparent 0 15px,#88dbaf22 16px 17px);-webkit-mask-image:linear-gradient(95deg,transparent 55%,#000);mask-image:linear-gradient(95deg,transparent 55%,#000)}
+.hero h1{font-size:clamp(30px,5vw,46px);max-width:800px;margin:18px 0 12px}
+.hero p{margin:0;max-width:62ch;color:#e3f3eb;font-size:18px}
+main,header,nav>div{max-width:1010px;margin:auto;padding:0 28px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:22px;font-size:13px}
+header a{font-weight:650;text-decoration:none}
+.tools{display:flex;gap:8px}
+article{border:1px solid var(--rule);border-radius:18px;background:var(--paper);overflow:hidden}
+.lead{display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-size:13px;font-weight:600;color:#c7e9d8}
+.lead b{margin-right:auto}
+.lead span{border:1px solid #63917e;border-radius:22px;padding:4px 11px;background:#1a493b}
+dl{display:grid;grid-template-columns:110px 1fr;gap:0 18px;padding:8px 34px;margin:0;font-size:15px}
+dt,dd{padding:11px 0;margin:0;border-bottom:1px solid var(--rule)}dt{color:var(--soft);font-weight:600}
+dt:last-of-type,dd:last-of-type{border:0}
+dd em{font-style:normal;font-size:13px;background:var(--tint);color:var(--a);border-radius:20px;padding:3px 10px;margin-right:4px;white-space:nowrap}
+nav{position:sticky;top:0;background:var(--bg);z-index:2;margin-top:14px;border-bottom:1px solid var(--rule)}
+nav>div{display:flex;gap:2px;padding:9px 0;overflow-x:auto;font-size:14px}
+nav a{flex:none;color:inherit;text-decoration:none;font-weight:600;border-radius:8px;padding:6px 12px}
+nav a:hover,nav a.on{background:var(--tint);color:var(--a)}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:10px;margin-top:18px;overflow-x:auto;padding:2px}
+.tabs button{flex:1 0 auto;display:grid;gap:1px;text-align:left;font-size:17px;padding:12px 18px;border-radius:12px;background:var(--paper)}
+.tabs small{font-size:13px;font-weight:400;color:var(--soft)}
+.tabs [aria-selected=true]{border-color:var(--a);background:var(--tint);color:var(--a)}
+section{padding:30px 0 34px}section+section{border-top:1px solid var(--rule)}
+h2{display:flex;align-items:center;gap:13px;font-size:clamp(23px,3vw,29px);margin:0 0 20px}
+h2 span{flex:none;border-radius:50%;background:var(--ink);color:var(--bg);font:600 16px system-ui;width:32px;height:32px;display:grid;place-items:center;letter-spacing:0}
+h3{margin:34px 0 10px;font-size:20px}h3 a{color:inherit;text-decoration:none}h3 a:hover{color:var(--a)}
+p,section>ul,section>ol{max-width:72ch}li+li{margin-top:6px}
+aside{background:var(--note);color:var(--warm);border-left:4px solid currentColor;padding:14px 20px;margin:20px 0;border-radius:0 10px 10px 0;max-width:78ch}
+.table{overflow:auto;border:1px solid var(--rule);border-radius:12px;background:var(--paper);margin:20px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}
+th,td{padding:11px 15px;vertical-align:top;min-width:110px}td{border-top:1px solid var(--rule)}
+th{background:var(--tint);color:var(--a)}td:first-child{font-weight:600}
+code{font:.88em/1.55 ui-monospace,Menlo,monospace;background:var(--tint);color:var(--a);padding:2px 5px;border-radius:4px}
+.snippet{background:#13241e;color:#daf4e5;border-radius:13px;overflow:hidden;margin:20px 0}
+.snippet>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 10px 8px 18px;color:#a8e7c6;border-bottom:1px solid #385347;font-size:13px}
+.copy{border-color:#486657;padding:4px 10px}
+pre{overflow:auto;padding:16px 18px;margin:0}pre code{font-size:13.5px;color:inherit;background:none;padding:0}
+pre i{font-style:normal}pre .c{color:#8fb09f}pre .s{color:#ffd79a}pre .n{color:#ffb3a0}pre .k{color:#8fc7ff}
+.shot{margin:22px 0;text-align:center}.shot img{max-width:100%;max-height:560px;border-radius:12px;border:1px solid var(--rule)}
+
+figcaption{color:var(--soft);font-size:15px;max-width:70ch;margin:16px auto 0;text-align:center}
+.diagram{margin:22px 0;padding:20px 22px;border:1px solid var(--rule);border-radius:14px;background:var(--paper)}
+.kicker{color:var(--soft);font-weight:650;font-size:14px;margin-bottom:14px}
+.diagram ol,.diagram ul{list-style:none;margin:0;padding:0}.diagram li+li{margin-top:0}
+.chain{display:flex;gap:32px}
+.chain li{position:relative;flex:1 1 0;min-width:0;display:grid;align-content:center;gap:4px;text-align:center;padding:13px 10px;font-size:14px;line-height:1.45;border:1px solid var(--rule);border-radius:10px}
+.chain span,.layers span,.timeline span,.tree span{color:var(--soft)}
+.chain li:not(:last-child):after{content:"→";position:absolute;left:100%;top:50%;width:32px;transform:translateY(-50%);color:var(--a);font-size:18px}
+.chain.tall{flex-direction:column;gap:28px;max-width:520px;margin:auto}
+.chain.tall li:not(:last-child):after{content:"↓";left:0;width:100%;top:100%;transform:none;height:28px}
+.chain .key,.layers .key,.tree .key,.compare .key{border-color:var(--a);background:var(--tint)}
+.layers ol{display:grid;gap:6px;max-width:680px;margin:auto}
+.layers li{display:grid;grid-template-columns:minmax(110px,1fr) 2fr;gap:16px;padding:13px 18px;border:1px solid var(--rule);border-radius:9px;font-size:15px}
+.timeline ol{max-width:680px;margin:auto}
+.timeline li{position:relative;display:grid;grid-template-columns:minmax(90px,1fr) 3fr;gap:38px;padding:0 0 20px;font-size:15px}
+.timeline li:last-child{padding:0}.timeline b{text-align:right}
+.timeline li:before{content:"";position:absolute;left:calc((100% - 38px)/4 + 14px);top:7px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--a);z-index:1}
+.timeline li:not(:last-child):after{content:"";position:absolute;left:calc((100% - 38px)/4 + 18px);top:14px;bottom:-7px;width:2px;background:var(--rule)}
+.timeline .key:before{background:var(--a)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.cols>div{border:1px solid var(--rule);border-radius:11px;padding:15px 18px;font-size:15px}
+.cols ul{margin-top:8px}.cols li{padding:7px 0;border-top:1px solid var(--rule)}
+.question{width:fit-content;margin:auto;font-weight:650;border-radius:10px;background:var(--tint);padding:10px 22px;text-align:center;position:relative}
+.question:after{content:"";position:absolute;left:50%;top:100%;height:20px;border-left:2px solid var(--rule)}
+.diagram .branches{display:flex;margin-top:38px}
+.branches li{position:relative;flex:1 1 0;min-width:0;padding:0 8px;text-align:center;font-size:14px;display:grid;gap:7px;align-content:start}
+.branches li:before,.branches li:after{content:"";position:absolute;top:-18px;width:50%;height:15px;border-top:2px solid var(--rule)}
+.branches li:before{left:0;border-right:2px solid var(--rule)}.branches li:after{right:0}
+.branches li:first-child:before{border-top-color:transparent}.branches li:last-child:after{display:none}
+.branches b{color:var(--a)}.branches span{padding:10px;border:1px solid var(--rule);border-radius:9px}
+.branches .key span{border-color:var(--a);background:var(--tint)}
+.tree ul ul{margin-left:19px;border-left:2px solid var(--rule);padding-left:20px}
+.tree li>div{display:inline-flex;flex-wrap:wrap;gap:3px 12px;border:1px solid var(--rule);border-radius:8px;padding:6px 13px;margin:4px 0;font-size:15px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border-radius:20px;font-size:14px;padding:7px 14px;text-align:left}
+.chips [aria-pressed=true],.spots [aria-pressed=true]{background:var(--a);border-color:var(--a);color:var(--paper)}
+.advice{margin-top:16px;font-size:15px}.advice p{margin:8px 0}.hint,.also{color:var(--soft)}
+.best{border:1px solid var(--a);background:var(--tint);border-radius:12px;padding:15px 18px}
+.best small{color:var(--a);font-weight:650}.best h4{margin:2px 0 6px;font-size:19px}
+.stuck{border-color:var(--warm);background:var(--note)}.stuck small{color:var(--warm)}
+.advice li{display:flex;gap:10px;margin-top:7px}.advice i{font-style:normal;flex:none;width:15px;text-align:center;font-weight:700}
+.advice .yes i{color:var(--a)}.advice .mid i{color:var(--soft)}.advice .no i{color:var(--warm)}
+.advice details{margin-top:12px}.advice h5{font-size:15px;margin:4px 18px 0}.advice details ul{padding:0 18px 14px!important}
+.part{display:grid;grid-template-columns:minmax(120px,1fr) 2.4fr;gap:4px 18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.spots{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.spots button{font-size:14px;padding:8px 6px;line-height:1.25}
+.spots i{display:grid;place-items:center;color:var(--soft);border:1px dashed var(--rule);border-radius:8px}
+.part p{grid-column:2;margin:3px 0 0;color:var(--soft)}
+.sum{margin-top:15px;padding:12px 16px;border-radius:10px;background:var(--tint);font-size:15px}
+
+.scroll{overflow-x:auto}
+.art svg{display:block;width:100%;height:auto;margin:auto;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.art svg text{fill:var(--ink);font-size:15px;text-anchor:middle}
+.art svg .strong{font-size:16px;font-weight:650}.art svg .sub{font-size:13px;fill:var(--soft)}
+.art svg .mono{font:13px ui-monospace,Menlo,monospace}.art svg .msg{font-size:13.5px}
+.art svg text.start{text-anchor:start}.art svg text.end{text-anchor:end}
+.art svg text.accent{fill:var(--a)}.art svg text.warm{fill:var(--warm)}.art svg text.blue{fill:var(--blue)}
+.art .box{fill:var(--bg);stroke:var(--soft);stroke-width:1.4}
+.art .box.accent{fill:var(--tint);stroke:var(--a)}.art .box.warm{fill:var(--note);stroke:var(--warm)}.art .box.blue{fill:var(--sky);stroke:var(--blue)}
+.art .box.ghost{fill:none;stroke-dasharray:6 5}.art .box.solid{fill:var(--a);stroke:var(--a)}
+.art svg text.solid{fill:var(--paper)}
+.art .line{fill:none;stroke:var(--soft);stroke-width:2}
+.art .line.accent{stroke:var(--a)}.art .line.warm{stroke:var(--warm)}.art .line.blue{stroke:var(--blue)}
+.art .dashed{stroke-dasharray:6 5}.art .life{stroke:var(--rule);stroke-width:2}
+.art .dot{fill:var(--a)}.art .dot.warm{fill:var(--warm)}.art .dot.blue{fill:var(--blue)}
+.art .head{fill:var(--soft);fill:context-stroke}
+.art [data-step],.art [data-only]{transition:opacity .3s}.art .off{opacity:0;visibility:hidden}
+.stepper{display:flex;align-items:center;gap:14px;margin-top:16px;padding-top:16px;border-top:1px solid var(--rule)}
+.stepper ol{flex:1}.stepper li{text-align:center}.stepper li b{color:var(--a)}
+.stepper button{flex:none}.stepper button:disabled{opacity:.35;cursor:default}
+.live .stepper li:not(.on){display:none}.steps:not(.live) .stepper button{display:none}
+
+.quiz{display:grid;gap:10px;max-width:780px}
+details{border:1px solid var(--rule);border-radius:12px;background:var(--paper)}
+summary{cursor:pointer;font-weight:600;padding:14px 18px;list-style:none;display:flex;gap:16px;justify-content:space-between}
+summary::-webkit-details-marker{display:none}summary:after{content:"Show";color:var(--a);font-size:14px;flex:none}
+details[open] summary:after{content:"Hide"}details p{margin:0;padding:0 18px 16px;color:var(--soft)}
+footer{padding:20px 0 50px;color:var(--soft);border-top:1px solid var(--rule);font-size:14px}
+
+.framed header{display:none}.framed main{padding-top:20px}
+@media(max-width:760px){
+.chain{flex-direction:column;gap:28px}.chain li:not(:last-child):after{content:"↓";left:0;width:100%;top:100%;transform:none;height:28px}
+.diagram .branches{flex-direction:column;gap:14px;margin-top:20px}.branches li:before,.branches li:after,.question:after{display:none}
+.branches li{border:1px solid var(--rule);border-radius:9px;padding:10px}.branches span{border:0;padding:0}
+}
+@media(max-width:620px){
+.tabs button{flex:1 1 0;min-width:0;font-size:15px;line-height:1.3;padding:10px 13px;align-content:start}
+main,header{padding-inline:14px}.hero{padding:22px}.hero p{font-size:16px}
+dl{display:block;padding:10px 22px}dt{border:0;padding-bottom:0}dd{padding-top:2px}
+.diagram{padding:16px 14px}.layers li,.timeline li{grid-template-columns:1fr;gap:2px}
+.timeline li{padding-left:26px}.timeline li:last-child{padding-left:26px}.timeline b{text-align:left}.timeline li:before{left:0}.timeline li:not(:last-child):after{left:4px}
+.part{grid-template-columns:1fr}.part p{grid-column:1}
+.tree ul ul{margin-left:8px;padding-left:12px}.stepper{flex-wrap:wrap;justify-content:space-between}.stepper ol{order:-1;flex:0 0 100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{header,nav,.tabs,.copy,.stepper button{display:none!important}.live .stepper li{display:list-item!important}article,.diagram,.snippet,tr,details{break-inside:avoid}h2,h3{break-after:avoid}pre{white-space:pre-wrap}.hero,.snippet{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+</style></head>
+<body id="top">
+<header><a class="home" href="../../index.html">← Learning hub</a><div class="tools"><button id="theme" type="button">Light</button><button id="print" type="button">Print</button></div></header>
+<main><article><div class="hero"><div class="lead"><b>Trading</b><span>Today I learned</span><span>Beginner</span><span>13 min read</span></div><h1>Profit, cash and what you own: three views of one business</h1><p>A business needs three pictures: what it earned, how its cash moved, and what it has and owes. Each one can look healthy while another is in trouble, so read all three.</p></div><dl><dt>Source</dt><dd>My study notes on business terms, compared with the SEC&#x27;s <a href="https://www.sec.gov/about/reports-publications/investorpubsbegfinstmtguide" target="_blank" rel="noopener noreferrer">Beginners&#x27; Guide to Financial Statements</a>. All stand numbers are invented and recalculated</dd><dt>Learned</dt><dd>26 December 2026</dd><dt>Series</dt><dd>Trading foundations · part 1</dd><dt>Tags</dt><dd><em>trading</em> <em>investing</em> <em>profit</em> <em>cash flow</em> <em>balance sheet</em> <em>margins</em> <em>EBITDA</em></dd></dl></article>
+<div class="tabs" role="tablist" aria-label="Parts of this lesson"><button type="button" role="tab" id="tab-1" aria-controls="t1">Sales to profit<small>5 min</small></button><button type="button" role="tab" id="tab-2" aria-controls="t2">Cash<small>4 min</small></button><button type="button" role="tab" id="tab-3" aria-controls="t3">Owns and owes<small>4 min</small></button></div>
+<div class="panel" role="tabpanel" id="t1" aria-labelledby="tab-1"><nav aria-label="Lesson sections"><div><a href="#idea">Idea</a><a href="#how">How</a><a href="#practice">Practice</a><a href="#watch">Watch out</a><a href="#check">Check</a><a href="#keep">Keep</a></div></nav><section id="idea"><h2><span>1</span>The big idea</h2><p>You own a small lemonade stand. This year you sold 100 cups at 1 dollar each. You feel 100 dollars richer. You are not.</p><p>Watch the 100 dollars fall. At each stop, someone takes a part.</p><figure class="diagram art steps"><div class="kicker">Where 100 dollars go</div><div class="scroll" tabindex="0"><svg viewBox="0 0 740 310" role="img" aria-label="Where 100 dollars go. 100 cups at 1 dollar: sales are 100. Lemons, sugar and cups cost 50. The equipment also wears out a little, which costs 10. What is left now is 40, the gross profit. It has only paid for making the lemonade. Rent and advertising take another 10. 30 is yours. That is the net profit, or net income." style="min-width:560px"><defs><marker id="d1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs>
+  <path class="line" d="M20 260H720" />
+  <rect class="box blue" x="30" y="60" width="110" height="200" rx="6" /><text class="strong" x="85" y="165">100</text><text x="85" y="284">Sales</text>
+  <g data-step="2"><path class="line dashed" d="M140 60H170" /><rect class="box warm" x="170" y="60" width="110" height="100" rx="6" /><text class="strong" x="225" y="115">−50</text><text x="225" y="284">Ingredients</text>
+  <path class="line dashed" d="M280 160H310" /><rect class="box warm" x="310" y="160" width="110" height="20" rx="4" /><text class="strong" x="365" y="150">−10</text><text x="365" y="284">Wear</text></g>
+  <g data-step="3"><path class="line accent dashed" d="M420 180H720" /><text class="sub end" x="716" y="170">gross profit: 40 left</text></g>
+  <g data-step="4"><rect class="box warm" x="450" y="180" width="110" height="20" rx="4" /><text class="strong" x="505" y="222">−10</text><text x="505" y="284">Rent, adverts</text></g>
+  <g data-step="5"><path class="line dashed" d="M560 200H590" /><rect class="box accent" x="590" y="200" width="110" height="60" rx="6" /><text class="strong" x="645" y="236">30</text><text x="645" y="284">Net profit</text></g>
+</svg></div><div class="stepper"><button type="button" class="prev" aria-label="Previous step">←</button><ol aria-live="polite"><li><b>1.</b> 100 cups at 1 dollar: sales are 100.</li><li><b>2.</b> Lemons, sugar and cups cost 50. The equipment also wears out a little, which costs 10.</li><li><b>3.</b> What is left now is 40, the gross profit. It has only paid for making the lemonade.</li><li><b>4.</b> Rent and advertising take another 10.</li><li><b>5.</b> 30 is yours. That is the net profit, or net income.</li></ol><button type="button" class="next" aria-label="Next step">Next →</button></div><figcaption>Profit is what is left at the end, not what comes in at the top.</figcaption></figure><p>There are no taxes in this story, and your uncle lent you money without interest. A real company pays both before it reaches net profit.</p></section><section id="how"><h2><span>2</span>How it works</h2><h3 id="part-2"><a href="#part-2">Turn the amounts into shares of each dollar</a></h3><p>An amount alone is hard to judge. Is a profit of 30 good? A <strong>margin</strong> answers that: it is the part of each dollar of sales that is left.</p><figure class="diagram flow"><div class="kicker">One dollar of sales</div><ol class="chain"><li><b>Sales</b><span>1 dollar comes in</span></li><li><b>Gross margin 40%</b><span>40 cents left after making the lemonade</span></li><li class="key"><b>Net margin 30%</b><span>30 cents left after everything</span></li></ol><figcaption>Two margins tell you where the money gets lost.</figcaption></figure><p>If the gross margin is low, the product is expensive to make. If the gross margin is fine but the net margin is low, look at rent, advertising and interest.</p><h3 id="part-4"><a href="#part-4">Why profit moves more than sales</a></h3><p>Some costs follow the cups: sell more, buy more lemons. Others do not care: the rent is the same on a rainy day. These fixed costs make profit swing.</p><figure class="diagram art steps"><div class="kicker">Rent does not care about the weather</div><div class="scroll" tabindex="0"><svg viewBox="0 0 720 320" role="img" aria-label="Rent does not care about the weather. Last year: 80 cups. Ingredients take 40, wear and rent take 20, and 20 is left. This year: 100 cups, 25% more. The fixed block is still 20, so profit jumps by 50% to 30. A bad year: 70 cups, 30% fewer than now. The fixed block is still 20, so profit is cut in half to 15." style="min-width:560px"><defs><marker id="d5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs>
+  <path class="line" d="M140 270H690" />
+  <text class="end" x="126" y="246">Ingredients</text>
+  <rect class="box ghost" x="170" y="190" width="120" height="80" /><text class="strong" x="230" y="236">40</text>
+  <rect class="box warm" x="170" y="150" width="120" height="40" /><text class="strong" x="230" y="176">20</text>
+  <rect class="box accent" x="170" y="110" width="120" height="40" /><text class="strong" x="230" y="136">20</text>
+  <text class="end" x="126" y="175">Wear and rent</text><text class="end" x="126" y="135">Profit</text>
+  <text x="230" y="294">Last year</text><text class="sub" x="230" y="312">80 cups</text>
+  <g data-step="2"><rect class="box ghost" x="350" y="170" width="120" height="100" /><text class="strong" x="410" y="226">50</text>
+  <rect class="box warm" x="350" y="130" width="120" height="40" /><text class="strong" x="410" y="156">20</text>
+  <rect class="box accent" x="350" y="70" width="120" height="60" /><text class="strong" x="410" y="106">30</text>
+  <text class="sub" x="410" y="58">profit +50%</text><text x="410" y="294">This year</text><text class="sub" x="410" y="312">100 cups</text></g>
+  <g data-step="3"><rect class="box ghost" x="530" y="200" width="120" height="70" /><text class="strong" x="590" y="241">35</text>
+  <rect class="box warm" x="530" y="160" width="120" height="40" /><text class="strong" x="590" y="186">20</text>
+  <rect class="box accent" x="530" y="130" width="120" height="30" /><text class="strong" x="590" y="151">15</text>
+  <text class="sub" x="590" y="118">profit −50%</text><text x="590" y="294">A bad year</text><text class="sub" x="590" y="312">70 cups</text></g>
+</svg></div><div class="stepper"><button type="button" class="prev" aria-label="Previous step">←</button><ol aria-live="polite"><li><b>1.</b> Last year: 80 cups. Ingredients take 40, wear and rent take 20, and 20 is left.</li><li><b>2.</b> This year: 100 cups, 25% more. The fixed block is still 20, so profit jumps by 50% to 30.</li><li><b>3.</b> A bad year: 70 cups, 30% fewer than now. The fixed block is still 20, so profit is cut in half to 15.</li></ol><button type="button" class="next" aria-label="Next step">Next →</button></div><figcaption>Sales change a little, profit changes a lot, because the middle block stays the same.</figcaption></figure><p>This is why shares of companies with high fixed costs can fall so hard in a recession.</p><h3 id="part-6"><a href="#part-6">Two more numbers you will meet everywhere</a></h3><p><strong>EBITDA</strong> is profit before interest, taxes and the wear of equipment and rights. Take the profit of 30 and add back the 10 of wear: 40. It lets you compare companies with different debts, taxes and age of equipment.</p><p><strong>Earnings per share</strong> is your slice. The stand is split into 10 shares, so each share earned <code>30 / 10 = 3</code> dollars. You buy shares, not whole companies, so this is the number that meets the share price in <a href="https://engsulta.github.io/learning-hub/#/trading/valuation" target="_blank" rel="noopener noreferrer">part 2</a>.</p></section><section id="practice"><h2><span>3</span>In practice</h2><p>Lemons, sugar and cups get 20% more expensive. Work out the profit before you read the table.</p><div class="table" tabindex="0"><table><thead><tr><th></th><th>Now</th><th>Costs +20%</th><th>And you raise the price by 10%</th></tr></thead><tbody><tr><td>Sales</td><td>100</td><td>100</td><td>110</td></tr><tr><td>Ingredients</td><td>50</td><td>60</td><td>60</td></tr><tr><td>Wear and rent</td><td>20</td><td>20</td><td>20</td></tr><tr><td><strong>Profit</strong></td><td><strong>30</strong></td><td><strong>20</strong></td><td><strong>30</strong></td></tr></tbody></table></div><p>Costs rose by 10 dollars and a third of the profit disappeared. The last column works only if customers stay. A company that can do this has <strong>pricing power</strong>, and it is worth looking for.</p></section><section id="watch"><h2><span>4</span>Watch out</h2><ul><li><strong>High sales are not success.</strong> A company can sell more every year and still lose money on every cup.</li><li><strong>One year can lie.</strong> Selling a building makes a bad year look good. After a terrible year, a normal one looks like huge growth. Look at several years.</li><li><strong>Compare margins only between similar businesses.</strong> Software and supermarkets live in different worlds.</li><li><strong>EBITDA is not cash.</strong> It ignores that the equipment must be replaced one day.</li></ul></section><section id="check"><h2><span>5</span>Check yourself</h2><div class="quiz"><details><summary><span>Sales rise by 25% and profit by 50%, but you did not raise prices. How?</span></summary><p>Rent and wear stayed the same. Only the ingredients grew with the cups, so more of each extra dollar was left.</p></details><details><summary><span>Two stands have the same gross margin, but one has a much lower net margin. Where do you look?</span></summary><p>Below the gross profit: rent, advertising, interest and taxes. Making the product costs both the same.</p></details><details><summary><span>Why add wear back when calculating EBITDA, if it is a real cost?</span></summary><p>To compare companies whose equipment has a different age. For judging the business itself you still have to count the replacement.</p></details><details><summary><span>Rain cuts the cups by 30%. Why is profit cut by half?</span></summary><p>Ingredients fall with the cups, but the 20 for wear and rent must still be paid out of smaller sales.</p></details></div></section><section id="keep"><h2><span>6</span>Keep this</h2><div class="table" tabindex="0"><table><thead><tr><th>Term</th><th>Arabic</th><th>Meaning</th><th>Stand</th></tr></thead><tbody><tr><td>Revenue</td><td>الإيرادات</td><td>All money from sales</td><td>100</td></tr><tr><td>Cost of goods sold</td><td>تكلفة البضاعة المباعة</td><td>Cost of making what you sold</td><td>60</td></tr><tr><td>Gross profit</td><td>مجمل الربح</td><td>Revenue − cost of goods sold</td><td>40</td></tr><tr><td>Gross margin</td><td>هامش الربح الإجمالي</td><td>Gross profit / revenue</td><td>40%</td></tr><tr><td>Operating expenses</td><td>المصاريف التشغيلية</td><td>Running the business, apart from making the product</td><td>10</td></tr><tr><td>Depreciation</td><td>الإهلاك</td><td>Price of equipment spread over its years of use</td><td>10</td></tr><tr><td>Net profit</td><td>صافي الربح</td><td>What is left after all costs</td><td>30</td></tr><tr><td>Net margin</td><td>هامش صافي الربح</td><td>Net profit / revenue</td><td>30%</td></tr><tr><td>EBITDA</td><td>الأرباح قبل الفوائد والضرائب والإهلاك والاستهلاك</td><td>Net profit + interest + taxes + depreciation + amortization</td><td>40</td></tr><tr><td>Revenue growth</td><td>نمو الإيرادات</td><td>Revenue now / last year − 1</td><td>25%</td></tr><tr><td>Net profit growth</td><td>نمو صافي الربح</td><td>Profit now / last year − 1</td><td>50%</td></tr><tr><td>Return on equity</td><td>العائد على حقوق الملكية</td><td>Net profit / equity, explained in the third tab</td><td>50%</td></tr><tr><td>Earnings per share</td><td>ربحية السهم</td><td>Net profit / number of shares</td><td>3</td></tr></tbody></table></div></section></div><div class="panel" role="tabpanel" id="t2" aria-labelledby="tab-2"><nav aria-label="Lesson sections"><div><a href="#t2-idea">Idea</a><a href="#t2-how">How</a><a href="#t2-practice">Practice</a><a href="#t2-watch">Watch out</a><a href="#t2-check">Check</a><a href="#t2-keep">Keep</a></div></nav><section id="t2-idea"><h2><span>1</span>The big idea</h2><p>The notebook says you earned 30. You open the cash box and find 15 more than at the start of the year. Did somebody steal the rest?</p><p>No. Profit is what the notebook says. Cash is what is in the box. They follow different rules.</p><figure class="diagram art steps"><div class="kicker">From 35 to 50 in the cash box</div><div class="scroll" tabindex="0"><svg viewBox="0 0 730 320" role="img" aria-label="From 35 to 50 in the cash box. The year starts with 35 in the box. The profit of 30 arrives. Wear lowered the profit by 10, but nobody was paid for it. That 10 is still in the box. You buy an ice cooler for 5. The cash is gone today. The owners take out 20. The box ends at 50." style="min-width:560px"><defs><marker id="d2001" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs>
+  <path class="line" d="M14 270H716" />
+  <rect class="box blue" x="20" y="165" width="90" height="105" rx="5" /><text class="strong" x="65" y="222">35</text><text x="65" y="294">Start</text>
+  <g data-step="2"><path class="line dashed" d="M110 165H138" /><rect class="box accent" x="138" y="75" width="90" height="90" rx="5" /><text class="strong" x="183" y="125">+30</text><text x="183" y="294">Profit</text></g>
+  <g data-step="3"><path class="line dashed" d="M228 75H256" /><rect class="box accent" x="256" y="45" width="90" height="30" rx="5" /><text class="strong" x="301" y="66">+10</text><text x="301" y="294">Wear</text><text class="sub" x="301" y="311">no cash left</text></g>
+  <g data-step="4"><path class="line dashed" d="M346 45H374" /><rect class="box warm" x="374" y="45" width="90" height="15" rx="4" /><text class="strong" x="419" y="84">−5</text><text x="419" y="294">Ice cooler</text></g>
+  <g data-step="5"><path class="line dashed" d="M464 60H492" /><rect class="box warm" x="492" y="60" width="90" height="60" rx="5" /><text class="strong" x="537" y="96">−20</text><text x="537" y="294">To the owners</text>
+  <path class="line dashed" d="M582 120H610" /><rect class="box blue" x="610" y="120" width="90" height="150" rx="5" /><text class="strong" x="655" y="200">50</text><text x="655" y="294">End</text></g>
+</svg></div><div class="stepper"><button type="button" class="prev" aria-label="Previous step">←</button><ol aria-live="polite"><li><b>1.</b> The year starts with 35 in the box.</li><li><b>2.</b> The profit of 30 arrives.</li><li><b>3.</b> Wear lowered the profit by 10, but nobody was paid for it. That 10 is still in the box.</li><li><b>4.</b> You buy an ice cooler for 5. The cash is gone today.</li><li><b>5.</b> The owners take out 20. The box ends at 50.</li></ol><button type="button" class="next" aria-label="Next step">Next →</button></div><figcaption>Only the 30 is profit. The other three moves explain the gap.</figcaption></figure></section><section id="t2-how"><h2><span>2</span>How it works</h2><h3 id="part-2002"><a href="#part-2002">Three stops on the way to your pocket</a></h3><figure class="diagram flow"><div class="kicker">What the cash can do</div><ol class="chain"><li><b>Operating cash flow 40</b><span>Profit 30 + wear 10</span></li><li class="key"><b>Free cash flow 35</b><span>After the cooler for 5</span></li><li><b>Dividend 20</b><span>Paid to the owners</span></li><li><b>Left in the box 15</b><span>Cash rises from 35 to 50</span></li></ol><figcaption>Only the cash after equipment is free to use.</figcaption></figure><p><strong>Free cash flow</strong> is the number to remember. Only this cash can pay owners, pay back debt or buy something new. Here the owners take 20 of 35, which the stand can afford.</p><h3 id="part-2004"><a href="#part-2004">Where did the cooler go?</a></h3><p>The cooler cost 5, yet the profit did not fall by 5. Buying things the business uses for years is called <strong>capital expenditure</strong>. The cash leaves at once, and the cost follows slowly.</p><figure class="diagram timeline"><div class="kicker">A cooler in the notebook and in the box</div><ol><li class="key"><b>Today</b><span>5 dollars leave the box. In the notebook, cash has turned into equipment.</span></li><li><b>Each year of use</b><span>The notebook counts a part of the 5 as wear. No cash moves.</span></li><li><b>When it breaks</b><span>You need cash again for a new one.</span></li></ol><figcaption>Cash feels it once. Profit feels it a little every year.</figcaption></figure></section><section id="t2-practice"><h2><span>3</span>In practice</h2><p>Suppose 20 of your 100 cups went to an office that pays next month. Fill in the last column yourself first.</p><div class="table" tabindex="0"><table><thead><tr><th></th><th>Everyone pays now</th><th>The office pays later</th></tr></thead><tbody><tr><td>Net profit</td><td>30</td><td>30</td></tr><tr><td>+ wear</td><td>10</td><td>10</td></tr><tr><td>− not paid yet</td><td>0</td><td>20</td></tr><tr><td><strong>Operating cash flow</strong></td><td><strong>40</strong></td><td><strong>20</strong></td></tr><tr><td>− ice cooler</td><td>5</td><td>5</td></tr><tr><td><strong>Free cash flow</strong></td><td><strong>35</strong></td><td><strong>15</strong></td></tr></tbody></table></div><p>The profit is the same, but the owners&#x27; 20 is now more than the free cash. Profit that grows for years without cash behind it is a warning sign.</p><p>Choose what you want to know, and see which number answers it:</p><figure class="diagram advisor"><div class="kicker">Which number answers my question?</div><div class="chips" role="group" aria-label="Requirements"><button type="button" aria-pressed="false">Can it afford its dividend?</button><button type="button" aria-pressed="false">What did one share earn?</button><button type="button" aria-pressed="false">Compare companies with different debt</button></div><div class="advice" aria-live="polite" data-advisor="{&quot;places&quot;: [{&quot;name&quot;: &quot;Net profit&quot;, &quot;text&quot;: &quot;What the owners earned in the books, after every cost.&quot;}, {&quot;name&quot;: &quot;Free cash flow&quot;, &quot;text&quot;: &quot;The cash left after running the business and buying equipment.&quot;}, {&quot;name&quot;: &quot;EBITDA&quot;, &quot;text&quot;: &quot;Profit before interest, taxes and wear.&quot;}], &quot;needs&quot;: [{&quot;name&quot;: &quot;Can it afford its dividend?&quot;, &quot;why&quot;: [[&quot;~&quot;, &quot;Profit may not be paid in cash yet.&quot;], [&quot;+&quot;, &quot;Dividends are paid from this cash.&quot;], [&quot;-&quot;, &quot;It leaves out equipment, interest and taxes.&quot;]]}, {&quot;name&quot;: &quot;What did one share earn?&quot;, &quot;why&quot;: [[&quot;+&quot;, &quot;Divide it by the number of shares.&quot;], [&quot;-&quot;, &quot;Earnings per share uses profit, not cash.&quot;], [&quot;-&quot;, &quot;Interest and taxes are not taken off yet.&quot;]]}, {&quot;name&quot;: &quot;Compare companies with different debt&quot;, &quot;why&quot;: [[&quot;-&quot;, &quot;Interest has already lowered it.&quot;], [&quot;~&quot;, &quot;Interest usually lowers it too.&quot;], [&quot;+&quot;, &quot;It is measured before interest.&quot;]]}], &quot;none&quot;: &quot;No single number answers all of these. That is why you read more than one.&quot;}"></div><figcaption>Profit, free cash flow and EBITDA answer different questions.</figcaption></figure></section><section id="t2-watch"><h2><span>4</span>Watch out</h2><ul><li><strong>One low year of free cash flow can be good news.</strong> The company may be building something useful. Ask what it bought.</li><li><strong>A dividend above free cash flow cannot last.</strong> The money must come from savings or new debt.</li><li><strong>Check which free cash flow is used.</strong> Sources sometimes mix it with operating cash flow. Here that would be 40 instead of 35.</li></ul></section><section id="t2-check"><h2><span>5</span>Check yourself</h2><div class="quiz"><details><summary><span>The stand earned 30 but the cash rose by only 15. Name everything that explains the gap.</span></summary><p>Wear adds 10 because no cash left. The cooler takes 5 and the owners take 20: 30 + 10 − 5 − 20 = 15.</p></details><details><summary><span>You could wait a year before buying the cooler. What changes this year?</span></summary><p>Free cash flow rises from 35 to 40. The profit stays almost the same, because a cooler reaches the profit slowly, as wear.</p></details><details><summary><span>A company reports record profit, but customers pay later and later. What do you check?</span></summary><p>Operating cash flow. If it does not follow the profit, the sales are still promises.</p></details></div></section><section id="t2-keep"><h2><span>6</span>Keep this</h2><div class="table" tabindex="0"><table><thead><tr><th>Term</th><th>Arabic</th><th>Meaning</th><th>Stand</th></tr></thead><tbody><tr><td>Operating cash flow</td><td>التدفق النقدي التشغيلي</td><td>Net profit + depreciation ± changes in stock and unpaid bills</td><td>40</td></tr><tr><td>Capital expenditure</td><td>الإنفاق الرأسمالي</td><td>Money for things used for years</td><td>5</td></tr><tr><td>Free cash flow</td><td>التدفق النقدي الحر</td><td>Operating cash flow − capital expenditure</td><td>35</td></tr><tr><td>Free cash flow margin</td><td>هامش التدفق النقدي الحر</td><td>Free cash flow / revenue</td><td>35%</td></tr><tr><td>Dividend</td><td>توزيعات الأرباح</td><td>Profit paid out to the owners</td><td>20, or 2 per share</td></tr></tbody></table></div></section></div><div class="panel" role="tabpanel" id="t3" aria-labelledby="tab-3"><nav aria-label="Lesson sections"><div><a href="#t3-idea">Idea</a><a href="#t3-how">How</a><a href="#t3-practice">Practice</a><a href="#t3-watch">Watch out</a><a href="#t3-check">Check</a><a href="#t3-keep">Keep</a></div></nav><section id="t3-idea"><h2><span>1</span>The big idea</h2><p>Put everything the stand has on a table: cash, lemons, equipment. Now give your uncle what you owe him. What is still on the table is yours.</p><figure class="diagram art steps"><div class="kicker">What is left on the table is yours</div><div class="scroll" tabindex="0"><svg viewBox="0 0 700 320" role="img" aria-label="What is left on the table is yours. Everything the stand has: cash 50, stock 15 and equipment 145. Together 210. Your uncle lent you 150. That part belongs to him. The rest, 60, is the owners' part. It is called equity." style="min-width:560px"><defs><marker id="d3001" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs>
+  <text class="strong" x="250" y="34">What it has: 210</text>
+  <rect class="box blue" x="180" y="50" width="140" height="58" rx="5" /><text class="strong" x="250" y="84">50</text><text class="end" x="166" y="84">Cash</text>
+  <rect class="box blue" x="180" y="108" width="140" height="24" rx="4" /><text class="strong" x="250" y="126">15</text><text class="end" x="166" y="126">Stock</text>
+  <rect class="box blue" x="180" y="132" width="140" height="160" rx="5" /><text class="strong" x="250" y="217">145</text><text class="end" x="166" y="217">Equipment</text>
+  <g data-step="2"><text class="strong" x="450" y="34">Who it belongs to</text><rect class="box warm" x="380" y="50" width="140" height="173" rx="5" /><text class="strong" x="450" y="142">150</text><text class="start" x="534" y="142">Your uncle</text></g>
+  <g data-step="3"><rect class="box accent" x="380" y="223" width="140" height="69" rx="5" /><text class="strong" x="450" y="263">60</text><text class="start" x="534" y="263">You: equity</text></g>
+</svg></div><div class="stepper"><button type="button" class="prev" aria-label="Previous step">←</button><ol aria-live="polite"><li><b>1.</b> Everything the stand has: cash 50, stock 15 and equipment 145. Together 210.</li><li><b>2.</b> Your uncle lent you 150. That part belongs to him.</li><li><b>3.</b> The rest, 60, is the owners&#x27; part. It is called equity.</li></ol><button type="button" class="next" aria-label="Next step">Next →</button></div><figcaption>Assets are always equal to debts plus the owners&#x27; part.</figcaption></figure></section><section id="t3-how"><h2><span>2</span>How it works</h2><h3 id="part-3002"><a href="#part-3002">How your part grows</a></h3><p>At the start of the year your part was 50. Now it is 60. Nothing magical happened: some of the profit stayed in the business.</p><figure class="diagram flow"><div class="kicker">Profit that stays</div><ol class="chain"><li><b>Net profit 30</b><span>Earned this year</span></li><li><b>Dividend 20</b><span>Taken out by the owners</span></li><li class="key"><b>Kept profit 10</b><span>Stays in the stand</span></li><li><b>Equity 60</b><span>50 at the start + 10</span></li></ol><figcaption>Equity grows because profit was kept, not because you bought something.</figcaption></figure><p>Buying the cooler did not change your part. It turned 5 of cash into 5 of equipment.</p><h3 id="part-3004"><a href="#part-3004">Debt makes a return look better</a></h3><p><strong>Return on equity</strong> asks how much profit the business makes with the owners&#x27; money. Yours is <code>30 / 60 = 50%</code>. That sounds brilliant, until you see who paid for most of the stand.</p><figure class="diagram compare"><div class="kicker">The same stand with and without the loan</div><div class="cols"><div class="key"><b>With the loan</b><ul><li>Your part: 60</li><li>Profit: 30</li><li>Return on equity: 50%</li><li>Your uncle paid for most of it</li></ul></div><div><b>Without a loan</b><ul><li>Your part: 210</li><li>Profit: 30</li><li>Return on equity: 14.3%</li><li>You paid for everything</li></ul></div></div><figcaption>Always look at the debt before you admire a high return on equity.</figcaption></figure><h3 id="part-3006"><a href="#part-3006">A loan is less scary beside a full cash box</a></h3><p><strong>Net debt</strong> is the debt left if all cash were used to pay it back: <code>150 − 50 = 100</code>. Two companies with the same loan are not equally risky if one of them has much more cash. Below zero is possible: then the company has more cash than debt.</p></section><section id="t3-practice"><h2><span>3</span>In practice</h2><p>Open the yearly report of any listed company. You now know where to look.</p><figure class="diagram tree"><div class="kicker">Three statements, three questions</div><ul><li><div><b>Yearly report</b></div><ul><li><div><b>Income statement</b><span>What did it earn? Revenue, margins, net profit</span></div></li><li><div><b>Cash flow statement</b><span>How did the cash move? Operating cash, capital expenditure, dividends</span></div></li><li><div><b>Balance sheet</b><span>What does it have and owe? Assets, liabilities, equity</span></div></li></ul></li></ul><figcaption>Every term in this lesson lives in one of them.</figcaption></figure><p>Then ask three things. Does the cash follow the profit? Has debt grown faster than sales for several years? Is a high return on equity made with debt?</p><p>This year the stand&#x27;s debt went from 120 to 150, up 25%. Sales also grew by 25%, so the debt did not run ahead.</p></section><section id="t3-watch"><h2><span>4</span>Watch out</h2><ul><li><strong>Equity is not cash in the bank.</strong> Most of the stand&#x27;s 60 sits in equipment.</li><li><strong>Equity is not the price of the company.</strong> Buyers may pay far more or less. That is <a href="https://engsulta.github.io/learning-hub/#/trading/valuation" target="_blank" rel="noopener noreferrer">part 2</a>.</li><li><strong>The books show cost minus wear</strong>, not what a buyer would pay today. A famous brand built by the company itself is usually missing.</li><li><strong>Liabilities are more than loans.</strong> Unpaid bills, wages and taxes count too.</li></ul></section><section id="t3-check"><h2><span>5</span>Check yourself</h2><div class="quiz"><details><summary><span>You buy a mixer for 5 in cash. What happens to equity?</span></summary><p>Nothing. Cash falls by 5 and equipment rises by 5. What you have in total and what you owe are unchanged.</p></details><details><summary><span>The owners take the full profit of 30 instead of 20. What is equity at the end?</span></summary><p>50, the same as at the start. No profit was kept.</p></details><details><summary><span>A company doubles its return on equity in one year. Which number do you check before you are impressed?</span></summary><p>Its debt. Replacing the owners&#x27; money with loans lifts the return without a better business.</p></details><details><summary><span>Two companies each owe 150. Why can one be safer?</span></summary><p>It may hold much more cash. Compare net debt, not only debt.</p></details></div></section><section id="t3-keep"><h2><span>6</span>Keep this</h2><div class="table" tabindex="0"><table><thead><tr><th>Term</th><th>Arabic</th><th>Meaning</th><th>Stand</th></tr></thead><tbody><tr><td>Assets</td><td>الأصول</td><td>Everything it has that is worth something</td><td>210</td></tr><tr><td>Liabilities</td><td>الالتزامات</td><td>Everything it owes to others</td><td>150</td></tr><tr><td>Equity</td><td>حقوق الملكية</td><td>Assets − liabilities</td><td>60</td></tr><tr><td>Kept profit</td><td>الأرباح المحتجزة</td><td>Net profit − dividends</td><td>10</td></tr><tr><td>Debt growth</td><td>نمو الدين</td><td>Debt now / last year − 1</td><td>25%</td></tr><tr><td>Net debt</td><td>صافي الدين</td><td>Debt − cash</td><td>100</td></tr></tbody></table></div><p>Next: <a href="https://engsulta.github.io/learning-hub/#/trading/valuation" target="_blank" rel="noopener noreferrer">what a share of this stand is worth</a>.</p></section></div>
+<footer><a href="#top">Back to top ↑</a></footer></main>
+<script>
+const root=document.documentElement,$$=(s,r=document)=>[...r.querySelectorAll(s)],theme=document.getElementById('theme');
+const store={get(){try{return localStorage.getItem('tone')}catch{}},set(v){try{localStorage.setItem('tone',v)}catch{}}};
+function tone(v){root.dataset.tone=v;theme.textContent=v==='dark'?'Light':'Dark'}
+tone((new URLSearchParams(location.search).get('tone')||store.get())==='light'?'light':'dark');
+theme.onclick=()=>{const v=root.dataset.tone==='dark'?'light':'dark';tone(v);store.set(v)};
+document.getElementById('print').onclick=()=>print();
+// Inside the hub the outer page owns the theme and the way back.
+if(window.parent!==window){
+ root.classList.add('framed');
+ addEventListener('message',e=>{if(e.source===window.parent&&(e.data?.tone==='light'||e.data?.tone==='dark'))tone(e.data.tone)});
+}
+const panels=$$('.panel'),tabs=$$('.tabs button');
+function openTab(p){panels.forEach((x,i)=>{x.hidden=x!==p;tabs[i].setAttribute('aria-selected',x===p);tabs[i].tabIndex=x===p?0:-1})}
+// A link to anything inside a tab opens that tab first.
+function jump(){
+ if(!panels.length)return;
+ const to=location.hash.length>1&&document.getElementById(location.hash.slice(1)),p=to&&to.closest('.panel');
+ if(p&&p.hidden!==false||!panels.some(x=>x.hidden))openTab(p||panels[0]);
+ if(p)to.scrollIntoView();track()}
+tabs.forEach((b,i)=>{b.onclick=()=>{openTab(panels[i]);const top=document.querySelector('.tabs').getBoundingClientRect().top;if(top<0)scrollBy(0,top);track()};
+ b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();n.click()}}});
+function track(){const links=$$('nav a').filter(a=>a.offsetParent);const seen=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();links.forEach(a=>a.classList.toggle('on',a===seen))}
+addEventListener('scroll',track,{passive:true});addEventListener('resize',track);addEventListener('load',track);addEventListener('hashchange',jump);track();jump();
+$$('.copy').forEach(b=>b.onclick=async()=>{
+ const code=b.parentNode.nextElementSibling;
+ try{await navigator.clipboard.writeText(code.textContent);b.textContent='Copied'}
+ catch{getSelection().selectAllChildren(code);b.textContent='Selected'}
+ setTimeout(()=>b.textContent='Copy',1800)});
+$$('.steps').forEach(fig=>{
+ const notes=$$('.stepper li',fig),[prev,next]=$$('.stepper button',fig);let now=1;
+ function go(n){now=n;
+  notes.forEach((li,i)=>li.classList.toggle('on',i+1===n));
+  $$('[data-step]',fig).forEach(el=>el.classList.toggle('off',+el.dataset.step>n));
+  $$('[data-only]',fig).forEach(el=>el.classList.toggle('off',+el.dataset.only!==n));
+  // On a narrow screen, bring the part that just changed into view.
+  const box=$$('.scroll',fig)[0],fresh=$$(`[data-step="${n}"],[data-only="${n}"]`,fig).pop();
+  if(fresh){const a=box.getBoundingClientRect(),b=fresh.getBoundingClientRect();box.scrollLeft+=b.left+b.width/2-a.left-a.width/2}else if(n===1)box.scrollLeft=0;
+  prev.disabled=n===1;next.textContent=n===notes.length?'Replay':'Next →'}
+ prev.onclick=()=>go(now-1);next.onclick=()=>go(now===notes.length?1:now+1);
+ addEventListener('beforeprint',()=>go(notes.length));
+ fig.classList.add('live');go(1)});
+$$('[data-advisor]').forEach(out=>{
+ const {places,needs,none}=JSON.parse(out.dataset.advisor),chips=$$('.chips button',out.parentNode);
+ const mark={'+':'✓','~':'•','-':'✕'},cls={'+':'yes','~':'mid','-':'no'};
+ const list=rs=>`<ul>${rs.map(([m,t,n])=>`<li class="${cls[m]}"><i aria-hidden="true">${mark[m]}</i><span><b>${n}</b> ${t}</span></li>`).join('')}</ul>`;
+ function advise(){
+  const on=needs.filter((_,i)=>chips[i].getAttribute('aria-pressed')==='true');
+  // Ruled out by any "-". Then most "+", and the earlier, simpler place wins a tie.
+  const all=places.map((p,i)=>{const why=on.map(n=>[...n.why[i],n.name]);return{...p,why,no:why.filter(w=>w[0]==='-'),score:why.filter(w=>w[0]==='+').length}});
+  const fit=all.filter(p=>!p.no.length).sort((a,b)=>b.score-a.score),best=fit[0];
+  out.innerHTML=!on.length?'<p class="hint">Choose one or more requirements above.</p>':
+   (best?`<div class="best"><small>Best fit</small><h4>${best.name}</h4><p>${best.text}</p>${list(best.why)}</div>`:`<div class="best stuck"><small>Nothing fits alone</small><p>${none}</p></div>`)+
+   (fit.length>1?`<p class="also"><b>Also possible:</b> ${fit.slice(1).map(p=>p.name).join(', ')}</p>`:'')+
+   (all.length>fit.length?`<details><summary>Why not the others</summary>${all.filter(p=>p.no.length).map(p=>`<h5>${p.name}</h5>${list(p.no)}`).join('')}</details>`:'')}
+ chips.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');advise()});advise()});
+$$('.placement').forEach(fig=>{
+ const sum=$$('.sum',fig)[0],whole=JSON.parse(sum.dataset.whole),parts=$$('.part',fig);
+ function total(){const used=[...new Set(parts.map(p=>$$('[aria-pressed=true]',p)[0].textContent))];
+  sum.innerHTML=`<b>${used.length===1?'Everything in one place':`Split across ${used.length} places`}</b> ${(used.length===1?whole[used[0]]:whole.mixed)||''}`}
+ parts.forEach(p=>$$('button',p).forEach(b=>b.onclick=()=>{$$('button',p).forEach(x=>x.setAttribute('aria-pressed',x===b));$$('p',p)[0].innerHTML=b.dataset.text;total()}));total()});
+addEventListener('beforeprint',()=>panels.forEach(p=>p.hidden=false));
+addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true));
+</script></body></html>

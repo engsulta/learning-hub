@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en" data-tone="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="learning-title" content="What is a share worth? Price against profit and future cash">
+<meta name="learning-summary" content="The price of one share says nothing by itself. Compare it with the profit behind it, then ask what all the future cash is worth today, and remember that most of that answer is a guess.">
+<meta name="learning-kind" content="Today I learned">
+<meta name="learning-learned" content="2026-12-26">
+<meta name="learning-level" content="Intermediate">
+<meta name="learning-tags" content="trading, investing, valuation, P/E, DCF, enterprise value, discount rate">
+<meta name="learning-series" content="Trading foundations">
+<meta name="learning-part" content="2">
+<meta name="learning-minutes" content="10">
+<title>What is a share worth? Price against profit and future cash</title>
+<style>
+:root{--bg:#f4f6f2;--paper:#fff;--ink:#172a23;--soft:#50655b;--rule:#d6e0d9;--a:#126b49;--tint:#e1f3e8;--note:#fff2da;--warm:#834409;--blue:#3559ad;--sky:#e8eefb;--hero:#123d32;color-scheme:light}
+:root[data-tone=dark]{--bg:#0e1411;--paper:#171f1b;--ink:#e7eee9;--soft:#aab8b0;--rule:#303d36;--a:#56d99f;--tint:#1b3529;--note:#3a2e1c;--warm:#ffda99;--blue:#9bbaff;--sky:#1f2a40;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:74px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:break-word}
+h1,h2,h3{line-height:1.15;letter-spacing:-.03em;font-family:"Avenir Next",system-ui,sans-serif;text-wrap:balance}
+a{color:var(--a);text-underline-offset:3px}
+button{font:inherit;font-weight:600;cursor:pointer;background:none;color:inherit;border:1px solid var(--rule);border-radius:8px;padding:7px 13px}
+button:hover:enabled{background:var(--tint);color:var(--a)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hero{background:var(--hero);color:#fff;padding:30px 34px;position:relative;isolation:isolate}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 106% -20%,transparent 0 15px,#88dbaf22 16px 17px);-webkit-mask-image:linear-gradient(95deg,transparent 55%,#000);mask-image:linear-gradient(95deg,transparent 55%,#000)}
+.hero h1{font-size:clamp(30px,5vw,46px);max-width:800px;margin:18px 0 12px}
+.hero p{margin:0;max-width:62ch;color:#e3f3eb;font-size:18px}
+main,header,nav>div{max-width:1010px;margin:auto;padding:0 28px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:22px;font-size:13px}
+header a{font-weight:650;text-decoration:none}
+.tools{display:flex;gap:8px}
+article{border:1px solid var(--rule);border-radius:18px;background:var(--paper);overflow:hidden}
+.lead{display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-size:13px;font-weight:600;color:#c7e9d8}
+.lead b{margin-right:auto}
+.lead span{border:1px solid #63917e;border-radius:22px;padding:4px 11px;background:#1a493b}
+dl{display:grid;grid-template-columns:110px 1fr;gap:0 18px;padding:8px 34px;margin:0;font-size:15px}
+dt,dd{padding:11px 0;margin:0;border-bottom:1px solid var(--rule)}dt{color:var(--soft);font-weight:600}
+dt:last-of-type,dd:last-of-type{border:0}
+dd em{font-style:normal;font-size:13px;background:var(--tint);color:var(--a);border-radius:20px;padding:3px 10px;margin-right:4px;white-space:nowrap}
+nav{position:sticky;top:0;background:var(--bg);z-index:2;margin-top:14px;border-bottom:1px solid var(--rule)}
+nav>div{display:flex;gap:2px;padding:9px 0;overflow-x:auto;font-size:14px}
+nav a{flex:none;color:inherit;text-decoration:none;font-weight:600;border-radius:8px;padding:6px 12px}
+nav a:hover,nav a.on{background:var(--tint);color:var(--a)}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:10px;margin-top:18px;overflow-x:auto;padding:2px}
+.tabs button{flex:1 0 auto;display:grid;gap:1px;text-align:left;font-size:17px;padding:12px 18px;border-radius:12px;background:var(--paper)}
+.tabs small{font-size:13px;font-weight:400;color:var(--soft)}
+.tabs [aria-selected=true]{border-color:var(--a);background:var(--tint);color:var(--a)}
+section{padding:30px 0 34px}section+section{border-top:1px solid var(--rule)}
+h2{display:flex;align-items:center;gap:13px;font-size:clamp(23px,3vw,29px);margin:0 0 20px}
+h2 span{flex:none;border-radius:50%;background:var(--ink);color:var(--bg);font:600 16px system-ui;width:32px;height:32px;display:grid;place-items:center;letter-spacing:0}
+h3{margin:34px 0 10px;font-size:20px}h3 a{color:inherit;text-decoration:none}h3 a:hover{color:var(--a)}
+p,section>ul,section>ol{max-width:72ch}li+li{margin-top:6px}
+aside{background:var(--note);color:var(--warm);border-left:4px solid currentColor;padding:14px 20px;margin:20px 0;border-radius:0 10px 10px 0;max-width:78ch}
+.table{overflow:auto;border:1px solid var(--rule);border-radius:12px;background:var(--paper);margin:20px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}
+th,td{padding:11px 15px;vertical-align:top;min-width:110px}td{border-top:1px solid var(--rule)}
+th{background:var(--tint);color:var(--a)}td:first-child{font-weight:600}
+code{font:.88em/1.55 ui-monospace,Menlo,monospace;background:var(--tint);color:var(--a);padding:2px 5px;border-radius:4px}
+.snippet{background:#13241e;color:#daf4e5;border-radius:13px;overflow:hidden;margin:20px 0}
+.snippet>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 10px 8px 18px;color:#a8e7c6;border-bottom:1px solid #385347;font-size:13px}
+.copy{border-color:#486657;padding:4px 10px}
+pre{overflow:auto;padding:16px 18px;margin:0}pre code{font-size:13.5px;color:inherit;background:none;padding:0}
+pre i{font-style:normal}pre .c{color:#8fb09f}pre .s{color:#ffd79a}pre .n{color:#ffb3a0}pre .k{color:#8fc7ff}
+.shot{margin:22px 0;text-align:center}.shot img{max-width:100%;max-height:560px;border-radius:12px;border:1px solid var(--rule)}
+
+figcaption{color:var(--soft);font-size:15px;max-width:70ch;margin:16px auto 0;text-align:center}
+.diagram{margin:22px 0;padding:20px 22px;border:1px solid var(--rule);border-radius:14px;background:var(--paper)}
+.kicker{color:var(--soft);font-weight:650;font-size:14px;margin-bottom:14px}
+.diagram ol,.diagram ul{list-style:none;margin:0;padding:0}.diagram li+li{margin-top:0}
+.chain{display:flex;gap:32px}
+.chain li{position:relative;flex:1 1 0;min-width:0;display:grid;align-content:center;gap:4px;text-align:center;padding:13px 10px;font-size:14px;line-height:1.45;border:1px solid var(--rule);border-radius:10px}
+.chain span,.layers span,.timeline span,.tree span{color:var(--soft)}
+.chain li:not(:last-child):after{content:"→";position:absolute;left:100%;top:50%;width:32px;transform:translateY(-50%);color:var(--a);font-size:18px}
+.chain.tall{flex-direction:column;gap:28px;max-width:520px;margin:auto}
+.chain.tall li:not(:last-child):after{content:"↓";left:0;width:100%;top:100%;transform:none;height:28px}
+.chain .key,.layers .key,.tree .key,.compare .key{border-color:var(--a);background:var(--tint)}
+.layers ol{display:grid;gap:6px;max-width:680px;margin:auto}
+.layers li{display:grid;grid-template-columns:minmax(110px,1fr) 2fr;gap:16px;padding:13px 18px;border:1px solid var(--rule);border-radius:9px;font-size:15px}
+.timeline ol{max-width:680px;margin:auto}
+.timeline li{position:relative;display:grid;grid-template-columns:minmax(90px,1fr) 3fr;gap:38px;padding:0 0 20px;font-size:15px}
+.timeline li:last-child{padding:0}.timeline b{text-align:right}
+.timeline li:before{content:"";position:absolute;left:calc((100% - 38px)/4 + 14px);top:7px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--a);z-index:1}
+.timeline li:not(:last-child):after{content:"";position:absolute;left:calc((100% - 38px)/4 + 18px);top:14px;bottom:-7px;width:2px;background:var(--rule)}
+.timeline .key:before{background:var(--a)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.cols>div{border:1px solid var(--rule);border-radius:11px;padding:15px 18px;font-size:15px}
+.cols ul{margin-top:8px}.cols li{padding:7px 0;border-top:1px solid var(--rule)}
+.question{width:fit-content;margin:auto;font-weight:650;border-radius:10px;background:var(--tint);padding:10px 22px;text-align:center;position:relative}
+.question:after{content:"";position:absolute;left:50%;top:100%;height:20px;border-left:2px solid var(--rule)}
+.diagram .branches{display:flex;margin-top:38px}
+.branches li{position:relative;flex:1 1 0;min-width:0;padding:0 8px;text-align:center;font-size:14px;display:grid;gap:7px;align-content:start}
+.branches li:before,.branches li:after{content:"";position:absolute;top:-18px;width:50%;height:15px;border-top:2px solid var(--rule)}
+.branches li:before{left:0;border-right:2px solid var(--rule)}.branches li:after{right:0}
+.branches li:first-child:before{border-top-color:transparent}.branches li:last-child:after{display:none}
+.branches b{color:var(--a)}.branches span{padding:10px;border:1px solid var(--rule);border-radius:9px}
+.branches .key span{border-color:var(--a);background:var(--tint)}
+.tree ul ul{margin-left:19px;border-left:2px solid var(--rule);padding-left:20px}
+.tree li>div{display:inline-flex;flex-wrap:wrap;gap:3px 12px;border:1px solid var(--rule);border-radius:8px;padding:6px 13px;margin:4px 0;font-size:15px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border-radius:20px;font-size:14px;padding:7px 14px;text-align:left}
+.chips [aria-pressed=true],.spots [aria-pressed=true]{background:var(--a);border-color:var(--a);color:var(--paper)}
+.advice{margin-top:16px;font-size:15px}.advice p{margin:8px 0}.hint,.also{color:var(--soft)}
+.best{border:1px solid var(--a);background:var(--tint);border-radius:12px;padding:15px 18px}
+.best small{color:var(--a);font-weight:650}.best h4{margin:2px 0 6px;font-size:19px}
+.stuck{border-color:var(--warm);background:var(--note)}.stuck small{color:var(--warm)}
+.advice li{display:flex;gap:10px;margin-top:7px}.advice i{font-style:normal;flex:none;width:15px;text-align:center;font-weight:700}
+.advice .yes i{color:var(--a)}.advice .mid i{color:var(--soft)}.advice .no i{color:var(--warm)}
+.advice details{margin-top:12px}.advice h5{font-size:15px;margin:4px 18px 0}.advice details ul{padding:0 18px 14px!important}
+.part{display:grid;grid-template-columns:minmax(120px,1fr) 2.4fr;gap:4px 18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.spots{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.spots button{font-size:14px;padding:8px 6px;line-height:1.25}
+.spots i{display:grid;place-items:center;color:var(--soft);border:1px dashed var(--rule);border-radius:8px}
+.part p{grid-column:2;margin:3px 0 0;color:var(--soft)}
+.sum{margin-top:15px;padding:12px 16px;border-radius:10px;background:var(--tint);font-size:15px}
+
+.scroll{overflow-x:auto}
+.art svg{display:block;width:100%;height:auto;margin:auto;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.art svg text{fill:var(--ink);font-size:15px;text-anchor:middle}
+.art svg .strong{font-size:16px;font-weight:650}.art svg .sub{font-size:13px;fill:var(--soft)}
+.art svg .mono{font:13px ui-monospace,Menlo,monospace}.art svg .msg{font-size:13.5px}
+.art svg text.start{text-anchor:start}.art svg text.end{text-anchor:end}
+.art svg text.accent{fill:var(--a)}.art svg text.warm{fill:var(--warm)}.art svg text.blue{fill:var(--blue)}
+.art .box{fill:var(--bg);stroke:var(--soft);stroke-width:1.4}
+.art .box.accent{fill:var(--tint);stroke:var(--a)}.art .box.warm{fill:var(--note);stroke:var(--warm)}.art .box.blue{fill:var(--sky);stroke:var(--blue)}
+.art .box.ghost{fill:none;stroke-dasharray:6 5}.art .box.solid{fill:var(--a);stroke:var(--a)}
+.art svg text.solid{fill:var(--paper)}
+.art .line{fill:none;stroke:var(--soft);stroke-width:2}
+.art .line.accent{stroke:var(--a)}.art .line.warm{stroke:var(--warm)}.art .line.blue{stroke:var(--blue)}
+.art .dashed{stroke-dasharray:6 5}.art .life{stroke:var(--rule);stroke-width:2}
+.art .dot{fill:var(--a)}.art .dot.warm{fill:var(--warm)}.art .dot.blue{fill:var(--blue)}
+.art .head{fill:var(--soft);fill:context-stroke}
+.art [data-step],.art [data-only]{transition:opacity .3s}.art .off{opacity:0;visibility:hidden}
+.stepper{display:flex;align-items:center;gap:14px;margin-top:16px;padding-top:16px;border-top:1px solid var(--rule)}
+.stepper ol{flex:1}.stepper li{text-align:center}.stepper li b{color:var(--a)}
+.stepper button{flex:none}.stepper button:disabled{opacity:.35;cursor:default}
+.live .stepper li:not(.on){display:none}.steps:not(.live) .stepper button{display:none}
+
+.quiz{display:grid;gap:10px;max-width:780px}
+details{border:1px solid var(--rule);border-radius:12px;background:var(--paper)}
+summary{cursor:pointer;font-weight:600;padding:14px 18px;list-style:none;display:flex;gap:16px;justify-content:space-between}
+summary::-webkit-details-marker{display:none}summary:after{content:"Show";color:var(--a);font-size:14px;flex:none}
+details[open] summary:after{content:"Hide"}details p{margin:0;padding:0 18px 16px;color:var(--soft)}
+footer{padding:20px 0 50px;color:var(--soft);border-top:1px solid var(--rule);font-size:14px}
+
+.framed header{display:none}.framed main{padding-top:20px}
+@media(max-width:760px){
+.chain{flex-direction:column;gap:28px}.chain li:not(:last-child):after{content:"↓";left:0;width:100%;top:100%;transform:none;height:28px}
+.diagram .branches{flex-direction:column;gap:14px;margin-top:20px}.branches li:before,.branches li:after,.question:after{display:none}
+.branches li{border:1px solid var(--rule);border-radius:9px;padding:10px}.branches span{border:0;padding:0}
+}
+@media(max-width:620px){
+.tabs button{flex:1 1 0;min-width:0;font-size:15px;line-height:1.3;padding:10px 13px;align-content:start}
+main,header{padding-inline:14px}.hero{padding:22px}.hero p{font-size:16px}
+dl{display:block;padding:10px 22px}dt{border:0;padding-bottom:0}dd{padding-top:2px}
+.diagram{padding:16px 14px}.layers li,.timeline li{grid-template-columns:1fr;gap:2px}
+.timeline li{padding-left:26px}.timeline li:last-child{padding-left:26px}.timeline b{text-align:left}.timeline li:before{left:0}.timeline li:not(:last-child):after{left:4px}
+.part{grid-template-columns:1fr}.part p{grid-column:1}
+.tree ul ul{margin-left:8px;padding-left:12px}.stepper{flex-wrap:wrap;justify-content:space-between}.stepper ol{order:-1;flex:0 0 100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{header,nav,.tabs,.copy,.stepper button{display:none!important}.live .stepper li{display:list-item!important}article,.diagram,.snippet,tr,details{break-inside:avoid}h2,h3{break-after:avoid}pre{white-space:pre-wrap}.hero,.snippet{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+</style></head>
+<body id="top">
+<header><a class="home" href="../../index.html">← Learning hub</a><div class="tools"><button id="theme" type="button">Light</button><button id="print" type="button">Print</button></div></header>
+<main><article><div class="hero"><div class="lead"><b>Trading</b><span>Today I learned</span><span>Intermediate</span><span>10 min read</span></div><h1>What is a share worth? Price against profit and future cash</h1><p>The price of one share says nothing by itself. Compare it with the profit behind it, then ask what all the future cash is worth today, and remember that most of that answer is a guess.</p></div><dl><dt>Source</dt><dd>My study notes on valuation, with every example recalculated. For more depth: <a href="https://pages.stern.nyu.edu/~adamodar/" target="_blank" rel="noopener noreferrer">Aswath Damodaran, NYU Stern</a></dd><dt>Learned</dt><dd>26 December 2026</dd><dt>Series</dt><dd>Trading foundations · part 2</dd><dt>Tags</dt><dd><em>trading</em> <em>investing</em> <em>valuation</em> <em>P/E</em> <em>DCF</em> <em>enterprise value</em> <em>discount rate</em></dd></dl></article>
+<div class="tabs" role="tablist" aria-label="Parts of this lesson"><button type="button" role="tab" id="tab-1" aria-controls="t1">Is the share cheap?<small>4 min</small></button><button type="button" role="tab" id="tab-2" aria-controls="t2">What is it worth?<small>6 min</small></button></div>
+<div class="panel" role="tabpanel" id="t1" aria-labelledby="tab-1"><nav aria-label="Lesson sections"><div><a href="#idea">Idea</a><a href="#how">How</a><a href="#practice">Practice</a><a href="#watch">Watch out</a><a href="#check">Check</a><a href="#keep">Keep</a></div></nav><section id="idea"><h2><span>1</span>The big idea</h2><p>One share costs 18 dollars, another costs 400. Which is cheaper? You cannot know yet.</p><p>A company is a cake cut into slices. The business decides how good the cake is. The market decides what people pay for a slice. To judge the price, look at what one slice earns.</p><figure class="diagram art steps"><div class="kicker">How many years of profit does a slice cost?</div><div class="scroll" tabindex="0"><svg viewBox="0 0 720 300" role="img" aria-label="How many years of profit does a slice cost?. The lemonade stand is cut into 10 shares. A friend offers 18 dollars for each, so all of them together cost 180. The stand earned 30 this year. That is 3 dollars for each share. Put the 3 beside the 18. You pay for six years of today's profit. That is a P/E of 6." style="min-width:560px"><defs><marker id="d1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs>
+  <text class="strong start" x="30" y="36">10 shares at 18 dollars = 180</text>
+  <rect class="box accent" x="30" y="54" width="58" height="58" rx="6" /><text class="strong" x="59" y="89">18</text>
+  <rect class="box blue" x="96" y="54" width="58" height="58" rx="6" /><text x="125" y="89">18</text>
+  <rect class="box blue" x="162" y="54" width="58" height="58" rx="6" /><text x="191" y="89">18</text>
+  <rect class="box blue" x="228" y="54" width="58" height="58" rx="6" /><text x="257" y="89">18</text>
+  <rect class="box blue" x="294" y="54" width="58" height="58" rx="6" /><text x="323" y="89">18</text>
+  <rect class="box blue" x="360" y="54" width="58" height="58" rx="6" /><text x="389" y="89">18</text>
+  <rect class="box blue" x="426" y="54" width="58" height="58" rx="6" /><text x="455" y="89">18</text>
+  <rect class="box blue" x="492" y="54" width="58" height="58" rx="6" /><text x="521" y="89">18</text>
+  <rect class="box blue" x="558" y="54" width="58" height="58" rx="6" /><text x="587" y="89">18</text>
+  <rect class="box blue" x="624" y="54" width="58" height="58" rx="6" /><text x="653" y="89">18</text>
+  <g data-step="2"><path class="line accent arrow" d="M59 116V166" marker-end="url(#d1)" /><rect class="box accent" x="30" y="172" width="58" height="40" rx="6" /><text class="strong" x="59" y="198">3</text><text class="sub start" x="30" y="232">profit of one share</text><text class="sub start" x="30" y="250">in one year</text></g>
+  <g data-step="3"><rect class="box accent" x="210" y="172" width="70" height="40" /><text class="strong" x="245" y="198">3</text><rect class="box accent" x="280" y="172" width="70" height="40" /><text class="strong" x="315" y="198">3</text><rect class="box accent" x="350" y="172" width="70" height="40" /><text class="strong" x="385" y="198">3</text><rect class="box accent" x="420" y="172" width="70" height="40" /><text class="strong" x="455" y="198">3</text><rect class="box accent" x="490" y="172" width="70" height="40" /><text class="strong" x="525" y="198">3</text><rect class="box accent" x="560" y="172" width="70" height="40" /><text class="strong" x="595" y="198">3</text>
+  <path class="line both" d="M210 232H630" marker-end="url(#d1)" marker-start="url(#d1)" /><text class="strong" x="420" y="262">6 years of profit = the price of 18</text></g>
+</svg></div><div class="stepper"><button type="button" class="prev" aria-label="Previous step">←</button><ol aria-live="polite"><li><b>1.</b> The lemonade stand is cut into 10 shares. A friend offers 18 dollars for each, so all of them together cost 180.</li><li><b>2.</b> The stand earned 30 this year. That is 3 dollars for each share.</li><li><b>3.</b> Put the 3 beside the 18. You pay for six years of today&#x27;s profit. That is a P/E of 6.</li></ol><button type="button" class="next" aria-label="Next step">Next →</button></div><figcaption>Price only gets a meaning beside profit.</figcaption></figure><p>The price of all shares together, 180, is the <strong>market capitalization</strong>. It is the real size of a company on the market. The price of one share only tells you how thin the slices are.</p></section><section id="how"><h2><span>2</span>How it works</h2><h3 id="part-2"><a href="#part-2">Past profit or expected profit?</a></h3><p>The <strong>trailing P/E</strong> uses the profit of the last 12 months. The <strong>forward P/E</strong> uses the profit expected next year. You buy the future, but only the past is known.</p><figure class="diagram compare"><div class="kicker">One price, two answers</div><div class="cols"><div class="key"><b>Trailing P/E</b><ul><li>Profit this year: 30</li><li>180 / 30 = 6</li><li>Based on real numbers</li></ul></div><div><b>Forward P/E</b><ul><li>Expected profit: 36</li><li>180 / 36 = 5</li><li>Based on a guess, often a hopeful one</li></ul></div></div><figcaption>The forward P/E is lower here only because somebody expects more profit.</figcaption></figure><h3 id="part-4"><a href="#part-4">A high P/E can be fair</a></h3><p>Fast growth is worth paying for. The <strong>PEG ratio</strong> puts growth beside the P/E. The stand&#x27;s profit should grow by 20%, so <code>6 / 20 = 0.3</code>. A P/E of 30 may be fair for fast growth and expensive for none.</p><h3 id="part-5"><a href="#part-5">And without profit?</a></h3><figure class="diagram decision"><div class="kicker">Which comparison can I use first?</div><div class="question">Does the company make a profit?</div><ul class="branches"><li><b>Yes</b><span>P/E, then look at growth, debt and cash</span></li><li><b>No</b><span>Price-to-sales, then ask when profit will come</span></li></ul><figcaption>Without profit the P/E has no meaning.</figcaption></figure><p><strong>Price-to-sales</strong> is <code>180 / 100 = 1.8</code>: you pay 1.80 for each dollar of sales. It still works for a young company, but it cannot tell you whether those sales will ever earn money.</p></section><section id="practice"><h2><span>3</span>In practice</h2><p>Nothing about the stand changes. Only the price your friend offers does.</p><div class="table" tabindex="0"><table><thead><tr><th>Price of one share</th><th>9</th><th>18</th><th>36</th></tr></thead><tbody><tr><td>Market capitalization</td><td>90</td><td>180</td><td>360</td></tr><tr><td>Trailing P/E</td><td>3</td><td>6</td><td>12</td></tr><tr><td>PEG, at 20% growth</td><td>0.15</td><td>0.3</td><td>0.6</td></tr><tr><td>Price-to-sales</td><td>0.9</td><td>1.8</td><td>3.6</td></tr><tr><td>Price-to-book</td><td>1.5</td><td>3</td><td>6</td></tr><tr><td>Dividend yield</td><td>22.2%</td><td>11.1%</td><td>5.6%</td></tr></tbody></table></div><p>Look at the last row. The <strong>dividend yield</strong> doubled when the price halved, and the owners get exactly the same 2 dollars per share. A very high yield often means the price fell, not that the company became generous.</p></section><section id="watch"><h2><span>4</span>Watch out</h2><ul><li><strong>A low P/E is not always cheap.</strong> Profit may be about to fall, and the market may already know.</li><li><strong>Do not trust a PEG built on one good year.</strong> Use the growth expected over several years.</li><li><strong>Price far above book value is normal</strong> for a good business. A price below it can be a bargain or a warning.</li><li><strong>Market capitalization ignores debt and cash.</strong> The next tab repairs that.</li></ul></section><section id="check"><h2><span>5</span>Check yourself</h2><div class="quiz"><details><summary><span>Share A costs 400 and share B costs 18. Which company is bigger?</span></summary><p>You cannot tell. You need the number of shares: market capitalization is price × shares.</p></details><details><summary><span>A share&#x27;s P/E drops from 20 to 8 in a month, and no new report came out. What happened?</span></summary><p>The price fell. The profit in the calculation is still the old one, so ask whether people expect it to drop.</p></details><details><summary><span>The trailing P/E is 6 and the forward P/E is 9. What does the market expect?</span></summary><p>Lower profit next year. The price is the same, so a higher ratio means a smaller profit below it.</p></details><details><summary><span>A dividend yield jumps to 11%. Why not celebrate?</span></summary><p>The yield also rises when the price falls. People may expect the dividend to be cut.</p></details></div></section><section id="keep"><h2><span>6</span>Keep this</h2><div class="table" tabindex="0"><table><thead><tr><th>Term</th><th>Arabic</th><th>How</th><th>Stand</th></tr></thead><tbody><tr><td>Market capitalization</td><td>القيمة السوقية</td><td>Price per share × shares</td><td>180</td></tr><tr><td>Book value and market value</td><td>القيمة الدفترية والقيمة السوقية</td><td>Market value / equity = price-to-book</td><td>3</td></tr><tr><td>Trailing P/E</td><td>مكرر الربحية</td><td>Price / earnings per share, last 12 months</td><td>6</td></tr><tr><td>Forward P/E</td><td>مكرر الربحية المتوقع</td><td>Price / expected earnings per share</td><td>5</td></tr><tr><td>PEG ratio</td><td>نسبة مكرر الربحية إلى النمو</td><td>P/E / yearly profit growth in percent</td><td>0.3</td></tr><tr><td>Price-to-sales</td><td>مضاعف المبيعات</td><td>Market capitalization / revenue</td><td>1.8</td></tr><tr><td>Dividend yield</td><td>عائد التوزيعات</td><td>Dividend per share / price</td><td>11.1%</td></tr></tbody></table></div></section></div><div class="panel" role="tabpanel" id="t2" aria-labelledby="tab-2"><nav aria-label="Lesson sections"><div><a href="#t2-idea">Idea</a><a href="#t2-how">How</a><a href="#t2-practice">Practice</a><a href="#t2-watch">Watch out</a><a href="#t2-check">Check</a><a href="#t2-keep">Keep</a></div></nav><section id="t2-idea"><h2><span>1</span>The big idea</h2><p>Somebody promises you 100 dollars. Today you would take it at once. For &quot;in three years&quot; you would pay less, because you must wait and because it may never come.</p><p>How much less? Say you want 10% a year for waiting. Walk the 100 back to today, one year at a time.</p><figure class="diagram art steps"><div class="kicker">100 dollars walk back to today</div><div class="scroll" tabindex="0"><svg viewBox="0 0 700 290" role="img" aria-label="100 dollars walk back to today. In three years you will receive 100. With one year less to wait, it is 90.91. Grow that by 10% and you are back at 100. Another year back: 82.64. Today it is worth 75.13. That is its present value." style="min-width:560px"><defs><marker id="d2001" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs>
+  <path class="line" d="M30 230H670" />
+  <rect class="box blue" x="530" y="50" width="120" height="180" rx="6" /><text class="strong" x="590" y="146">100</text><text x="590" y="254">Year 3</text><text class="sub" x="590" y="272">you receive it</text>
+  <g data-step="2"><path class="line arrow" d="M526 100H492" marker-end="url(#d2001)" /><rect class="box" x="368" y="66" width="120" height="164" rx="6" /><text class="strong" x="428" y="153">90.91</text><text x="428" y="254">Year 2</text></g>
+  <g data-step="3"><path class="line arrow" d="M364 110H330" marker-end="url(#d2001)" /><rect class="box" x="206" y="81" width="120" height="149" rx="6" /><text class="strong" x="266" y="161">82.64</text><text x="266" y="254">Year 1</text></g>
+  <g data-step="4"><path class="line accent arrow" d="M202 120H168" marker-end="url(#d2001)" /><rect class="box accent" x="44" y="95" width="120" height="135" rx="6" /><text class="strong" x="104" y="168">75.13</text><text x="104" y="254">Today</text><text class="sub" x="104" y="272">present value</text></g>
+</svg></div><div class="stepper"><button type="button" class="prev" aria-label="Previous step">←</button><ol aria-live="polite"><li><b>1.</b> In three years you will receive 100.</li><li><b>2.</b> With one year less to wait, it is 90.91. Grow that by 10% and you are back at 100.</li><li><b>3.</b> Another year back: 82.64.</li><li><b>4.</b> Today it is worth 75.13. That is its present value.</li></ol><button type="button" class="next" aria-label="Next step">Next →</button></div><figcaption>Each year of waiting takes a part of the value.</figcaption></figure><p>The 10% is the <strong>discount rate</strong>: the yearly return you ask for because you wait and take a risk. A riskier business needs a higher one.</p><p>A business is a long list of such promises, one for each year. Its value is all of them added up in today&#x27;s money.</p></section><section id="t2-how"><h2><span>2</span>How it works</h2><h3 id="part-2002"><a href="#part-2002">Add up every future year</a></h3><p>You expect the stand to bring in free cash of 35, 40 and 45 in the next three years. After that you guess that everything still to come is worth 500 in year 3. Turning all of it into today&#x27;s money is a <strong>discounted cash flow</strong>, or DCF.</p><figure class="diagram art steps"><div class="kicker">Most of the value sits in the guess</div><div class="scroll" tabindex="0"><svg viewBox="0 0 740 270" role="img" aria-label="Most of the value sits in the guess. Three planned years. In today's money: 31.82, 33.06 and 33.81. Everything after year 3, guessed at 500, is worth 375.66 today. The whole business: 474.34. Take off the net debt of 100. The owners' part is 374.34, or 37.43 for each of 10 shares." style="min-width:560px"><defs><marker id="d2003" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs>
+  <rect class="box accent" x="36" y="60" width="45" height="70" /><text class="sub" x="58" y="100">31.82</text>
+  <rect class="box accent" x="81" y="60" width="46" height="70" /><text class="sub" x="104" y="100">33.06</text>
+  <rect class="box accent" x="127" y="60" width="47" height="70" /><text class="sub" x="150" y="100">33.81</text>
+  <text x="105" y="42">Years 1 to 3</text>
+  <g data-step="2"><rect class="box warm" x="174" y="60" width="526" height="70" /><text class="strong" x="437" y="101">375.66</text><text x="437" y="42">Everything later: the terminal value</text></g>
+  <g data-only="2"><path class="line both" d="M36 158H700" marker-end="url(#d2003)" marker-start="url(#d2003)" /><text class="strong" x="368" y="186">Whole business: 474.34</text></g>
+  <g data-step="3"><rect class="box ghost" x="36" y="160" width="140" height="50" /><text x="106" y="190">Net debt 100</text><rect class="box accent" x="176" y="160" width="524" height="50" /><text class="strong" x="438" y="191">Owners: 374.34</text><text class="strong" x="438" y="240">374.34 / 10 shares = 37.43 per share</text></g>
+</svg></div><div class="stepper"><button type="button" class="prev" aria-label="Previous step">←</button><ol aria-live="polite"><li><b>1.</b> Three planned years. In today&#x27;s money: 31.82, 33.06 and 33.81.</li><li><b>2.</b> Everything after year 3, guessed at 500, is worth 375.66 today. The whole business: 474.34.</li><li><b>3.</b> Take off the net debt of 100. The owners&#x27; part is 374.34, or 37.43 for each of 10 shares.</li></ol><button type="button" class="next" aria-label="Next step">Next →</button></div><figcaption>79% of the result comes from the years nobody planned.</figcaption></figure><p>Your friend pays only 18. Either the share is a bargain, or our guesses are too hopeful. The calculation cannot tell you which.</p><h3 id="part-2004"><a href="#part-2004">Two ways to guess the terminal value</a></h3><figure class="diagram compare"><div class="kicker">Where does the 500 come from?</div><div class="cols"><div><b>Gordon growth</b><ul><li>It grows slowly for ever</li><li>45 × 1.03 / (0.10 − 0.03) = 662</li><li>Suits calm, mature businesses</li><li>Growth must stay below the discount rate</li></ul></div><div><b>Exit multiple</b><ul><li>You sell it at the end</li><li>EBITDA 60 × 8 = 480</li><li>Uses prices others really got</li><li>Too hopeful when the market is</li></ul></div></div><figcaption>Always say how you got this number, because it decides the result.</figcaption></figure><h3 id="part-2006"><a href="#part-2006">Small changes, big differences</a></h3><div class="table" tabindex="0"><table><thead><tr><th>Change one assumption</th><th>Result</th></tr></thead><tbody><tr><td>Discount rate 8%, 10%, 12%</td><td>Whole business 499, 474, 451</td></tr><tr><td>Gordon growth 2%, 3%, 4%</td><td>Terminal value 574, 662, 780</td></tr></tbody></table></div><p>This is also how the economy reaches a share price. When interest rates rise, people ask for a higher return, and the same future cash is worth less today.</p><h3 id="part-2007"><a href="#part-2007">The price including the debt</a></h3><p>To buy the whole stand you pay the shareholders 180, pay back your uncle 150, and find 50 in the cash box. That is the <strong>enterprise value</strong>.</p><figure class="diagram flow"><div class="kicker">What the whole stand really costs</div><ol class="chain"><li><b>Market capitalization 180</b><span>All the shares</span></li><li><b>Plus debt 150</b><span>Your uncle wants it back</span></li><li><b>Minus cash 50</b><span>It is yours now</span></li><li class="key"><b>Enterprise value 280</b><span>7 times the EBITDA of 40</span></li></ol><figcaption>A buyer takes over the loan together with the business.</figcaption></figure></section><section id="t2-practice"><h2><span>3</span>In practice</h2><p>Change the assumptions and watch the result move.</p><div class="snippet"><div><span>dcf.py</span><button type="button" class="copy">Copy</button></div><pre tabindex="0"><code>cash = [<i class="n">35</i>, <i class="n">40</i>, <i class="n">45</i>]      <i class="c"># free cash flow in years 1 to 3</i>
+terminal = <i class="n">500</i>           <i class="c"># everything later, seen from year 3</i>
+net_debt, shares = <i class="n">100</i>, <i class="n">10</i>
+
+<i class="k">def</i> value(rate):
+    planned = sum(c / (<i class="n">1</i> + rate) ** year <i class="k">for</i> year, c <i class="k">in</i> enumerate(cash, <i class="n">1</i>))
+    <i class="k">return</i> planned + terminal / (<i class="n">1</i> + rate) ** len(cash)
+
+<i class="k">for</i> rate <i class="k">in</i> (<i class="n">0.08</i>, <i class="n">0.10</i>, <i class="n">0.12</i>):
+    business = value(rate)
+    print(f<i class="s">&quot;{rate:.0%}: business {business:.2f}, per share {(business - net_debt) / shares:.2f}&quot;</i>)</code></pre></div><div class="snippet"><div><span>Output</span><button type="button" class="copy">Copy</button></div><pre tabindex="0"><code>8%: business 499.34, per share 39.93
+10%: business 474.34, per share 37.43
+12%: business 451.06, per share 35.11</code></pre></div><p>Then pick a method for a real company:</p><figure class="diagram advisor"><div class="kicker">Which method fits this company?</div><div class="chips" role="group" aria-label="Requirements"><button type="button" aria-pressed="false">It has no profit yet</button><button type="button" aria-pressed="false">Its cash is steady and easy to plan</button><button type="button" aria-pressed="false">There are no similar companies</button><button type="button" aria-pressed="false">Someone wants to buy the whole company</button></div><div class="advice" aria-live="polite" data-advisor="{&quot;places&quot;: [{&quot;name&quot;: &quot;P/E of similar companies&quot;, &quot;text&quot;: &quot;Quick, and it uses today&amp;#x27;s prices.&quot;}, {&quot;name&quot;: &quot;Price-to-sales&quot;, &quot;text&quot;: &quot;It works before there is any profit.&quot;}, {&quot;name&quot;: &quot;Discounted cash flow&quot;, &quot;text&quot;: &quot;It looks at the business itself and the long term.&quot;}, {&quot;name&quot;: &quot;Precedent transactions&quot;, &quot;text&quot;: &quot;Prices that somebody really paid for whole companies.&quot;}], &quot;needs&quot;: [{&quot;name&quot;: &quot;It has no profit yet&quot;, &quot;why&quot;: [[&quot;-&quot;, &quot;No profit, no P/E.&quot;], [&quot;+&quot;, &quot;It only needs sales.&quot;], [&quot;~&quot;, &quot;Possible, but nearly all of it is a guess.&quot;], [&quot;~&quot;, &quot;Works if similar young companies were bought.&quot;]]}, {&quot;name&quot;: &quot;Its cash is steady and easy to plan&quot;, &quot;why&quot;: [[&quot;~&quot;, &quot;Fine as a check.&quot;], [&quot;~&quot;, &quot;It ignores the good profit.&quot;], [&quot;+&quot;, &quot;Your plan is likely to hold.&quot;], [&quot;~&quot;, &quot;Fine as a check.&quot;]]}, {&quot;name&quot;: &quot;There are no similar companies&quot;, &quot;why&quot;: [[&quot;-&quot;, &quot;Nothing to compare with.&quot;], [&quot;-&quot;, &quot;You cannot tell which ratio is normal.&quot;], [&quot;+&quot;, &quot;It needs only the company itself.&quot;], [&quot;-&quot;, &quot;There are no similar deals either.&quot;]]}, {&quot;name&quot;: &quot;Someone wants to buy the whole company&quot;, &quot;why&quot;: [[&quot;~&quot;, &quot;Market prices leave out what a buyer pays for control.&quot;], [&quot;-&quot;, &quot;Too rough for a purchase.&quot;], [&quot;+&quot;, &quot;It gives your own upper limit.&quot;], [&quot;+&quot;, &quot;It shows what others paid, control included.&quot;]]}], &quot;none&quot;: &quot;No single method is safe here. Compare several, and treat the result as a wide range.&quot;}"></div><figcaption>Use two methods. If they disagree, find out why.</figcaption></figure></section><section id="t2-watch"><h2><span>4</span>Watch out</h2><ul><li><strong>Do not mix the partners.</strong> Compare EBITDA with enterprise value, and net profit with market capitalization.</li><li><strong>474 is not the share value.</strong> Take off the net debt before you divide by the shares.</li><li><strong>No company can outgrow the whole economy for ever.</strong> With growth at or above the discount rate, the Gordon formula breaks.</li><li><strong>Old deals come from another market.</strong> Similar companies can also be too expensive all together.</li><li><strong>Two decimals are not precision.</strong> 37.43 rests on guesses, so think in ranges.</li></ul></section><section id="t2-check"><h2><span>5</span>Check yourself</h2><div class="quiz"><details><summary><span>Interest rates rise and the stand sells as many cups as before. Why can its value still fall?</span></summary><p>People ask for a higher return, so the discount rate rises and the same future cash is worth less today.</p></details><details><summary><span>A report says a company is worth exactly 37.43 a share. What do you ask first?</span></summary><p>How the terminal value was chosen, because most of the result usually sits there. Then the discount rate.</p></details><details><summary><span>Company X has a market capitalization of 180 and no debt. The stand also has 180 but owes 150 and holds 50. Which is cheaper to buy whole, if X has no cash?</span></summary><p>X, for 180. The stand costs 280 because you take over its debt and get its cash.</p></details><details><summary><span>Why does raising growth from 3% to 4% move the terminal value from 662 to 780?</span></summary><p>Growth is subtracted from the discount rate below the line. 7% becomes 6%, and dividing by a smaller number gives a larger result.</p></details></div></section><section id="t2-keep"><h2><span>6</span>Keep this</h2><div class="table" tabindex="0"><table><thead><tr><th>Term</th><th>Arabic</th><th>How</th><th>Stand</th></tr></thead><tbody><tr><td>Present value</td><td>القيمة الحالية</td><td>Future money / (1 + rate)^years</td><td>40 in year 2 = 33.06</td></tr><tr><td>Discount rate</td><td>معدل الخصم</td><td>Yearly return you ask for</td><td>10%</td></tr><tr><td>Terminal value</td><td>القيمة النهائية</td><td>Everything after the planned years</td><td>500</td></tr><tr><td>Gordon growth model</td><td>نموذج جوردون للنمو</td><td>Last cash × (1 + growth) / (rate − growth)</td><td>662</td></tr><tr><td>Exit multiple</td><td>مضاعف التخارج</td><td>EBITDA of the last year × multiple</td><td>480</td></tr><tr><td>Discounted cash flow</td><td>التدفقات النقدية المخصومة</td><td>All future free cash in today&#x27;s money</td><td>474.34</td></tr><tr><td>Enterprise value</td><td>قيمة المنشأة</td><td>Market capitalization + debt − cash</td><td>280</td></tr><tr><td>Comparable companies</td><td>الشركات المماثلة</td><td>Your profit × the P/E of similar companies</td><td>30 × 8 = 240</td></tr><tr><td>Precedent transactions</td><td>الصفقات السابقة</td><td>Your EBITDA × the multiple others paid</td><td>40 × 7 = 280</td></tr></tbody></table></div><p>Before you believe a terminal value, ask: how much can sales still grow, do customers come back, who are the competitors, and how long will the advantage last?</p><p>Next: <a href="https://engsulta.github.io/learning-hub/#/trading/economy-and-markets" target="_blank" rel="noopener noreferrer">how the economy moves prices</a>.</p></section></div>
+<footer><a href="#top">Back to top ↑</a></footer></main>
+<script>
+const root=document.documentElement,$$=(s,r=document)=>[...r.querySelectorAll(s)],theme=document.getElementById('theme');
+const store={get(){try{return localStorage.getItem('tone')}catch{}},set(v){try{localStorage.setItem('tone',v)}catch{}}};
+function tone(v){root.dataset.tone=v;theme.textContent=v==='dark'?'Light':'Dark'}
+tone((new URLSearchParams(location.search).get('tone')||store.get())==='light'?'light':'dark');
+theme.onclick=()=>{const v=root.dataset.tone==='dark'?'light':'dark';tone(v);store.set(v)};
+document.getElementById('print').onclick=()=>print();
+// Inside the hub the outer page owns the theme and the way back.
+if(window.parent!==window){
+ root.classList.add('framed');
+ addEventListener('message',e=>{if(e.source===window.parent&&(e.data?.tone==='light'||e.data?.tone==='dark'))tone(e.data.tone)});
+}
+const panels=$$('.panel'),tabs=$$('.tabs button');
+function openTab(p){panels.forEach((x,i)=>{x.hidden=x!==p;tabs[i].setAttribute('aria-selected',x===p);tabs[i].tabIndex=x===p?0:-1})}
+// A link to anything inside a tab opens that tab first.
+function jump(){
+ if(!panels.length)return;
+ const to=location.hash.length>1&&document.getElementById(location.hash.slice(1)),p=to&&to.closest('.panel');
+ if(p&&p.hidden!==false||!panels.some(x=>x.hidden))openTab(p||panels[0]);
+ if(p)to.scrollIntoView();track()}
+tabs.forEach((b,i)=>{b.onclick=()=>{openTab(panels[i]);const top=document.querySelector('.tabs').getBoundingClientRect().top;if(top<0)scrollBy(0,top);track()};
+ b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();n.click()}}});
+function track(){const links=$$('nav a').filter(a=>a.offsetParent);const seen=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();links.forEach(a=>a.classList.toggle('on',a===seen))}
+addEventListener('scroll',track,{passive:true});addEventListener('resize',track);addEventListener('load',track);addEventListener('hashchange',jump);track();jump();
+$$('.copy').forEach(b=>b.onclick=async()=>{
+ const code=b.parentNode.nextElementSibling;
+ try{await navigator.clipboard.writeText(code.textContent);b.textContent='Copied'}
+ catch{getSelection().selectAllChildren(code);b.textContent='Selected'}
+ setTimeout(()=>b.textContent='Copy',1800)});
+$$('.steps').forEach(fig=>{
+ const notes=$$('.stepper li',fig),[prev,next]=$$('.stepper button',fig);let now=1;
+ function go(n){now=n;
+  notes.forEach((li,i)=>li.classList.toggle('on',i+1===n));
+  $$('[data-step]',fig).forEach(el=>el.classList.toggle('off',+el.dataset.step>n));
+  $$('[data-only]',fig).forEach(el=>el.classList.toggle('off',+el.dataset.only!==n));
+  // On a narrow screen, bring the part that just changed into view.
+  const box=$$('.scroll',fig)[0],fresh=$$(`[data-step="${n}"],[data-only="${n}"]`,fig).pop();
+  if(fresh){const a=box.getBoundingClientRect(),b=fresh.getBoundingClientRect();box.scrollLeft+=b.left+b.width/2-a.left-a.width/2}else if(n===1)box.scrollLeft=0;
+  prev.disabled=n===1;next.textContent=n===notes.length?'Replay':'Next →'}
+ prev.onclick=()=>go(now-1);next.onclick=()=>go(now===notes.length?1:now+1);
+ addEventListener('beforeprint',()=>go(notes.length));
+ fig.classList.add('live');go(1)});
+$$('[data-advisor]').forEach(out=>{
+ const {places,needs,none}=JSON.parse(out.dataset.advisor),chips=$$('.chips button',out.parentNode);
+ const mark={'+':'✓','~':'•','-':'✕'},cls={'+':'yes','~':'mid','-':'no'};
+ const list=rs=>`<ul>${rs.map(([m,t,n])=>`<li class="${cls[m]}"><i aria-hidden="true">${mark[m]}</i><span><b>${n}</b> ${t}</span></li>`).join('')}</ul>`;
+ function advise(){
+  const on=needs.filter((_,i)=>chips[i].getAttribute('aria-pressed')==='true');
+  // Ruled out by any "-". Then most "+", and the earlier, simpler place wins a tie.
+  const all=places.map((p,i)=>{const why=on.map(n=>[...n.why[i],n.name]);return{...p,why,no:why.filter(w=>w[0]==='-'),score:why.filter(w=>w[0]==='+').length}});
+  const fit=all.filter(p=>!p.no.length).sort((a,b)=>b.score-a.score),best=fit[0];
+  out.innerHTML=!on.length?'<p class="hint">Choose one or more requirements above.</p>':
+   (best?`<div class="best"><small>Best fit</small><h4>${best.name}</h4><p>${best.text}</p>${list(best.why)}</div>`:`<div class="best stuck"><small>Nothing fits alone</small><p>${none}</p></div>`)+
+   (fit.length>1?`<p class="also"><b>Also possible:</b> ${fit.slice(1).map(p=>p.name).join(', ')}</p>`:'')+
+   (all.length>fit.length?`<details><summary>Why not the others</summary>${all.filter(p=>p.no.length).map(p=>`<h5>${p.name}</h5>${list(p.no)}`).join('')}</details>`:'')}
+ chips.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');advise()});advise()});
+$$('.placement').forEach(fig=>{
+ const sum=$$('.sum',fig)[0],whole=JSON.parse(sum.dataset.whole),parts=$$('.part',fig);
+ function total(){const used=[...new Set(parts.map(p=>$$('[aria-pressed=true]',p)[0].textContent))];
+  sum.innerHTML=`<b>${used.length===1?'Everything in one place':`Split across ${used.length} places`}</b> ${(used.length===1?whole[used[0]]:whole.mixed)||''}`}
+ parts.forEach(p=>$$('button',p).forEach(b=>b.onclick=()=>{$$('button',p).forEach(x=>x.setAttribute('aria-pressed',x===b));$$('p',p)[0].innerHTML=b.dataset.text;total()}));total()});
+addEventListener('beforeprint',()=>panels.forEach(p=>p.hidden=false));
+addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true));
+</script></body></html>

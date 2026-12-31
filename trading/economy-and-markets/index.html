@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en" data-tone="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="learning-title" content="Why good companies fall too: rates, inflation and crashes">
+<meta name="learning-summary" content="Interest rates and inflation reach every share, even when the company did nothing wrong. Ask which kind of crash it is, and treat warning signs as questions, never as a date.">
+<meta name="learning-kind" content="Today I learned">
+<meta name="learning-learned" content="2026-12-26">
+<meta name="learning-level" content="Intermediate">
+<meta name="learning-tags" content="trading, economy, interest rates, bonds, inflation, recession, yield curve">
+<meta name="learning-series" content="Trading foundations">
+<meta name="learning-part" content="3">
+<meta name="learning-minutes" content="13">
+<title>Why good companies fall too: rates, inflation and crashes</title>
+<style>
+:root{--bg:#f4f6f2;--paper:#fff;--ink:#172a23;--soft:#50655b;--rule:#d6e0d9;--a:#126b49;--tint:#e1f3e8;--note:#fff2da;--warm:#834409;--blue:#3559ad;--sky:#e8eefb;--hero:#123d32;color-scheme:light}
+:root[data-tone=dark]{--bg:#0e1411;--paper:#171f1b;--ink:#e7eee9;--soft:#aab8b0;--rule:#303d36;--a:#56d99f;--tint:#1b3529;--note:#3a2e1c;--warm:#ffda99;--blue:#9bbaff;--sky:#1f2a40;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:74px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:break-word}
+h1,h2,h3{line-height:1.15;letter-spacing:-.03em;font-family:"Avenir Next",system-ui,sans-serif;text-wrap:balance}
+a{color:var(--a);text-underline-offset:3px}
+button{font:inherit;font-weight:600;cursor:pointer;background:none;color:inherit;border:1px solid var(--rule);border-radius:8px;padding:7px 13px}
+button:hover:enabled{background:var(--tint);color:var(--a)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hero{background:var(--hero);color:#fff;padding:30px 34px;position:relative;isolation:isolate}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 106% -20%,transparent 0 15px,#88dbaf22 16px 17px);-webkit-mask-image:linear-gradient(95deg,transparent 55%,#000);mask-image:linear-gradient(95deg,transparent 55%,#000)}
+.hero h1{font-size:clamp(30px,5vw,46px);max-width:800px;margin:18px 0 12px}
+.hero p{margin:0;max-width:62ch;color:#e3f3eb;font-size:18px}
+main,header,nav>div{max-width:1010px;margin:auto;padding:0 28px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:22px;font-size:13px}
+header a{font-weight:650;text-decoration:none}
+.tools{display:flex;gap:8px}
+article{border:1px solid var(--rule);border-radius:18px;background:var(--paper);overflow:hidden}
+.lead{display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-size:13px;font-weight:600;color:#c7e9d8}
+.lead b{margin-right:auto}
+.lead span{border:1px solid #63917e;border-radius:22px;padding:4px 11px;background:#1a493b}
+dl{display:grid;grid-template-columns:110px 1fr;gap:0 18px;padding:8px 34px;margin:0;font-size:15px}
+dt,dd{padding:11px 0;margin:0;border-bottom:1px solid var(--rule)}dt{color:var(--soft);font-weight:600}
+dt:last-of-type,dd:last-of-type{border:0}
+dd em{font-style:normal;font-size:13px;background:var(--tint);color:var(--a);border-radius:20px;padding:3px 10px;margin-right:4px;white-space:nowrap}
+nav{position:sticky;top:0;background:var(--bg);z-index:2;margin-top:14px;border-bottom:1px solid var(--rule)}
+nav>div{display:flex;gap:2px;padding:9px 0;overflow-x:auto;font-size:14px}
+nav a{flex:none;color:inherit;text-decoration:none;font-weight:600;border-radius:8px;padding:6px 12px}
+nav a:hover,nav a.on{background:var(--tint);color:var(--a)}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:10px;margin-top:18px;overflow-x:auto;padding:2px}
+.tabs button{flex:1 0 auto;display:grid;gap:1px;text-align:left;font-size:17px;padding:12px 18px;border-radius:12px;background:var(--paper)}
+.tabs small{font-size:13px;font-weight:400;color:var(--soft)}
+.tabs [aria-selected=true]{border-color:var(--a);background:var(--tint);color:var(--a)}
+section{padding:30px 0 34px}section+section{border-top:1px solid var(--rule)}
+h2{display:flex;align-items:center;gap:13px;font-size:clamp(23px,3vw,29px);margin:0 0 20px}
+h2 span{flex:none;border-radius:50%;background:var(--ink);color:var(--bg);font:600 16px system-ui;width:32px;height:32px;display:grid;place-items:center;letter-spacing:0}
+h3{margin:34px 0 10px;font-size:20px}h3 a{color:inherit;text-decoration:none}h3 a:hover{color:var(--a)}
+p,section>ul,section>ol{max-width:72ch}li+li{margin-top:6px}
+aside{background:var(--note);color:var(--warm);border-left:4px solid currentColor;padding:14px 20px;margin:20px 0;border-radius:0 10px 10px 0;max-width:78ch}
+.table{overflow:auto;border:1px solid var(--rule);border-radius:12px;background:var(--paper);margin:20px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}
+th,td{padding:11px 15px;vertical-align:top;min-width:110px}td{border-top:1px solid var(--rule)}
+th{background:var(--tint);color:var(--a)}td:first-child{font-weight:600}
+code{font:.88em/1.55 ui-monospace,Menlo,monospace;background:var(--tint);color:var(--a);padding:2px 5px;border-radius:4px}
+.snippet{background:#13241e;color:#daf4e5;border-radius:13px;overflow:hidden;margin:20px 0}
+.snippet>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 10px 8px 18px;color:#a8e7c6;border-bottom:1px solid #385347;font-size:13px}
+.copy{border-color:#486657;padding:4px 10px}
+pre{overflow:auto;padding:16px 18px;margin:0}pre code{font-size:13.5px;color:inherit;background:none;padding:0}
+pre i{font-style:normal}pre .c{color:#8fb09f}pre .s{color:#ffd79a}pre .n{color:#ffb3a0}pre .k{color:#8fc7ff}
+.shot{margin:22px 0;text-align:center}.shot img{max-width:100%;max-height:560px;border-radius:12px;border:1px solid var(--rule)}
+
+figcaption{color:var(--soft);font-size:15px;max-width:70ch;margin:16px auto 0;text-align:center}
+.diagram{margin:22px 0;padding:20px 22px;border:1px solid var(--rule);border-radius:14px;background:var(--paper)}
+.kicker{color:var(--soft);font-weight:650;font-size:14px;margin-bottom:14px}
+.diagram ol,.diagram ul{list-style:none;margin:0;padding:0}.diagram li+li{margin-top:0}
+.chain{display:flex;gap:32px}
+.chain li{position:relative;flex:1 1 0;min-width:0;display:grid;align-content:center;gap:4px;text-align:center;padding:13px 10px;font-size:14px;line-height:1.45;border:1px solid var(--rule);border-radius:10px}
+.chain span,.layers span,.timeline span,.tree span{color:var(--soft)}
+.chain li:not(:last-child):after{content:"→";position:absolute;left:100%;top:50%;width:32px;transform:translateY(-50%);color:var(--a);font-size:18px}
+.chain.tall{flex-direction:column;gap:28px;max-width:520px;margin:auto}
+.chain.tall li:not(:last-child):after{content:"↓";left:0;width:100%;top:100%;transform:none;height:28px}
+.chain .key,.layers .key,.tree .key,.compare .key{border-color:var(--a);background:var(--tint)}
+.layers ol{display:grid;gap:6px;max-width:680px;margin:auto}
+.layers li{display:grid;grid-template-columns:minmax(110px,1fr) 2fr;gap:16px;padding:13px 18px;border:1px solid var(--rule);border-radius:9px;font-size:15px}
+.timeline ol{max-width:680px;margin:auto}
+.timeline li{position:relative;display:grid;grid-template-columns:minmax(90px,1fr) 3fr;gap:38px;padding:0 0 20px;font-size:15px}
+.timeline li:last-child{padding:0}.timeline b{text-align:right}
+.timeline li:before{content:"";position:absolute;left:calc((100% - 38px)/4 + 14px);top:7px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--a);z-index:1}
+.timeline li:not(:last-child):after{content:"";position:absolute;left:calc((100% - 38px)/4 + 18px);top:14px;bottom:-7px;width:2px;background:var(--rule)}
+.timeline .key:before{background:var(--a)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.cols>div{border:1px solid var(--rule);border-radius:11px;padding:15px 18px;font-size:15px}
+.cols ul{margin-top:8px}.cols li{padding:7px 0;border-top:1px solid var(--rule)}
+.question{width:fit-content;margin:auto;font-weight:650;border-radius:10px;background:var(--tint);padding:10px 22px;text-align:center;position:relative}
+.question:after{content:"";position:absolute;left:50%;top:100%;height:20px;border-left:2px solid var(--rule)}
+.diagram .branches{display:flex;margin-top:38px}
+.branches li{position:relative;flex:1 1 0;min-width:0;padding:0 8px;text-align:center;font-size:14px;display:grid;gap:7px;align-content:start}
+.branches li:before,.branches li:after{content:"";position:absolute;top:-18px;width:50%;height:15px;border-top:2px solid var(--rule)}
+.branches li:before{left:0;border-right:2px solid var(--rule)}.branches li:after{right:0}
+.branches li:first-child:before{border-top-color:transparent}.branches li:last-child:after{display:none}
+.branches b{color:var(--a)}.branches span{padding:10px;border:1px solid var(--rule);border-radius:9px}
+.branches .key span{border-color:var(--a);background:var(--tint)}
+.tree ul ul{margin-left:19px;border-left:2px solid var(--rule);padding-left:20px}
+.tree li>div{display:inline-flex;flex-wrap:wrap;gap:3px 12px;border:1px solid var(--rule);border-radius:8px;padding:6px 13px;margin:4px 0;font-size:15px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border-radius:20px;font-size:14px;padding:7px 14px;text-align:left}
+.chips [aria-pressed=true],.spots [aria-pressed=true]{background:var(--a);border-color:var(--a);color:var(--paper)}
+.advice{margin-top:16px;font-size:15px}.advice p{margin:8px 0}.hint,.also{color:var(--soft)}
+.best{border:1px solid var(--a);background:var(--tint);border-radius:12px;padding:15px 18px}
+.best small{color:var(--a);font-weight:650}.best h4{margin:2px 0 6px;font-size:19px}
+.stuck{border-color:var(--warm);background:var(--note)}.stuck small{color:var(--warm)}
+.advice li{display:flex;gap:10px;margin-top:7px}.advice i{font-style:normal;flex:none;width:15px;text-align:center;font-weight:700}
+.advice .yes i{color:var(--a)}.advice .mid i{color:var(--soft)}.advice .no i{color:var(--warm)}
+.advice details{margin-top:12px}.advice h5{font-size:15px;margin:4px 18px 0}.advice details ul{padding:0 18px 14px!important}
+.part{display:grid;grid-template-columns:minmax(120px,1fr) 2.4fr;gap:4px 18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.spots{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.spots button{font-size:14px;padding:8px 6px;line-height:1.25}
+.spots i{display:grid;place-items:center;color:var(--soft);border:1px dashed var(--rule);border-radius:8px}
+.part p{grid-column:2;margin:3px 0 0;color:var(--soft)}
+.sum{margin-top:15px;padding:12px 16px;border-radius:10px;background:var(--tint);font-size:15px}
+
+.scroll{overflow-x:auto}
+.art svg{display:block;width:100%;height:auto;margin:auto;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.art svg text{fill:var(--ink);font-size:15px;text-anchor:middle}
+.art svg .strong{font-size:16px;font-weight:650}.art svg .sub{font-size:13px;fill:var(--soft)}
+.art svg .mono{font:13px ui-monospace,Menlo,monospace}.art svg .msg{font-size:13.5px}
+.art svg text.start{text-anchor:start}.art svg text.end{text-anchor:end}
+.art svg text.accent{fill:var(--a)}.art svg text.warm{fill:var(--warm)}.art svg text.blue{fill:var(--blue)}
+.art .box{fill:var(--bg);stroke:var(--soft);stroke-width:1.4}
+.art .box.accent{fill:var(--tint);stroke:var(--a)}.art .box.warm{fill:var(--note);stroke:var(--warm)}.art .box.blue{fill:var(--sky);stroke:var(--blue)}
+.art .box.ghost{fill:none;stroke-dasharray:6 5}.art .box.solid{fill:var(--a);stroke:var(--a)}
+.art svg text.solid{fill:var(--paper)}
+.art .line{fill:none;stroke:var(--soft);stroke-width:2}
+.art .line.accent{stroke:var(--a)}.art .line.warm{stroke:var(--warm)}.art .line.blue{stroke:var(--blue)}
+.art .dashed{stroke-dasharray:6 5}.art .life{stroke:var(--rule);stroke-width:2}
+.art .dot{fill:var(--a)}.art .dot.warm{fill:var(--warm)}.art .dot.blue{fill:var(--blue)}
+.art .head{fill:var(--soft);fill:context-stroke}
+.art [data-step],.art [data-only]{transition:opacity .3s}.art .off{opacity:0;visibility:hidden}
+.stepper{display:flex;align-items:center;gap:14px;margin-top:16px;padding-top:16px;border-top:1px solid var(--rule)}
+.stepper ol{flex:1}.stepper li{text-align:center}.stepper li b{color:var(--a)}
+.stepper button{flex:none}.stepper button:disabled{opacity:.35;cursor:default}
+.live .stepper li:not(.on){display:none}.steps:not(.live) .stepper button{display:none}
+
+.quiz{display:grid;gap:10px;max-width:780px}
+details{border:1px solid var(--rule);border-radius:12px;background:var(--paper)}
+summary{cursor:pointer;font-weight:600;padding:14px 18px;list-style:none;display:flex;gap:16px;justify-content:space-between}
+summary::-webkit-details-marker{display:none}summary:after{content:"Show";color:var(--a);font-size:14px;flex:none}
+details[open] summary:after{content:"Hide"}details p{margin:0;padding:0 18px 16px;color:var(--soft)}
+footer{padding:20px 0 50px;color:var(--soft);border-top:1px solid var(--rule);font-size:14px}
+
+.framed header{display:none}.framed main{padding-top:20px}
+@media(max-width:760px){
+.chain{flex-direction:column;gap:28px}.chain li:not(:last-child):after{content:"↓";left:0;width:100%;top:100%;transform:none;height:28px}
+.diagram .branches{flex-direction:column;gap:14px;margin-top:20px}.branches li:before,.branches li:after,.question:after{display:none}
+.branches li{border:1px solid var(--rule);border-radius:9px;padding:10px}.branches span{border:0;padding:0}
+}
+@media(max-width:620px){
+.tabs button{flex:1 1 0;min-width:0;font-size:15px;line-height:1.3;padding:10px 13px;align-content:start}
+main,header{padding-inline:14px}.hero{padding:22px}.hero p{font-size:16px}
+dl{display:block;padding:10px 22px}dt{border:0;padding-bottom:0}dd{padding-top:2px}
+.diagram{padding:16px 14px}.layers li,.timeline li{grid-template-columns:1fr;gap:2px}
+.timeline li{padding-left:26px}.timeline li:last-child{padding-left:26px}.timeline b{text-align:left}.timeline li:before{left:0}.timeline li:not(:last-child):after{left:4px}
+.part{grid-template-columns:1fr}.part p{grid-column:1}
+.tree ul ul{margin-left:8px;padding-left:12px}.stepper{flex-wrap:wrap;justify-content:space-between}.stepper ol{order:-1;flex:0 0 100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{header,nav,.tabs,.copy,.stepper button{display:none!important}.live .stepper li{display:list-item!important}article,.diagram,.snippet,tr,details{break-inside:avoid}h2,h3{break-after:avoid}pre{white-space:pre-wrap}.hero,.snippet{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+</style></head>
+<body id="top">
+<header><a class="home" href="../../index.html">← Learning hub</a><div class="tools"><button id="theme" type="button">Light</button><button id="print" type="button">Print</button></div></header>
+<main><article><div class="hero"><div class="lead"><b>Trading</b><span>Today I learned</span><span>Intermediate</span><span>13 min read</span></div><h1>Why good companies fall too: rates, inflation and crashes</h1><p>Interest rates and inflation reach every share, even when the company did nothing wrong. Ask which kind of crash it is, and treat warning signs as questions, never as a date.</p></div><dl><dt>Source</dt><dd>My study notes on the economy, compared with FRED, Federal Reserve, New York Fed, CBOT and SEC data on 26 December 2026. S&amp;P 500 figures before 2017 come from secondary sites that agree</dd><dt>Learned</dt><dd>26 December 2026</dd><dt>Series</dt><dd>Trading foundations · part 3</dd><dt>Tags</dt><dd><em>trading</em> <em>economy</em> <em>interest rates</em> <em>bonds</em> <em>inflation</em> <em>recession</em> <em>yield curve</em></dd></dl></article>
+<div class="tabs" role="tablist" aria-label="Parts of this lesson"><button type="button" role="tab" id="tab-1" aria-controls="t1">Interest rates<small>4 min</small></button><button type="button" role="tab" id="tab-2" aria-controls="t2">Two crashes<small>4 min</small></button><button type="button" role="tab" id="tab-3" aria-controls="t3">Warning signs<small>5 min</small></button></div>
+<div class="panel" role="tabpanel" id="t1" aria-labelledby="tab-1"><nav aria-label="Lesson sections"><div><a href="#idea">Idea</a><a href="#how">How</a><a href="#practice">Practice</a><a href="#watch">Watch out</a><a href="#check">Check</a><a href="#keep">Keep</a></div></nav><section id="idea"><h2><span>1</span>The big idea</h2><p>A bond is a promise note. The lemonade stand borrows 100 dollars from your uncle for ten years, pays him 5 every year, and gives the 100 back at the end. The 5 never changes. So how can the note&#x27;s price change?</p><p>Because others compare it. One year later, nine years are left. What would someone pay for your uncle&#x27;s note today?</p><figure class="diagram art steps"><div class="kicker">A seesaw between rates and old bonds</div><div class="scroll" tabindex="0"><svg viewBox="0 0 700 320" role="img" aria-label="A seesaw between rates and old bonds. New notes also pay 5. Your uncle's note is worth 100. New notes pay only 2. Everyone wants his, so its price rises to 124.49. New notes pay 8. Nobody wants his 5, so its price falls to 81.26." style="min-width:560px"><defs><marker id="d1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs>
+  <path class="box" d="M350 178L390 280H310Z" />
+  <g data-only="1"><path class="line accent" d="M130 170H570" /><circle class="dot" cx="130" cy="170" r="9" /><circle class="dot blue" cx="570" cy="170" r="9" /><text class="strong" x="130" y="144">Old bond: 100</text><text class="strong" x="570" y="144">New rate: 5%</text></g>
+  <g data-only="2"><path class="line accent" d="M130 90L570 250" /><circle class="dot" cx="130" cy="90" r="9" /><circle class="dot blue" cx="570" cy="250" r="9" /><text class="strong" x="130" y="64">Old bond: 124.49</text><text class="strong" x="570" y="224">New rate: 2%</text></g>
+  <g data-only="3"><path class="line warm" d="M130 250L570 90" /><circle class="dot warm" cx="130" cy="250" r="9" /><circle class="dot blue" cx="570" cy="90" r="9" /><text class="strong" x="130" y="224">Old bond: 81.26</text><text class="strong" x="570" y="64">New rate: 8%</text></g>
+  <text class="sub" x="350" y="304">A note over 100 that pays 5 a year, with nine years left</text>
+</svg></div><div class="stepper"><button type="button" class="prev" aria-label="Previous step">←</button><ol aria-live="polite"><li><b>1.</b> New notes also pay 5. Your uncle&#x27;s note is worth 100.</li><li><b>2.</b> New notes pay only 2. Everyone wants his, so its price rises to 124.49.</li><li><b>3.</b> New notes pay 8. Nobody wants his 5, so its price falls to 81.26.</li></ol><button type="button" class="next" aria-label="Next step">Next →</button></div><figcaption>When new bonds pay less, everyone wants the old one.</figcaption></figure></section><section id="how"><h2><span>2</span>How it works</h2><h3 id="part-2"><a href="#part-2">Long bonds swing more</a></h3><p>If the note ends in two years, waiting for your 100 is easy. If it ends in twenty, you are stuck with the old rate for a long time. <strong>Duration</strong> measures how strongly a bond&#x27;s price reacts to rates.</p><figure class="diagram art steps"><div class="kicker">Three notes that all pay 5</div><div class="scroll" tabindex="0"><svg viewBox="0 0 720 340" role="img" aria-label="Three notes that all pay 5. Rates fall to 2%. All three notes gain, and the 20-year note gains most. Rates rise to 8% instead. The 20-year note loses almost 30%." style="min-width:560px"><defs><marker id="d3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs>
+  <path class="line dashed" d="M110 170H690" /><text class="end" x="98" y="175">100</text>
+  <text x="200" y="332">2 years</text><text x="400" y="332">9 years</text><text x="600" y="332">20 years</text>
+  <rect class="box accent" x="140" y="155" width="56" height="15" /><text class="strong" x="168" y="146">105.82</text>
+  <rect class="box accent" x="340" y="109" width="56" height="61" /><text class="strong" x="368" y="99">124.49</text>
+  <rect class="box accent" x="540" y="47" width="56" height="123" /><text class="strong" x="568" y="37">149.05</text>
+  <g data-step="2"><rect class="box warm" x="204" y="170" width="56" height="13" /><text class="strong" x="232" y="203">94.65</text>
+  <rect class="box warm" x="404" y="170" width="56" height="47" /><text class="strong" x="432" y="237">81.26</text>
+  <rect class="box warm" x="604" y="170" width="56" height="74" /><text class="strong" x="632" y="264">70.55</text></g>
+  <text class="sub start" x="110" y="300">left bars: rates at 2%</text><g data-step="2"><text class="sub start" x="260" y="300">right bars: rates at 8%</text></g>
+</svg></div><div class="stepper"><button type="button" class="prev" aria-label="Previous step">←</button><ol aria-live="polite"><li><b>1.</b> Rates fall to 2%. All three notes gain, and the 20-year note gains most.</li><li><b>2.</b> Rates rise to 8% instead. The 20-year note loses almost 30%.</li></ol><button type="button" class="next" aria-label="Next step">Next →</button></div><figcaption>The longer the note, the bigger the swing in both directions.</figcaption></figure><p>So &quot;bonds are safe&quot; is only half true. Short ones barely move. Long ones can fall like shares.</p><h3 id="part-4"><a href="#part-4">From one overnight rate to your share</a></h3><p>The US central bank, the Fed, steers one rate: what banks charge each other overnight. It does not set the ten-year rate or a mortgage. But it pulls on almost everything.</p><figure class="diagram flow"><div class="kicker">How a rate rise reaches a share</div><ol class="chain"><li><b>The Fed raises rates</b><span>Overnight money costs more</span></li><li><b>Loans get expensive</b><span>At 5% on 150, the stand&#x27;s profit falls from 30 to 22.50</span></li><li><b>People ask for more return</b><span>A safe bond now pays well</span></li><li class="key"><b>The share is worth less</b><span>Less profit, and a higher discount rate</span></li></ol><figcaption>It hits twice: once through profit, once through value.</figcaption></figure><h3 id="part-6"><a href="#part-6">Read what the market expects</a></h3><p><strong>Fed funds futures</strong> are bets on the Fed rate in a certain month. Read them backwards: 100 minus the price. A price of 96 means people expect <code>100 − 96 = 4%</code>. When the price goes <em>up</em>, people expect a <em>lower</em> rate.</p></section><section id="practice"><h2><span>3</span>In practice</h2><p>This is the whole calculation behind the seesaw. Try your own numbers.</p><div class="snippet"><div><span>bond.py</span><button type="button" class="copy">Copy</button></div><pre tabindex="0"><code><i class="k">def</i> price(rate, years, interest=<i class="n">5</i>, amount=<i class="n">100</i>):
+    payments = sum(interest / (<i class="n">1</i> + rate) ** y <i class="k">for</i> y <i class="k">in</i> range(<i class="n">1</i>, years + <i class="n">1</i>))
+    <i class="k">return</i> payments + amount / (<i class="n">1</i> + rate) ** years
+
+<i class="k">for</i> years <i class="k">in</i> (<i class="n">2</i>, <i class="n">9</i>, <i class="n">20</i>):
+    print(f<i class="s">&quot;{years:&gt;2} years: {price(0.02, years):6.2f} at 2%, {price(0.08, years):6.2f} at 8%&quot;</i>)</code></pre></div><div class="snippet"><div><span>Output</span><button type="button" class="copy">Copy</button></div><pre tabindex="0"><code> 2 years: 105.82 at 2%,  94.65 at 8%
+ 9 years: 124.49 at 2%,  81.26 at 8%
+20 years: 149.05 at 2%,  70.55 at 8%</code></pre></div><p>It is the same present value as in <a href="https://engsulta.github.io/learning-hub/#/trading/valuation" target="_blank" rel="noopener noreferrer">part 2</a>: future money, brought back to today.</p></section><section id="watch"><h2><span>4</span>Watch out</h2><ul><li><strong>Fixed interest is not a fixed price.</strong> If you sell before the end, you can lose money.</li><li><strong>Ask why the ten-year yield rises.</strong> Slowly, with a growing economy, is fine. A jump because of inflation is not.</li><li><strong>Be careful with rounded promises.</strong> One guide I read said 10,000 dollars in ten-year bonds &quot;may become 11,500&quot; after a cut to 2%. After one year, that example gives about 12,449.</li></ul></section><section id="check"><h2><span>5</span>Check yourself</h2><div class="quiz"><details><summary><span>You hold a bond to the end and rates double on the way. What did you lose?</span></summary><p>None of the promised payments, if the borrower pays. But you were stuck with the old rate while new bonds paid more, and selling early would have cost you.</p></details><details><summary><span>You expect rates to rise soon. Which swings less, a 2-year or a 20-year bond?</span></summary><p>The 2-year bond. At 8% it falls to 94.65, the 20-year one to 70.55.</p></details><details><summary><span>Fed funds futures jump from 95 to 96. Are people expecting a rise or a cut?</span></summary><p>A cut. The expected rate went from 5% to 4%.</p></details><details><summary><span>A company has no debt at all. Can a rate rise still hurt its share?</span></summary><p>Yes. People ask for a higher return, so its future cash is worth less today. Its customers may also spend less.</p></details></div></section><section id="keep"><h2><span>6</span>Keep this</h2><div class="table" tabindex="0"><table><thead><tr><th>Term</th><th>Arabic</th><th>Meaning</th></tr></thead><tbody><tr><td>Fed funds rate</td><td>سعر الفائدة الفيدرالي</td><td>What banks charge each other overnight, steered by the Fed</td></tr><tr><td>Bond</td><td>السند</td><td>A loan you can buy and sell, with fixed interest and an end date</td></tr><tr><td>Bond price and yield</td><td>سعر السند وعائده</td><td>Rates down, old bonds up. Rates up, old bonds down</td></tr><tr><td>Duration</td><td>المدة</td><td>How strongly a bond&#x27;s price reacts to rates</td></tr><tr><td>Treasury yields, 2 and 10 years</td><td>عائد السندات الأمريكية</td><td>What the US government pays. The 2-year follows Fed expectations, the 10-year is the base for mortgages and shares</td></tr><tr><td>Fed funds futures</td><td>العقود الآجلة للفائدة</td><td>Expected Fed rate = 100 − price</td></tr></tbody></table></div><p>On charts, TLT holds US government bonds of 20 years and more, and IEI those of 3 to 7 years.</p></section></div><div class="panel" role="tabpanel" id="t2" aria-labelledby="tab-2"><nav aria-label="Lesson sections"><div><a href="#t2-idea">Idea</a><a href="#t2-how">How</a><a href="#t2-practice">Practice</a><a href="#t2-watch">Watch out</a><a href="#t2-check">Check</a><a href="#t2-keep">Keep</a></div></nav><section id="t2-idea"><h2><span>1</span>The big idea</h2><p>In one crash, nobody comes to the stand. In the other, people come, but lemons cost a fortune. Both times shares fall. What helps is almost the opposite.</p><figure class="diagram art steps"><div class="kicker">Same fall, two causes</div><div class="scroll" tabindex="0"><svg viewBox="0 0 740 300" role="img" aria-label="Same fall, two causes. Shares fall a lot. Before you ask what to do, ask why. People buy less: a recession. Inflation is low, so the Fed can help. It cuts rates, and government bonds usually rise. Prices rise too fast: inflation. The Fed must fight prices, so it raises rates. Government bonds usually fall together with shares." style="min-width:560px"><defs><marker id="d2001" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs>
+  <rect class="box" x="16" y="115" width="130" height="70" rx="10" /><text class="strong" x="81" y="156">Shares fall</text>
+  <g data-step="2"><path class="line blue arrow" d="M150 135C185 135 180 70 212 70" marker-end="url(#d2001)" /><rect class="box blue" x="218" y="34" width="150" height="72" rx="10" /><text class="strong" x="293" y="66">Recession</text><text class="sub" x="293" y="87">people buy less</text>
+  <path class="line blue arrow" d="M372 70H402" marker-end="url(#d2001)" /><rect class="box blue" x="408" y="34" width="140" height="72" rx="10" /><text class="strong" x="478" y="76">Fed cuts rates</text>
+  <path class="line accent arrow" d="M552 70H582" marker-end="url(#d2001)" /><rect class="box accent" x="588" y="34" width="136" height="72" rx="10" /><text class="strong" x="656" y="66">Bonds rise</text><text class="sub" x="656" y="87">usually</text></g>
+  <g data-step="3"><path class="line warm arrow" d="M150 165C185 165 180 230 212 230" marker-end="url(#d2001)" /><rect class="box warm" x="218" y="194" width="150" height="72" rx="10" /><text class="strong" x="293" y="226">Inflation</text><text class="sub" x="293" y="247">costs rise fast</text>
+  <path class="line warm arrow" d="M372 230H402" marker-end="url(#d2001)" /><rect class="box warm" x="408" y="194" width="140" height="72" rx="10" /><text class="strong" x="478" y="236">Fed raises rates</text>
+  <path class="line warm arrow" d="M552 230H582" marker-end="url(#d2001)" /><rect class="box warm" x="588" y="194" width="136" height="72" rx="10" /><text class="strong" x="656" y="226">Bonds fall</text><text class="sub" x="656" y="247">usually</text></g>
+</svg></div><div class="stepper"><button type="button" class="prev" aria-label="Previous step">←</button><ol aria-live="polite"><li><b>1.</b> Shares fall a lot. Before you ask what to do, ask why.</li><li><b>2.</b> People buy less: a recession. Inflation is low, so the Fed can help. It cuts rates, and government bonds usually rise.</li><li><b>3.</b> Prices rise too fast: inflation. The Fed must fight prices, so it raises rates. Government bonds usually fall together with shares.</li></ol><button type="button" class="next" aria-label="Next step">Next →</button></div><figcaption>The cause decides what the Fed does, and that decides what bonds do.</figcaption></figure></section><section id="t2-how"><h2><span>2</span>How it works</h2><h3 id="part-2002"><a href="#part-2002">The stand in both crashes</a></h3><p>The two crashes hurt different lines of the notebook.</p><div class="table" tabindex="0"><table><thead><tr><th></th><th>Normal</th><th>Recession: 30% fewer cups</th><th>Inflation: ingredients +20%</th></tr></thead><tbody><tr><td>Sales</td><td>100</td><td>70</td><td>100</td></tr><tr><td>Ingredients</td><td>50</td><td>35</td><td>60</td></tr><tr><td>Wear and rent</td><td>20</td><td>20</td><td>20</td></tr><tr><td><strong>Profit</strong></td><td><strong>30</strong></td><td><strong>15</strong></td><td><strong>20</strong></td></tr></tbody></table></div><p>In the inflation crash your uncle also asks for more interest. If the stand can raise its price by 10% and keep its customers, the profit is back at 30.</p><h3 id="part-2003"><a href="#part-2003">What usually happens to everything else</a></h3><figure class="diagram compare"><div class="kicker">Two kinds of crash</div><div class="cols"><div class="key"><b>Recession crash</b><ul><li>The Fed cuts rates</li><li>Government bonds usually rise</li><li>Commodities usually fall</li><li>Gold often rises</li><li>2000–2002, 2007–2009, 2020</li></ul></div><div><b>Inflation crash</b><ul><li>The Fed raises rates</li><li>Government bonds usually fall</li><li>Commodities often rise</li><li>Gold is mixed</li><li>1973–1974, 2022</li></ul></div></div><figcaption>A safe haven in one crash can fail in the other.</figcaption></figure><p><strong>Commodities</strong> are raw materials such as oil, metals and grain. In an inflation crash they are often the reason for it. In a recession the demand for them disappears.</p><h3 id="part-2005"><a href="#part-2005">Five real falls</a></h3><figure class="diagram art"><div class="kicker">How far the S&amp;P 500 fell</div><div class="scroll" tabindex="0"><svg viewBox="0 0 740 310" role="img" aria-label="How far the S&amp;P 500 fell" style="min-width:560px"><defs><marker id="d2006" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs>
+  <text class="end" x="150" y="47">1990</text><rect class="box warm" x="164" y="24" width="100" height="36" rx="5" /><text class="strong" x="214" y="48">−19.9%</text><text class="start sub" x="274" y="47">Bonds: no help at first</text>
+  <text class="end" x="150" y="105">Dot-com</text><rect class="box warm" x="164" y="82" width="246" height="36" rx="5" /><text class="strong" x="287" y="106">−49.1%</text><text class="start sub" x="420" y="105">Bonds helped</text>
+  <text class="end" x="150" y="163">Financial crisis</text><rect class="box warm" x="164" y="140" width="284" height="36" rx="5" /><text class="strong" x="306" y="164">−56.8%</text><text class="start sub" x="458" y="163">Bonds helped a lot</text>
+  <text class="end" x="150" y="221">COVID, 2020</text><rect class="box warm" x="164" y="198" width="170" height="36" rx="5" /><text class="strong" x="249" y="222">−33.9%</text><text class="start sub" x="344" y="221">Bonds helped at first</text>
+  <text class="end" x="150" y="279">Inflation, 2022</text><rect class="box warm" x="164" y="256" width="127" height="36" rx="5" /><text class="strong" x="227" y="280">−25.4%</text><text class="start sub" x="301" y="279">Bonds failed: they fell together with shares</text>
+</svg></div><figcaption>The size of the fall does not tell you whether bonds will help.</figcaption></figure><p>In 2022 the ten-year yield rose from 1.52% to 4.25%. Rates up, bonds down: the seesaw from the first tab. In the financial crisis it fell from 5.26% to 2.08%, and bonds rose.</p></section><section id="t2-practice"><h2><span>3</span>In practice</h2><p>When you read &quot;markets crash&quot;, go through these questions in order.</p><figure class="diagram decision"><div class="kicker">Which crash is this?</div><div class="question">Is inflation far above the Fed&#x27;s 2% goal and not falling?</div><ul class="branches"><li><b>No</b><span>Look for a recession: jobs, spending, company profits. Rate cuts can help.</span></li><li><b>Yes</b><span>An inflation crash is possible. Do not count on bonds to balance your shares.</span></li></ul><figcaption>Look at inflation first, because it decides whether the Fed can help.</figcaption></figure></section><section id="t2-watch"><h2><span>4</span>Watch out</h2><ul><li><strong>Help takes time.</strong> After the Fed began to cut in 2001 and 2007, shares fell for many more months.</li><li><strong>No haven works every time.</strong> That includes gold.</li><li><strong>&quot;Usually&quot; is not &quot;always&quot;.</strong> In 1990 bond yields first rose while shares fell, after an oil shock.</li><li><strong>A crash can change its face.</strong> An inflation problem can end in a recession.</li></ul></section><section id="t2-check"><h2><span>5</span>Check yourself</h2><div class="quiz"><details><summary><span>Shares fall 20% and the Fed raises rates in the same month. Which crash does this look like?</span></summary><p>An inflation crash. In a recession with low inflation, the Fed would cut.</p></details><details><summary><span>Why did government bonds help in 2008 but not in 2022?</span></summary><p>In 2008 rates fell, so old bonds gained. In 2022 rates rose to fight inflation, so old bonds lost.</p></details><details><summary><span>Which stand suffers less in an inflation crash: one with loyal customers or one beside ten equal stands?</span></summary><p>The one with loyal customers. It can raise its price without losing them.</p></details><details><summary><span>The Fed makes its first cut. Is the fall over?</span></summary><p>Not necessarily. In 2001 and 2007 shares fell for many more months. A cut can also mean trouble has started.</p></details></div></section><section id="t2-keep"><h2><span>6</span>Keep this</h2><div class="table" tabindex="0"><table><thead><tr><th>Term</th><th>Arabic</th><th>Meaning</th></tr></thead><tbody><tr><td>Recession crash</td><td>سوق هابطة بسبب الركود</td><td>People and companies spend less. The Fed can cut rates</td></tr><tr><td>Inflation crash</td><td>سوق هابطة بسبب التضخم</td><td>Prices rise too fast. The Fed raises rates</td></tr><tr><td>Safe haven</td><td>الملاذ الآمن</td><td>Something people buy when they are afraid</td></tr><tr><td>Commodities</td><td>السلع الأولية</td><td>Raw materials: oil, gas, metals, grain</td></tr></tbody></table></div><div class="table" tabindex="0"><table><thead><tr><th>Crash</th><th>S&amp;P 500 high</th><th>S&amp;P 500 low</th><th>What went wrong</th></tr></thead><tbody><tr><td>1990</td><td>16 Jul 1990</td><td>11 Oct 1990</td><td>Oil shock after Iraq invaded Kuwait, weak banks</td></tr><tr><td>Dot-com</td><td>24 Mar 2000</td><td>9 Oct 2002</td><td>Prices far above any profit</td></tr><tr><td>Financial crisis</td><td>9 Oct 2007</td><td>9 Mar 2009</td><td>Bad home loans, banks failed</td></tr><tr><td>COVID</td><td>19 Feb 2020</td><td>23 Mar 2020</td><td>The world closed</td></tr><tr><td>Inflation 2022</td><td>3 Jan 2022</td><td>12 Oct 2022</td><td>Supply problems, war in Ukraine, fast inflation</td></tr></tbody></table></div></section></div><div class="panel" role="tabpanel" id="t3" aria-labelledby="tab-3"><nav aria-label="Lesson sections"><div><a href="#t3-idea">Idea</a><a href="#t3-how">How</a><a href="#t3-practice">Practice</a><a href="#t3-watch">Watch out</a><a href="#t3-check">Check</a><a href="#t3-keep">Keep</a></div></nav><section id="t3-idea"><h2><span>1</span>The big idea</h2><p>Your uncle normally asks for more interest on a ten-year loan than on a two-year loan. One day he asks for more on the <em>short</em> one. He is worried about the near future.</p><p>The market does this too. The <strong>yield curve</strong> is the ten-year yield minus the two-year yield. Below zero it is called inverted, and a recession has often followed. So is it a crash alarm? Look at when the lamp came on.</p><figure class="diagram art steps"><div class="kicker">When did the lamp come on?</div><div class="scroll" tabindex="0"><svg viewBox="0 0 740 340" role="img" aria-label="When did the lamp come on?. The line on the right is the day the S&amp;P 500 stood at its high, just before each fall. Before the financial crisis, the curve went below zero 21 months earlier. Before 1990 it was 19 months. Before COVID it was 6 months, before the dot-com crash less than 2. In 2022 the lamp came on 3 months after the high. The fall had already begun." style="min-width:560px"><defs><marker id="d3001" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs>
+  <path class="line accent" d="M610 40V300" /><text class="strong" x="610" y="26">Market high</text>
+  <text class="end" x="136" y="75">Financial crisis</text><text class="end" x="136" y="125">1990</text><text class="end" x="136" y="175">COVID</text><text class="end" x="136" y="225">Dot-com</text><text class="end" x="136" y="275">2022</text>
+  <g data-step="2"><path class="line" d="M182 70H610" /><circle class="dot warm" cx="182" cy="70" r="9" /><text x="396" y="60">21 months before</text>
+  <path class="line" d="M228 120H610" /><circle class="dot warm" cx="228" cy="120" r="9" /><text x="419" y="110">19 months before</text></g>
+  <g data-step="3"><path class="line" d="M494 170H610" /><circle class="dot warm" cx="494" cy="170" r="9" /><text class="end" x="474" y="175">6 months before</text>
+  <path class="line" d="M576 220H610" /><circle class="dot warm" cx="576" cy="220" r="9" /><text class="end" x="556" y="225">under 2 months before</text></g>
+  <g data-step="4"><path class="line warm" d="M610 270H668" /><circle class="dot warm" cx="668" cy="270" r="9" /><text class="end" x="594" y="275">3 months after</text></g>
+  <circle class="dot warm" cx="160" cy="322" r="7" /><text class="sub start" x="176" y="327">First day the 10-year yield was below the 2-year yield</text>
+</svg></div><div class="stepper"><button type="button" class="prev" aria-label="Previous step">←</button><ol aria-live="polite"><li><b>1.</b> The line on the right is the day the S&amp;P 500 stood at its high, just before each fall.</li><li><b>2.</b> Before the financial crisis, the curve went below zero 21 months earlier. Before 1990 it was 19 months.</li><li><b>3.</b> Before COVID it was 6 months, before the dot-com crash less than 2.</li><li><b>4.</b> In 2022 the lamp came on 3 months after the high. The fall had already begun.</li></ol><button type="button" class="next" aria-label="Next step">Next →</button></div><figcaption>It came on 21 months before one market high, and 3 months after another.</figcaption></figure><p>Dark clouds often come before rain. They do not tell you at what time to open the umbrella. One red lamp means &quot;look closer&quot;, not &quot;jump out of the car&quot;.</p></section><section id="t3-how"><h2><span>2</span>How it works</h2><h3 id="part-3002"><a href="#part-3002">Why bad news feeds itself</a></h3><figure class="diagram art"><div class="kicker">A slowdown that pushes itself</div><div class="scroll" tabindex="0"><svg role="img" aria-label="People worry about jobs → They spend less → Companies earn less → Companies let people go → People worry about jobs" viewBox="0 0 720 423"><defs><marker id="d3003" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs><path class="line" marker-end="url(#d3003)" d="M419 87L566 178"/><path class="line" marker-end="url(#d3003)" d="M566 252L419 343"/><path class="line" marker-end="url(#d3003)" d="M301 343L154 252"/><path class="line" marker-end="url(#d3003)" d="M154 178L301 87"/><rect class="box" x="275" y="19" width="170" height="62" rx="12"/><text class="label" x="360" y="46">1. People worry about</text><text class="label" x="360" y="64">jobs</text><rect class="box" x="540" y="184" width="170" height="62" rx="12"/><text class="label" x="625" y="220">2. They spend less</text><rect class="box" x="275" y="349" width="170" height="62" rx="12"/><text class="label" x="360" y="376">3. Companies earn</text><text class="label" x="360" y="394">less</text><rect class="box accent" x="10" y="184" width="170" height="62" rx="12"/><text class="label" x="95" y="211">4. Companies let</text><text class="label" x="95" y="229">people go</text></svg></div><figcaption>Jobs are watched so closely because they keep this circle turning.</figcaption></figure><p>The <strong>Sahm rule</strong> watches this circle. It compares the average unemployment rate of the last three months with its lowest three-month average of the past year. Half a point higher is a warning. <strong>Consumer sentiment</strong> asks people directly how they feel, but people often say they are worried and spend anyway.</p><h3 id="part-3004"><a href="#part-3004">Follow the money</a></h3><p><strong>Inflation</strong> decides whether the Fed can help shares or has to hurt them. The Fed also has a second tool.</p><figure class="diagram compare"><div class="kicker">The Fed&#x27;s balance sheet</div><div class="cols"><div><b>Quantitative easing (QE)</b><ul><li>The Fed buys bonds</li><li>Money goes into the system</li></ul></div><div><b>Quantitative tightening (QT)</b><ul><li>The Fed lets bonds run off</li><li>Money leaves the system</li></ul></div></div><figcaption>More money in the system often helps prices, but it is a tendency and not a law.</figcaption></figure><p><strong>Reverse repo</strong> is a place at the Fed where big cash holders, mostly money market funds, park money overnight. A fast fall is no crash signal by itself: the money may simply have moved.</p><h3 id="part-3006"><a href="#part-3006">Follow the price</a></h3><p>A <strong>moving average cross</strong> happens when the average price of recent days crosses the average of a longer time, most often 50 and 200 days. Up is called a golden cross, down a death cross. It is always late, and in a sideways market it gives false signals.</p></section><section id="t3-practice"><h2><span>3</span>In practice</h2><p>Look at the lamps together, once in a while. The codes work on TradingView, and the ones starting with FRED also on the <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener noreferrer">FRED website</a>.</p><div class="table" tabindex="0"><table><thead><tr><th>Lamp</th><th>Code</th><th>Calm</th><th>Look closer</th></tr></thead><tbody><tr><td>Fed rate</td><td>FRED:FEDFUNDS</td><td>Stable or slowly falling</td><td>Fast rises, or panic cuts</td></tr><tr><td>Fed futures</td><td>CBOT:ZQ1!</td><td>Little change</td><td>Sharp jump: fast cuts expected</td></tr><tr><td>10-year yield</td><td>TVC:US10Y</td><td>Slow moves</td><td>Sudden jump</td></tr><tr><td>2-year yield</td><td>TVC:US02Y</td><td>Below the 10-year</td><td>Above the 10-year</td></tr><tr><td>Yield curve</td><td>FRED:T10Y2Y</td><td>Above zero</td><td>Below zero, then back above</td></tr><tr><td>Long bonds</td><td>NASDAQ:TLT</td><td>Quiet</td><td>Strong rise: fear</td></tr><tr><td>Medium bonds</td><td>NASDAQ:IEI</td><td>Quiet</td><td>Moderate rise</td></tr><tr><td>Inflation</td><td>FRED:PCEPILFE, FRED:CPIAUCSL</td><td>Near 2% a year</td><td>Clearly higher and not falling</td></tr><tr><td>Fed balance sheet</td><td>FRED:WALCL</td><td>Stable or growing</td><td>Shrinking fast</td></tr><tr><td>Reverse repo</td><td>FRED:RRPONTSYD</td><td>–</td><td>Fast fall</td></tr><tr><td>Unemployment</td><td>FRED:UNRATE</td><td>Low and flat</td><td>Up half a point</td></tr><tr><td>Sentiment</td><td>FRED:UMCSENT</td><td>Rising</td><td>Falling fast</td></tr></tbody></table></div><p>The inflation series are index levels, so look at the yearly change.</p></section><section id="t3-watch"><h2><span>4</span>Watch out</h2><ul><li><strong>A warning can come far too early.</strong> Shares reached new highs after the curve went below zero in 2000, 2006 and 2019. In 2019 they rose another 18%.</li><li><strong>&quot;The real fall starts when the curve is back above zero&quot; is wrong.</strong> In 2000 the Nasdaq had already lost 49% while the curve was still below zero. In 2022 the whole fall came first.</li><li><strong>A warning can fail.</strong> The Sahm rule reached 0.57 in August 2024, and no recession had been declared by April 2026. The curve turned positive in September 2024. The S&amp;P 500 then lost 18.9% from February to April 2025 and recovered. On 23 December 2026 it was 36% higher than on 6 September 2024.</li><li><strong>Five crashes are far too few for a rule.</strong></li></ul><aside>Your uncle looks worried. It may rain tomorrow, in a year, or not at all. Do not close the stand because of his face. Keep some cash, no big loan, and lemons for a few days.</aside></section><section id="t3-check"><h2><span>5</span>Check yourself</h2><div class="quiz"><details><summary><span>The yield curve goes below zero today. A friend wants to sell everything tomorrow. What does history say?</span></summary><p>It gives no date. The lamp came on anywhere from 21 months before a high to 3 months after one, and shares often rose in between.</p></details><details><summary><span>Unemployment rises from a low of 3.5% to 4.1%, both three-month averages within one year. What does the Sahm rule say?</span></summary><p>It gives a warning, because the rise is 0.6 points. It is not proof: in 2024 it reached 0.57 and no recession had been declared by April 2026.</p></details><details><summary><span>Why is a moving average cross always late?</span></summary><p>An average contains old prices. The price must move for a while before the average follows.</p></details><details><summary><span>Consumer sentiment falls sharply. What do you check before you believe a slowdown is coming?</span></summary><p>What people do: spending and jobs. Many say they are worried and spend anyway.</p></details></div></section><section id="t3-keep"><h2><span>6</span>Keep this</h2><div class="table" tabindex="0"><table><thead><tr><th>Term</th><th>Arabic</th><th>Meaning</th></tr></thead><tbody><tr><td>Inflation</td><td>التضخم</td><td>Prices rise, so the same money buys less. The Fed&#x27;s 2% goal uses PCE, not CPI. &quot;Core&quot; leaves out food and energy</td></tr><tr><td>Yield curve</td><td>منحنى العائد</td><td>10-year yield − 2-year yield</td></tr><tr><td>QE and QT</td><td>التيسير الكمي والتشديد الكمي</td><td>The Fed puts money into the system, or takes it out</td></tr><tr><td>Reverse repo</td><td>إعادة الشراء العكسي</td><td>Where big cash holders park money at the Fed overnight</td></tr><tr><td>Unemployment and the Sahm rule</td><td>معدل البطالة وقاعدة سام</td><td>Warning when the 3-month average is 0.50 or more above its low of the past year</td></tr><tr><td>Consumer sentiment</td><td>ثقة المستهلك</td><td>Monthly survey about money and jobs</td></tr><tr><td>Moving average cross</td><td>تقاطع المتوسطات المتحركة</td><td>A short average crosses a long one</td></tr></tbody></table></div><div class="table" tabindex="0"><table><thead><tr><th>Crash</th><th>Curve first below zero</th><th>Above zero again after</th><th>S&amp;P 500 high</th></tr></thead><tbody><tr><td>1990</td><td>13 Dec 1988</td><td>29 Mar 1990</td><td>16 Jul 1990</td></tr><tr><td>Dot-com</td><td>2 Feb 2000</td><td>28 Dec 2000</td><td>24 Mar 2000</td></tr><tr><td>Financial crisis</td><td>27 Dec 2005</td><td>5 Jun 2007</td><td>9 Oct 2007</td></tr><tr><td>COVID</td><td>27 Aug 2019</td><td>29 Aug 2019</td><td>19 Feb 2020</td></tr><tr><td>Inflation 2022</td><td>1 Apr 2022</td><td>5 Sep 2024</td><td>3 Jan 2022</td></tr></tbody></table></div><p>The curve crossed zero more than once in some cases. The table shows the first and the last day below zero.</p></section></div>
+<footer><a href="#top">Back to top ↑</a></footer></main>
+<script>
+const root=document.documentElement,$$=(s,r=document)=>[...r.querySelectorAll(s)],theme=document.getElementById('theme');
+const store={get(){try{return localStorage.getItem('tone')}catch{}},set(v){try{localStorage.setItem('tone',v)}catch{}}};
+function tone(v){root.dataset.tone=v;theme.textContent=v==='dark'?'Light':'Dark'}
+tone((new URLSearchParams(location.search).get('tone')||store.get())==='light'?'light':'dark');
+theme.onclick=()=>{const v=root.dataset.tone==='dark'?'light':'dark';tone(v);store.set(v)};
+document.getElementById('print').onclick=()=>print();
+// Inside the hub the outer page owns the theme and the way back.
+if(window.parent!==window){
+ root.classList.add('framed');
+ addEventListener('message',e=>{if(e.source===window.parent&&(e.data?.tone==='light'||e.data?.tone==='dark'))tone(e.data.tone)});
+}
+const panels=$$('.panel'),tabs=$$('.tabs button');
+function openTab(p){panels.forEach((x,i)=>{x.hidden=x!==p;tabs[i].setAttribute('aria-selected',x===p);tabs[i].tabIndex=x===p?0:-1})}
+// A link to anything inside a tab opens that tab first.
+function jump(){
+ if(!panels.length)return;
+ const to=location.hash.length>1&&document.getElementById(location.hash.slice(1)),p=to&&to.closest('.panel');
+ if(p&&p.hidden!==false||!panels.some(x=>x.hidden))openTab(p||panels[0]);
+ if(p)to.scrollIntoView();track()}
+tabs.forEach((b,i)=>{b.onclick=()=>{openTab(panels[i]);const top=document.querySelector('.tabs').getBoundingClientRect().top;if(top<0)scrollBy(0,top);track()};
+ b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();n.click()}}});
+function track(){const links=$$('nav a').filter(a=>a.offsetParent);const seen=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();links.forEach(a=>a.classList.toggle('on',a===seen))}
+addEventListener('scroll',track,{passive:true});addEventListener('resize',track);addEventListener('load',track);addEventListener('hashchange',jump);track();jump();
+$$('.copy').forEach(b=>b.onclick=async()=>{
+ const code=b.parentNode.nextElementSibling;
+ try{await navigator.clipboard.writeText(code.textContent);b.textContent='Copied'}
+ catch{getSelection().selectAllChildren(code);b.textContent='Selected'}
+ setTimeout(()=>b.textContent='Copy',1800)});
+$$('.steps').forEach(fig=>{
+ const notes=$$('.stepper li',fig),[prev,next]=$$('.stepper button',fig);let now=1;
+ function go(n){now=n;
+  notes.forEach((li,i)=>li.classList.toggle('on',i+1===n));
+  $$('[data-step]',fig).forEach(el=>el.classList.toggle('off',+el.dataset.step>n));
+  $$('[data-only]',fig).forEach(el=>el.classList.toggle('off',+el.dataset.only!==n));
+  // On a narrow screen, bring the part that just changed into view.
+  const box=$$('.scroll',fig)[0],fresh=$$(`[data-step="${n}"],[data-only="${n}"]`,fig).pop();
+  if(fresh){const a=box.getBoundingClientRect(),b=fresh.getBoundingClientRect();box.scrollLeft+=b.left+b.width/2-a.left-a.width/2}else if(n===1)box.scrollLeft=0;
+  prev.disabled=n===1;next.textContent=n===notes.length?'Replay':'Next →'}
+ prev.onclick=()=>go(now-1);next.onclick=()=>go(now===notes.length?1:now+1);
+ addEventListener('beforeprint',()=>go(notes.length));
+ fig.classList.add('live');go(1)});
+$$('[data-advisor]').forEach(out=>{
+ const {places,needs,none}=JSON.parse(out.dataset.advisor),chips=$$('.chips button',out.parentNode);
+ const mark={'+':'✓','~':'•','-':'✕'},cls={'+':'yes','~':'mid','-':'no'};
+ const list=rs=>`<ul>${rs.map(([m,t,n])=>`<li class="${cls[m]}"><i aria-hidden="true">${mark[m]}</i><span><b>${n}</b> ${t}</span></li>`).join('')}</ul>`;
+ function advise(){
+  const on=needs.filter((_,i)=>chips[i].getAttribute('aria-pressed')==='true');
+  // Ruled out by any "-". Then most "+", and the earlier, simpler place wins a tie.
+  const all=places.map((p,i)=>{const why=on.map(n=>[...n.why[i],n.name]);return{...p,why,no:why.filter(w=>w[0]==='-'),score:why.filter(w=>w[0]==='+').length}});
+  const fit=all.filter(p=>!p.no.length).sort((a,b)=>b.score-a.score),best=fit[0];
+  out.innerHTML=!on.length?'<p class="hint">Choose one or more requirements above.</p>':
+   (best?`<div class="best"><small>Best fit</small><h4>${best.name}</h4><p>${best.text}</p>${list(best.why)}</div>`:`<div class="best stuck"><small>Nothing fits alone</small><p>${none}</p></div>`)+
+   (fit.length>1?`<p class="also"><b>Also possible:</b> ${fit.slice(1).map(p=>p.name).join(', ')}</p>`:'')+
+   (all.length>fit.length?`<details><summary>Why not the others</summary>${all.filter(p=>p.no.length).map(p=>`<h5>${p.name}</h5>${list(p.no)}`).join('')}</details>`:'')}
+ chips.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');advise()});advise()});
+$$('.placement').forEach(fig=>{
+ const sum=$$('.sum',fig)[0],whole=JSON.parse(sum.dataset.whole),parts=$$('.part',fig);
+ function total(){const used=[...new Set(parts.map(p=>$$('[aria-pressed=true]',p)[0].textContent))];
+  sum.innerHTML=`<b>${used.length===1?'Everything in one place':`Split across ${used.length} places`}</b> ${(used.length===1?whole[used[0]]:whole.mixed)||''}`}
+ parts.forEach(p=>$$('button',p).forEach(b=>b.onclick=()=>{$$('button',p).forEach(x=>x.setAttribute('aria-pressed',x===b));$$('p',p)[0].innerHTML=b.dataset.text;total()}));total()});
+addEventListener('beforeprint',()=>panels.forEach(p=>p.hidden=false));
+addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true));
+</script></body></html>

@@ -6,6 +6,7 @@
   {"id": "git", "title": "Git", "about": "History, branching, recovery, internals"},
   {"id": "scripting", "title": "Scripting", "about": "Shell, Python, automation"},
   {"id": "ci-cd", "title": "CI/CD", "about": "Pipelines, releases, hosting"},
+  {"id": "trading", "title": "Trading", "about": "Business terms, valuation, and how the economy moves prices"},
   {"id": "courses", "title": "Courses", "about": "One folder per course"},
   {"id": "courses/ai-agents-and-workflows", "title": "AI Agents & Workflows – The Practical Guide", "about": "Seven section guides with diagrams, worked examples and quizzes"}
 ]
