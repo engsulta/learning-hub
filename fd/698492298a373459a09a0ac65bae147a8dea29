@@ -1,0 +1,27 @@
+courses/ai-agents-and-workflows/02-steering-agents/lesson.md
+  s_f4069d7ee81cda::t_8c57b649ff27c4 322,326-327
+  s_f4069d7ee81cda::t_0b0ba246f8d917 290,299
+  s_f4069d7ee81cda::t_ae3ba373108ff0 1-3,7,10,14-40,42-45,48-151,155,157,159-164,166,168,170-182,185-191,195-203,205-221,223-289,291-298,300-321,323-325,328-333,335,340-343,348-350
+courses/ai-agents-and-workflows/02-steering-agents/index.html
+  s_f4069d7ee81cda::t_0b0ba246f8d917 213-214
+  s_f4069d7ee81cda::t_85e12fcd08a148 4-5,9,12-13,168-180,182-212,215-216
+  s_f4069d7ee81cda::t_8c57b649ff27c4 217
+index.html
+  s_f4069d7ee81cda::t_2e97aff94529c5 81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fd698492298a373459a09a0ac65bae147a8dea29",
+  "prompts": {},
+  "sessions": {
+    "s_f4069d7ee81cda": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cb95-2233-76f2-aa24-97176557996b",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Ahmed Hamza <34632263+engsulta@users.noreply.github.com>"
+    }
+  }
+}
