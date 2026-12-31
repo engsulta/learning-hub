@@ -1,0 +1,53 @@
+courses/ai-agents-and-workflows/04-workflows/index.html
+  s_f4069d7ee81cda::t_bca9a1af47faaa 1-250
+topics.json
+  s_f4069d7ee81cda::t_4ad7207714e1cf 10
+courses/ai-agents-and-workflows/07-roundup/index.html
+  s_f4069d7ee81cda::t_bca9a1af47faaa 1-235
+courses/ai-agents-and-workflows/02-steering-agents/index.html
+  s_f4069d7ee81cda::t_bca9a1af47faaa 1-235
+courses/ai-agents-and-workflows/02-steering-agents/lesson.md
+  s_f4069d7ee81cda::t_7942490970d5eb 1-69
+courses/ai-agents-and-workflows/01-getting-started/index.html
+  s_f4069d7ee81cda::t_9fe40b1e819c30 170
+  s_f4069d7ee81cda::t_bca9a1af47faaa 1-169,171-235
+courses/ai-agents-and-workflows/03-build-options/index.html
+  s_f4069d7ee81cda::t_bca9a1af47faaa 1-235
+courses/ai-agents-and-workflows/04-workflows/lesson.md
+  s_f4069d7ee81cda::t_67043a9f96b056 1-103
+courses/ai-agents-and-workflows/06-frameworks/index.html
+  s_f4069d7ee81cda::t_bca9a1af47faaa 1-235
+courses/ai-agents-and-workflows/05-building-agents/index.html
+  s_f4069d7ee81cda::t_bca9a1af47faaa 1-169,171-250
+  s_f4069d7ee81cda::t_9fe40b1e819c30 170
+index.html
+  s_f4069d7ee81cda::t_bca9a1af47faaa 81
+courses/ai-agents-and-workflows/05-building-agents/lesson.md
+  s_f4069d7ee81cda::t_d4e72390c88cb2 1-36,38-97
+  s_f4069d7ee81cda::t_9fe40b1e819c30 37
+courses/ai-agents-and-workflows/06-frameworks/lesson.md
+  s_f4069d7ee81cda::t_897b055dfff9df 1-78
+courses/ai-agents-and-workflows/01-getting-started/lesson.md
+  s_f4069d7ee81cda::t_9fe40b1e819c30 31
+  s_f4069d7ee81cda::t_ceee4eb0cfe13d 1-30,32-61
+courses/ai-agents-and-workflows/03-build-options/lesson.md
+  s_f4069d7ee81cda::t_8dc21379b8782f 1-69
+courses/ai-agents-and-workflows/07-roundup/lesson.md
+  s_f4069d7ee81cda::t_01c5ec2c39719d 1-69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1da120b21d40e9346848fe1b1815b5fae7c386b3",
+  "prompts": {},
+  "sessions": {
+    "s_f4069d7ee81cda": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cb95-2233-76f2-aa24-97176557996b",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Ahmed Hamza <34632263+engsulta@users.noreply.github.com>"
+    }
+  }
+}
