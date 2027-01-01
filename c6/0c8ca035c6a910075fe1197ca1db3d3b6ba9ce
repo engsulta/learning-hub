@@ -1,0 +1,41 @@
+index.html
+  s_80aef52f9609cd::t_6f49253ea240b0 81
+topics.json
+  s_80aef52f9609cd::t_8dc8290dc6cac9 15
+trading/adam-khoo/options/01-what-is-an-option/index.html
+  s_80aef52f9609cd::t_a0eab135105db4 1-249
+trading/adam-khoo/options/01-what-is-an-option/lesson.md
+  s_80aef52f9609cd::t_560cf893f82e71 1-144
+trading/adam-khoo/options/02-can-i-get-paid-for-waiting/index.html
+  s_80aef52f9609cd::t_497a4b6fe98b9a 1-246
+trading/adam-khoo/options/02-can-i-get-paid-for-waiting/lesson.md
+  s_80aef52f9609cd::t_2a0095a5d855a8 1-141
+trading/adam-khoo/options/03-can-i-rent-out-my-shares/index.html
+  s_80aef52f9609cd::t_b6d8a2fedcad21 1-244
+trading/adam-khoo/options/03-can-i-rent-out-my-shares/lesson.md
+  s_80aef52f9609cd::t_81f8e6fe8f3f60 1-132
+trading/adam-khoo/options/04-how-can-a-78-percent-winner-lose/index.html
+  s_80aef52f9609cd::t_6c73c65fd2e65b 1-245
+trading/adam-khoo/options/04-how-can-a-78-percent-winner-lose/lesson.md
+  s_80aef52f9609cd::t_e2f25d5ed49115 1-128
+trading/adam-khoo/options/05-what-do-free-trades-and-insurance-cost/index.html
+  s_80aef52f9609cd::t_a696f9160fd9db 1-244
+trading/adam-khoo/options/05-what-do-free-trades-and-insurance-cost/lesson.md
+  s_80aef52f9609cd::t_c790c194eba8c1 1-160
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c60c8ca035c6a910075fe1197ca1db3d3b6ba9ce",
+  "prompts": {},
+  "sessions": {
+    "s_80aef52f9609cd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ab5d2743-4723-41c3-b980-227eac5b9faa",
+        "model": "unknown"
+      },
+      "human_author": "Ahmed Hamza <34632263+engsulta@users.noreply.github.com>"
+    }
+  }
+}
