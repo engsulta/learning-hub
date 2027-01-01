@@ -1,0 +1,49 @@
+index.html
+  s_b579f52326de3c::t_6057a6e0ca2161 81
+topics.json
+  s_80aef52f9609cd::t_8fd5dbf95dd205 14
+trading/adam-khoo/trading-and-risk/01-how-many-shares-do-i-buy/index.html
+  s_b579f52326de3c::t_2bb258d596f102 1-258
+trading/adam-khoo/trading-and-risk/01-how-many-shares-do-i-buy/lesson.md
+  s_b579f52326de3c::t_ec30933e001e46 1-168
+trading/adam-khoo/trading-and-risk/02-can-i-survive-a-losing-streak/index.html
+  s_b579f52326de3c::t_2af095efaad2a7 1-248
+trading/adam-khoo/trading-and-risk/02-can-i-survive-a-losing-streak/lesson.md
+  s_b579f52326de3c::t_fc1dca69f720ee 1-138
+trading/adam-khoo/trading-and-risk/03-where-do-i-admit-i-was-wrong/index.html
+  s_b579f52326de3c::t_a56892d23c87d2 1-249
+trading/adam-khoo/trading-and-risk/03-where-do-i-admit-i-was-wrong/lesson.md
+  s_b579f52326de3c::t_40987be7002c7c 1-143
+trading/adam-khoo/trading-and-risk/04-when-do-i-take-the-profit/index.html
+  s_b579f52326de3c::t_c40281c3eab56f 1-251
+trading/adam-khoo/trading-and-risk/04-when-do-i-take-the-profit/lesson.md
+  s_b579f52326de3c::t_259ba423db859d 1-152
+trading/adam-khoo/trading-and-risk/05-is-trading-worth-my-time/index.html
+  s_b579f52326de3c::t_54fc3c3b15e463 1-247
+trading/adam-khoo/trading-and-risk/05-is-trading-worth-my-time/lesson.md
+  s_b579f52326de3c::t_a86b75747290c4 1-148
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "284ffb57c125dbf5b7b6bf94ceebed0371117783",
+  "prompts": {},
+  "sessions": {
+    "s_80aef52f9609cd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ab5d2743-4723-41c3-b980-227eac5b9faa",
+        "model": "unknown"
+      },
+      "human_author": "Ahmed Hamza <34632263+engsulta@users.noreply.github.com>"
+    },
+    "s_b579f52326de3c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3c4100a3-b3a8-4d53-bbc8-129cde7ae857",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Ahmed Hamza <34632263+engsulta@users.noreply.github.com>"
+    }
+  }
+}
