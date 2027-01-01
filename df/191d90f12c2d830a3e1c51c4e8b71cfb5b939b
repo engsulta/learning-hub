@@ -1,0 +1,57 @@
+index.html
+  s_f4069d7ee81cda::t_4a9699fb47e33d 81
+topics.json
+  s_80aef52f9609cd::t_70b811f8bf8141 13
+trading/adam-khoo/charts-and-entries/01-which-way-is-it-going/index.html
+  s_b579f52326de3c::t_f266a8f34b4a4b 1-251
+trading/adam-khoo/charts-and-entries/01-which-way-is-it-going/lesson.md
+  s_80aef52f9609cd::t_94e75344c95ac3 1-121
+trading/adam-khoo/charts-and-entries/02-where-does-the-price-turn/index.html
+  s_b579f52326de3c::t_a6e59e776b9129 1-256
+trading/adam-khoo/charts-and-entries/02-where-does-the-price-turn/lesson.md
+  s_80aef52f9609cd::t_5d92524e819db3 1-125
+trading/adam-khoo/charts-and-entries/03-is-the-fall-over/index.html
+  s_b579f52326de3c::t_f8c307693eaed0 1-248
+trading/adam-khoo/charts-and-entries/03-is-the-fall-over/lesson.md
+  s_80aef52f9609cd::t_43c3f6fc83a7ba 1-116
+trading/adam-khoo/charts-and-entries/04-do-candles-tell-the-future/index.html
+  s_b579f52326de3c::t_3833b5f2ee75e6 1-250
+trading/adam-khoo/charts-and-entries/04-do-candles-tell-the-future/lesson.md
+  s_80aef52f9609cd::t_5aaff2bbea1ca1 1-121
+trading/adam-khoo/charts-and-entries/05-is-now-a-good-moment/index.html
+  s_b579f52326de3c::t_fe30d8aff4272b 1-257
+trading/adam-khoo/charts-and-entries/05-is-now-a-good-moment/lesson.md
+  s_80aef52f9609cd::t_17de1a278f92c7 1-166
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "df191d90f12c2d830a3e1c51c4e8b71cfb5b939b",
+  "prompts": {},
+  "sessions": {
+    "s_80aef52f9609cd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ab5d2743-4723-41c3-b980-227eac5b9faa",
+        "model": "unknown"
+      },
+      "human_author": "Ahmed Hamza <34632263+engsulta@users.noreply.github.com>"
+    },
+    "s_b579f52326de3c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3c4100a3-b3a8-4d53-bbc8-129cde7ae857",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Ahmed Hamza <34632263+engsulta@users.noreply.github.com>"
+    },
+    "s_f4069d7ee81cda": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cb95-2233-76f2-aa24-97176557996b",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Ahmed Hamza <34632263+engsulta@users.noreply.github.com>"
+    }
+  }
+}
