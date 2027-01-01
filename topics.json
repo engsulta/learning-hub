@@ -12,6 +12,7 @@
   {"id": "trading/adam-khoo/market-and-economy", "title": "2. Market and economy", "about": "Falls, interest rates, bubbles, headlines and forecasts"},
   {"id": "trading/adam-khoo/charts-and-entries", "title": "3. Charts and entries", "about": "Trends, support, reversals, candles and the moment to buy, tested with price data"},
   {"id": "trading/adam-khoo/trading-and-risk", "title": "4. Trading and risk", "about": "Position size, losing streaks, stops, targets, and whether trading is worth it"},
+  {"id": "trading/adam-khoo/options", "title": "5. Options", "about": "Calls and puts, being paid to wait, covered calls, high win rates, and the cost of insurance"},
   {"id": "courses", "title": "Courses", "about": "One folder per course"},
   {"id": "courses/ai-agents-and-workflows", "title": "AI Agents & Workflows – The Practical Guide", "about": "Seven section guides with diagrams, worked examples and quizzes"}
 ]
