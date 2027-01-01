@@ -28,7 +28,7 @@ Before deciding on tabs, inventory the section in syllabus order. Read every ful
 
 For each item write one short explanation of what changes, why it matters and how it connects to the previous step. Include setup, legacy boundaries and recap material. Cross-check demonstrations against the supplied code. Trace a value or a decision through the actual implementation, including a failure. Where narration and code differ, show the consequence.
 
-Only then group items by the questions a learner can now answer. Keep one HTML per section with as many coherent tabs as needed. Keep the [lecture map](references/format.md#lecture-maps) folded at the end of each tab for reference. Build the main explanation around a worked example that stands alone without the videos. Use the strongest small project snippets with file and line links where shareable. Label adaptations, original exercises and illustrative results. Explain input, behavior and observable output. Keep secrets, private paths and raw transcripts out of public pages.
+Only then group items by the questions a learner can now answer. Keep one HTML per section with as many coherent tabs as needed. Give every tab a [source list](references/format.md#lecture-maps) with exact syllabus numbers, titles, video or reading labels, and verified direct links where available. The renderer places it before the explanation. Keep private tenant names out of public URLs. Distinguish the instructor’s demonstration, rules supplied in project files, and your own adaptations. Use direct scenarios without invented people or fabricated quotations. Build the main explanation around a worked example that stands alone without the videos. Use the strongest small project snippets with file and line links where shareable. Label adaptations, original exercises and illustrative results. Explain input, behavior and observable output. Keep secrets, private paths and raw transcripts out of public pages.
 
 Check coverage against the syllabus again after rendering. Test runnable examples offline, inspect diagrams and try narrow layouts. Report gaps and untested services. When a recurring teaching limitation appears, propose a concrete improvement and add a regression check when possible. Ask the user when a trade-off needs their judgment.
 
@@ -43,6 +43,12 @@ Decide these before writing:
 - **The two or three pictures** that make it click. Choose them with [drawing](references/drawing.md) before writing prose.
 
 Keep what helps someone understand and use the idea; trim filler and preserve demonstrations that teach a decision. A 40-minute video is usually a 5–8 minute lesson. If it holds two separate ideas, propose two lessons.
+
+### Teach code as it evolves
+
+For implementation lessons use `## Code walkthrough` directly after `## How it works`, before exercises. For a visual builder show the actual node settings, expressions and example data. Track the same example over consecutive lectures. Match versions to lecture numbers and files. Identify the limitation that prompted a change, show what stays and what changes in code, then trace one input through the new behavior. Keep unrelated project branches distinct.
+
+Make the page usable without opening the docs. When a lecture shows an API, include the relevant schema, request, representative returned object, parsing and dispatch, follow-up payload and final result as labeled code blocks. Distinguish exact excerpts, condensed versions and fixture data. Show the failure or no-action branch. Prefer a complete runnable version with offline input and observed output. For Python built in steps, use the `python+` and `complete` fences in [the format reference](references/format.md) so the copied file uses the same code as the walkthrough. Test the assembled program, including code copied from rendered HTML, and verify examples against the supplied snapshot and primary documentation.
 
 ## 3. Choose the topic
 

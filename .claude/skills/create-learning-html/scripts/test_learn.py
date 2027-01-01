@@ -87,11 +87,53 @@ class Case(unittest.TestCase):
     def test_lectures(self):
         src = LESSON.replace('Kind: note', 'Kind: course\nLectures: 7-8')
         src += '\n```lectures\n7 | Video | Input | Read it.\n8 | Reading | Output | Check it.\n```'
-        self.assertIn('What each lecture adds · 7–8', learn.render(self.lesson(src)))
+        self.assertIn('Source lectures · 7–8', learn.render(self.lesson(src)))
         self.fails(src.replace('8 | Reading', '7 | Reading'), 'exactly once')
         self.fails(src.replace('7-8', '7-9'), 'exactly once')
         self.fails(src.replace('Lectures: 7-8', ''), 'lecture range')
         self.fails(src.replace('7 | Video', '7 |'), 'takeaway')
+
+    def test_source_links_across_tabs(self):
+        head, part = LESSON.split('## The big idea')
+        head += 'Lectures: 1-3\nTab: First\n'
+        part = '## The big idea' + part
+        src = head + part + """```lectures
+1 | Video | [First](https://www.udemy.com/course/demo/learn/lecture/123#content)
+3 | Reading | Third | Notes
+```
+# Tab: Second
+""" + part + '```lectures\n2 | Video | Other\n```'
+        page = learn.render(self.lesson(src))
+        self.assertIn('Source lectures · 1, 3', page)
+        self.assertLess(page.index('Source lectures · 1'), page.index('<section id="idea"'))
+        self.assertIn('lecture/123#content" target="_blank"', page)
+        self.assertIn('Source lectures · 2', page)
+
+    def test_code_walkthrough(self):
+        src = LESSON.replace('## Check yourself', '## Code walkthrough\n```python\nprint(42)\n```\n## In practice\nRun it.\n## Check yourself')
+        page = learn.render(self.lesson(src))
+        self.assertIn('href="#code"', page)
+        self.assertLess(page.index('id="how"'), page.index('id="code"'))
+        self.assertLess(page.index('id="code"'), page.index('id="practice"'))
+        self.fails(src.replace('```python\nprint(42)\n```', 'Missing'), 'Show code')
+        self.fails(src.replace('## In practice', '## How it works'), 'out of order')
+
+    def test_program_assembly(self):
+        chunks = """```python+ demo.py Input
+x = 42
+```
+```text Output
+42
+```
+```python+ demo.py Display
+print(x)
+```
+"""
+        page = learn.render(self.lesson(LESSON + chunks + '```complete demo.py\n# end\n```'))
+        self.assertIn('Complete file · demo.py', page)
+        self.assertIn(learn.highlight('x = 42\n\nprint(x)\n\n# end', 'python'), page)
+        self.fails(LESSON + chunks, 'Missing complete')
+        self.fails(LESSON + '```complete demo.py\n```', 'No earlier parts')
 
     def test_tabs(self):
         head, sections = LESSON.split('## The big idea', 1)

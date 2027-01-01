@@ -20,10 +20,13 @@ Part: 3
 | --- | --- | --- |
 | `## The big idea` | The mental model. The problem, then the idea, linked to something familiar. | A drawing |
 | `## How it works` | The mechanism, step by step, under `###` headings. | A drawing |
+| `## Code walkthrough` | For technical lessons, continue the instructor’s example across versions. Show the code and values at each step. | A code block |
 | `## In practice` | Prefer a guided run with setup, input, command, expected output and interpretation. | |
 | `## Watch out` | Optional. Mistakes, limits and when not to use it. | |
 | `## Check yourself` | Legacy or explicitly requested only. Omit by default. | A quiz |
 | `## Keep this` | A cheat sheet: a short table or list, key links and timestamps, what to learn next. | |
+
+For a Python example built in steps, use fences labeled `python+ demo.py Step name` for the working parts in execution order. Finish with a `complete demo.py` fence, empty or containing the final driver or offline fixture. The renderer joins only those parts in this tab, with a copyable full file inside a disclosure. Use ordinary `python` fences for earlier snapshots, alternate versions and explanations so they stay out of the assembled file. Test the final file before sharing.
 
 ## Tabs
 
@@ -59,11 +62,11 @@ The hub shows it in a sandboxed frame, so storage and network calls that need th
 
 ## Lecture maps
 
-Use a header such as `Lectures: 26-65` for a numbered section. Spread the following blocks across the tabs. Each item must appear once across the whole lesson. Use the type from the syllabus and write the takeaway in your own words.
+Use a header such as `Lectures: 26-65` for a numbered section. Spread the following blocks across the tabs. Each item must appear once across the whole lesson. Use the exact title as a Markdown link. The final takeaway can be omitted for a source-only entry. The renderer combines the blocks for a tab above its first heading and keeps gaps in the numbering visible. For Udemy, use the public www.udemy.com host and the lecture ID from the selected lecture URL. The reader can switch the site to a Business account locally.
 
 ```lectures
-26 | Video | Scope | Run the summarizer locally so you can inspect every intermediate value.
-27 | Reading | Setup | The supplied project already pins its dependencies. Sync it before running the example.
+26 | Video | [Module Introduction](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51102811#content) | Run the summarizer locally so you can inspect every intermediate value.
+27 | Video | [Building Workflows: The Basics](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112827#content)
 ```
 
 The check verifies numbering, not comprehension. Compare the rows against your source notes and teach the important changes in the main text.

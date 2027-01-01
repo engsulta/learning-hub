@@ -1,0 +1,8 @@
+.lectures{margin-top:16px;border-color:var(--a)}
+.lectures summary{color:var(--a);align-items:center}
+.lectures p{max-width:none;padding:12px 18px;border-top:1px solid var(--rule)}
+.lectures strong{display:block;color:var(--ink)}
+.udemy-settings{border-top:1px solid var(--rule);padding:14px 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.udemy-settings input{padding:7px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:inherit;max-width:100%;width:210px}
+.udemy-settings small{width:100%;color:var(--soft);font-size:13px}
+@media print{.udemy-settings{display:none}}

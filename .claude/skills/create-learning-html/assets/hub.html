@@ -143,6 +143,15 @@ function show(){
  frame=make('iframe');frame.title=page.title;frame.allow='clipboard-write';
  frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals allow-forms');
  frame.src=url+'?tone='+root.dataset.tone;$('main').append(frame)}
+// Sandboxed lessons cannot persist their own Udemy site preference.
+addEventListener('message',event=>{
+ if(!frame || event.source!==frame.contentWindow || !here.startsWith('courses/'))return;
+ const key='learningHubUdemySite',host=event.data?.udemySite;
+ try{
+  if(event.data?.requestUdemySite===true)event.source.postMessage({udemySite:localStorage.getItem(key)},'*');
+  else if(typeof host==='string' && /^[a-z0-9][a-z0-9-]*\.udemy\.com$/.test(host))localStorage.setItem(key,host);
+ }catch{}
+});
 const phone=matchMedia('(max-width:820px)');
 $('menu').onclick=()=>document.body.classList.toggle(phone.matches?'drawer':'closed');
 $('shade').onclick=()=>document.body.classList.remove('drawer');

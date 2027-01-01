@@ -32,6 +32,7 @@ LEVELS = ('Beginner', 'Intermediate', 'Advanced')
 SECTIONS = {  # heading: (anchor, short label, required)
     'The big idea': ('idea', 'Idea', True),
     'How it works': ('how', 'How', True),
+    'Code walkthrough': ('code', 'Code', False),
     'In practice': ('practice', 'Practice', False),
     'Watch out': ('watch', 'Watch out', False),
     'Check yourself': ('check', 'Check', False),
@@ -97,13 +98,27 @@ def lecture_map(lines):
     rows, ids = [], []
     for line in lines:
         fields = [v.strip() for v in line.split(' | ', 3)]
-        need(len(fields) == 4 and all(fields) and re.fullmatch(r'[0-9]+', fields[0])
-             and fields[1] in ('Video', 'Reading'), 'Use number | Video or Reading | topic | takeaway')
-        number, kind, topic, takeaway = fields
+        need(len(fields) in (3, 4) and all(fields) and re.fullmatch(r'[0-9]+', fields[0])
+             and fields[1] in ('Video', 'Reading'), 'Use number | Video or Reading | topic | optional takeaway')
+        number, kind, topic = fields[:3]
         ids.append(int(number))
-        rows.append(f'<p data-lecture="{ids[-1]}"><strong>{ids[-1]} · {kind} · {inline(topic)}</strong><br>{inline(takeaway)}</p>')
-    span = str(ids[0]) if len(ids) == 1 else f'{min(ids)}–{max(ids)}'
-    return f'<details class="lectures"><summary>What each lecture adds · {span}</summary>{"".join(rows)}</details>'
+        note = inline(fields[3]) if len(fields) == 4 else ''
+        rows.append(f'<p data-lecture="{ids[-1]}"><strong>{ids[-1]} · {kind} · {inline(topic)}</strong>{note}</p>')
+    ranges = []
+    for n in sorted(ids):
+        if ranges and ranges[-1][1] == n - 1:
+            ranges[-1][1] = n
+        else:
+            ranges.append([n, n])
+    span = ', '.join(str(a) if a == b else f'{a}–{b}' for a, b in ranges)
+    settings = ''
+    if any('https://www.udemy.com/course/' in line for line in lines):
+        settings = ('<div class="udemy-settings"><label>Udemy site <input value="www.udemy.com" '
+                    'autocomplete="off" spellcheck="false"></label><button type="button">Update links</button>'
+                    '<small role="status">For Udemy Business, enter your organization’s site here. '
+                    'Clear the field to restore www.udemy.com.</small></div>')
+    return (f'<details class="lectures"><summary>Source lectures · {span}</summary>'
+            f'{settings}{"".join(rows)}</details>')
 
 
 def check_lectures(span, content):
@@ -155,7 +170,8 @@ BLOCK = re.compile(r'#{1,6} |```|\||!\[|[-*] |\d+\. |> ')
 
 
 def body(lines, folder, prefix='', count=0):
-    out, sections = [], []
+    out, sections, lectures = [], [], []
+    programs = {}
     lines = list(lines)
     while lines:
         line = lines.pop(0).rstrip()
@@ -181,7 +197,26 @@ def body(lines, folder, prefix='', count=0):
             lines.pop(0)
             count += 1
             try:
-                out.append(fence(line[3:].strip(), '\n'.join(code), count))
+                info = line[3:].strip()
+                if info.startswith(('python+ ', 'complete ')):
+                    mode, filename, *rest = info.split(maxsplit=2)
+                    need(re.fullmatch(r'[\w-]+\.py', filename), 'Name a Python file')
+                    if mode == 'python+':
+                        programs.setdefault(filename, []).append('\n'.join(code))
+                        label = filename + (' · ' + rest[0] if rest else '')
+                        out.append(fence('python ' + label, '\n'.join(code), count))
+                    else:
+                        need(filename in programs, 'No earlier parts for ' + filename)
+                        parts = programs.pop(filename)
+                        if code:
+                            parts.append('\n'.join(code))
+                        source = '\n\n'.join(parts)
+                        snippet = fence('python ' + filename, source, count)
+                        out.append(f'<details class="program"><summary>Complete file · {esc(filename)}</summary>{snippet}</details>')
+                elif info == 'lectures':
+                    lectures.extend(row for row in code if row.strip())
+                else:
+                    out.append(fence(line[3:].strip(), '\n'.join(code), count))
             except ValueError as e:
                 raise ValueError(f'{line.strip()} block "{(code or [""])[0][:50]}": {e}') from None
         elif line.startswith('|'):
@@ -216,15 +251,18 @@ def body(lines, folder, prefix='', count=0):
             while lines and lines[0].strip() and not BLOCK.match(lines[0]):
                 text.append(lines.pop(0).strip())
             out.append(f'<p>{inline(" ".join(text))}</p>')
+    need(not programs, 'Missing complete block for ' + ', '.join(programs))
     for name, (_, _, required) in SECTIONS.items():
         need(not required or name in sections, f'Missing section "## {name}"')
     content = ''.join(out) + '</section>'
     parts = dict(zip(sections, content.split('</section>')))
     for name in ('The big idea', 'How it works'):
         need('<figure' in parts[name], f'Draw something in "{name}": a flow, cycle, layers, drawing…')
+    if 'Code walkthrough' in parts:
+        need('class="snippet"' in parts['Code walkthrough'], 'Show code in the walkthrough')
     if 'Check yourself' in parts:
         need('class="quiz"' in parts['Check yourself'], 'Add a quiz block to "Check yourself"')
-    return content, sections
+    return (lecture_map(lectures) if lectures else '') + content, sections
 
 
 def panels(lines, folder, first):
@@ -244,7 +282,8 @@ def panels(lines, folder, first):
             content, sections = body(part, folder, prefix, i * 1000 if i > 1 else 0)
         except ValueError as e:
             raise ValueError(f'Tab "{name}": {e}' if len(groups) > 1 else str(e)) from None
-        minutes = max(1, round(len(re.sub(r'<svg.*?</svg>|<[^>]+>', ' ', content, flags=re.S).split()) / 200))
+        reading = re.sub(r'<details class="program">.*?</details>', '', content, flags=re.S)
+        minutes = max(1, round(len(re.sub(r'<svg.*?</svg>|<[^>]+>', ' ', reading, flags=re.S).split()) / 200))
         total += minutes
         links = ''.join(f'<a href="#{prefix}{SECTIONS[s][0]}">{SECTIONS[s][1]}</a>' for s in sections)
         nav = f'<nav aria-label="Lesson sections"><div>{links}</div></nav>'
@@ -288,6 +327,9 @@ def render(source):
     content, tabs, minutes = panels(lines, source.parent, meta.get('Tab', ''))
     check_lectures(meta.get('Lectures'), content)
     css = asset('theme.css') + asset('lesson.css')
+    if 'class="udemy-settings"' in content:
+        css += asset('udemy.css')
+        content += '<script>' + asset('udemy.js') + '</script>'
     if tabs.count('role="tab"') > 3:
         css += '.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr))}.tabs button{overflow-wrap:anywhere}'
     need(REPO in source.parents, f'Keep lessons inside {REPO}')
