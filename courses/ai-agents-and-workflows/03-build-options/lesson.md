@@ -7,6 +7,7 @@ Level: Beginner
 Tags: architecture, workflows, n8n, Python, SDK, hosting, agent design
 Series: AI Agents & Workflows
 Part: 3
+Lectures: 21-25
 Tab: How to build it
 
 ## The big idea
@@ -127,6 +128,12 @@ Why run the blank document test with a stand-in? | You can prove exactly how man
 - Compare the instructor's [visual workflow](https://github.com/mschwarzmueller/ai-agents-workflows-course/tree/main/code/basic-visual-ai-workflow) with the [Python implementation](https://github.com/mschwarzmueller/ai-agents-workflows-course/tree/main/code/basic-ai-workflow).
 - Next, keep the same four steps and move them off your laptop. Which assumptions break?
 
+```lectures
+21 | Video | [Module Introduction](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421911#content)
+22 | Video | [Options For Building Agents & Workflows](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421915#content)
+24 | Video | [Options When Building WITH Code](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421921#content)
+```
+
 # Tab: Who runs it?
 
 ## The big idea
@@ -235,6 +242,10 @@ Why might a server worker still depend on the phone? | Its model or its only cop
 - Lecture 23 asks who needs access, which data the program needs and where the work should run.
 - For a deeper mobile example, see [Your iOS App and a Hosted Agent](https://engsulta.github.io/learning-hub/#/ai/ios-app-to-hosted-agent).
 - A shared job can still be a fixed workflow. The final tab tests what would justify adding an agent.
+
+```lectures
+23 | Video | [WHO Builds It, WHERE Does It Run?](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421917#content)
+```
 
 # Tab: What to include
 
@@ -352,3 +363,7 @@ Both tools return inconclusive evidence. What should the second lookup trigger? 
 - Lecture 25 separates core model, instructions and tools from optional capabilities such as skill discovery and persistent memory.
 - Write down who builds it, where it runs, which data it needs, what the model can choose and how it stops.
 - Section 4 starts with the predictable part of this design. Build the workflow first and test it with a real document.
+
+```lectures
+25 | Video | [Choosing Your Agent Building Blocks](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421923#content)
+```

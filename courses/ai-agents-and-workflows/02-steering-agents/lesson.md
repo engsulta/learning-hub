@@ -7,6 +7,7 @@ Level: Beginner
 Tags: context engineering, tools, sandbox, AGENTS.md, skills, memory, approval
 Series: AI Agents & Workflows
 Part: 2
+Lectures: 12-20
 Tab: Steer the agent
 
 ## The big idea
@@ -128,6 +129,13 @@ Can a folder name in a prompt prevent writes outside that folder? | Only the hos
 - Check **access**, then **definitions**, then **procedure**. Compare models after those inputs are stable.
 - Next, make the correct calculation repeatable without pasting the whole procedure into every chat.
 
+```lectures
+12 | Video | [Module Introduction](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421879#content)
+13 | Video | [Three Main Ways For Controlling AI Agents You Should Know](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421881#content)
+14 | Video | [Managing Agent Tools & The Environment](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421883#content)
+15 | Video | [Choosing The Right Model](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421887#content)
+```
+
 # Tab: Instructions & skills
 
 ## The big idea
@@ -245,6 +253,12 @@ Why might a specialist ignore every skill folder? | Its harness may have no disc
 - Compare the [AGENTS.md convention](https://agents.md/) with the [Agent Skills specification](https://agentskills.io/specification).
 - This hub uses the same idea. A project rule points lesson authors to `create-learning-html`. That skill supplies the drawing format and the renderer turns the lesson into HTML.
 
+```lectures
+16 | Video | [Understanding Developer-provided System Instructions](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421891#content)
+17 | Video | [Providing Your Own Instructions & Understanding AGENTS.md / CLAUDE.md](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421895#content)
+18 | Video | [Understanding Agent Skills](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421899#content)
+```
+
 # Tab: Memory & approval
 
 ## The big idea
@@ -348,3 +362,8 @@ Can the assistant draft a response after a refusal? | Yes, if drafting is permit
 - Lecture 19 explains cross-session memory. Lecture 20 places human review between a model request and a tool invocation.
 - Before saving a fact, ask whether it will still be true in the next session. Before performing an action, check who can authorize it and what proves it succeeded.
 - When you build your own agent, these features become design choices. A narrow specialist may need a single lookup and no persistent memory at all.
+
+```lectures
+19 | Video | [Understanding Agent Memory](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421905#content)
+20 | Video | [Sometimes Important: Humans In The Loop](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421907#content)
+```

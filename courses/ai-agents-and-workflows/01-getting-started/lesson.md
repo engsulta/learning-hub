@@ -7,6 +7,7 @@ Level: Beginner
 Tags: agents, LLM, harness, tools, context engineering, workflows, iOS
 Series: AI Agents & Workflows
 Part: 1
+Lectures: 1-11
 Tab: What is an agent?
 
 ## The big idea
@@ -107,6 +108,14 @@ A note says “left at reception.” Can the agent guarantee the package is ther
 - **Goal** describes the outcome. **Tools** determine what the app can do. **Evidence** determines what the answer can claim.
 - Revisit lectures 1–5 for the CSV, specialist and hosting examples. Lecture 3 links to the [instructor's overview](https://aienhanced.dev/ai-agents).
 - In the next tab, follow the exact messages that carry one missing fact back to the model.
+
+```lectures
+1 | Video | [Welcome To The Course!](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51102529#content)
+2 | Video | [What Are AI Agents?](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51102819#content)
+3 | Reading | [What are Agents - A Quick Overview](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/58207219#content)
+4 | Video | [General vs Task-specific Agents](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51168467#content)
+5 | Video | [Where Agents Run](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51102825#content)
+```
 
 # Tab: Inside the loop
 
@@ -222,6 +231,13 @@ Why keep the tool request beside the result? | It identifies which operation and
 - Lectures 9–10 cover session context and the information the developer and user supply.
 - To see the same loop in code, open [Building Custom AI Agents](https://engsulta.github.io/learning-hub/#/ai/building-custom-agents).
 
+```lectures
+7 | Video | [AI Agent Harnesses, LLMs & Limitations](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421861#content)
+8 | Video | [How Agents Use Tools](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421863#content)
+9 | Video | [Understanding Session Context](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421867#content)
+10 | Video | [Core AI Agent Building Blocks - Overview](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421871#content)
+```
+
 # Tab: Workflow or agent?
 
 ## The big idea
@@ -330,3 +346,8 @@ What would justify replacing a working rule with an agent? | Real cases where ev
 - For a new feature, write down the input, required output and first decision you cannot specify in advance.
 - Lecture 11 compares workflows with agents. Lecture 6 points to the [course code and slides](https://github.com/mschwarzmueller/ai-agents-workflows-course).
 - Next, try [the hub's n8n walkthrough](https://engsulta.github.io/learning-hub/#/ai/n8n-agents-in-production) to see how a workflow can contain an agent.
+
+```lectures
+6 | Reading | [Course Resources & Join Our Community](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/53429527#content)
+11 | Video | [AI Agents vs AI Workflows](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421873#content)
+```

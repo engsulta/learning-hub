@@ -14,7 +14,7 @@ Tab: First workflow
 
 A **workflow** is a sequence of operations you choose in advance. The model handles the parts that need language understanding. Your code decides which input is valid, which operation runs next and whether the result can leave the system.
 
-In [Section 3](https://engsulta.github.io/learning-hub/#/courses/ai-agents-and-workflows/03-build-options) we designed a meeting summarizer. Now Mina gives it a file called `notes.md` containing just two sentences.
+In [Section 3](https://engsulta.github.io/learning-hub/#/courses/ai-agents-and-workflows/03-build-options) we designed a meeting summarizer. Now give it a file called `notes.md` containing just two sentences.
 
 > Friday proposed. Monday confirmed.
 
@@ -22,7 +22,7 @@ In this practice scenario, the app replies “The release is Friday.” Which st
 
 ```drawing
 Follow one file through n8n | Inspect the value on each connection. A filename, file bytes and readable text are three different inputs.
-step | Mina submits notes.md. The form places the uploaded bytes in a field named document.
+step | You submit notes.md. The form places the uploaded bytes in a field named document.
 step | The extractor reads that field as UTF-8. Its output field is called content.
 step | The prompt includes the value of content. The model sees both the proposed date and the later decision.
 step | The final node displays the generated words. Check whether the summary preserved the difference between proposed and confirmed.
@@ -149,25 +149,25 @@ A local workflow can still transmit its input to a remote model. Use synthetic n
 - Lecture 37 introduces the optional programming deep dive. Start with the next tab to see what the model node sends.
 
 ```lectures
-26 | Video | Scope | Build and inspect a local workflow first. Deployment would add problems unrelated to tracing the data.
-27 | Video | Trigger and steps | A form starts a run. Each node needs a usable value from the previous one.
-28 | Video | Who decides? | The builder fixes the route even when the model varies its wording. An agent can choose its next action.
-29 | Video | Visual setup | n8n Cloud hosts the editor for you. The local demo uses Node and a project-specific version managed by nvm.
-30 | Reading | Rebuild the example | The supplied PROMPT.txt describes the desired behavior. Compare a generated workflow with the included project using the same file.
-31 | Video | Local server | Install the locked dependencies, start n8n and set up local access. Closing the server terminal stops the editor.
-32 | Video | Minimal test | Connect a manual trigger to a model with credentials. Inspect the result before adding file handling.
-33 | Video | Real upload | Decode the binary document and map its text into the prompt. The last node must select the response text to display.
-34 | Video | Python alternative | Supply one file or inline text and inspect the saved summary. The interface changes while the task stays the same.
-35 | Video | Read the code | Follow main from source validation through the model call to the file write. A failure can leave an older file in place.
-36 | Video | When this fits | Use a workflow when the operations are predictable even if one operation needs language understanding.
-37 | Reading | Legacy boundary | The remaining deep dive is optional. Its older examples explain how the pieces work under the hood.
+26 | Video | [Module Introduction](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51102811#content) | Build and inspect a local workflow first. Deployment would add problems unrelated to tracing the data.
+27 | Video | [Building Workflows: The Basics](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112827#content) | A form starts a run. Each node needs a usable value from the previous one.
+28 | Video | [Workflows vs Agents](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112835#content) | The builder fixes the route even when the model varies its wording. An agent can choose its next action.
+29 | Video | [Building Workflows Visually with n8n](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112841#content) | n8n Cloud hosts the editor for you. The local demo uses Node and a project-specific version managed by nvm.
+30 | Reading | [Prompt your own workflow!](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57420643#content) | The supplied PROMPT.txt describes the desired behavior. Compare a generated workflow with the included project using the same file.
+31 | Video | [Running a Demo n8n Project Locally](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421931#content) | Install the locked dependencies, start n8n and set up local access. Closing the server terminal stops the editor.
+32 | Video | [Exploring n8n & Its Workflow Builder](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421937#content) | Connect a manual trigger to a model with credentials. Inspect the result before adding file handling.
+33 | Video | [Exploring & Understanding a Realistic Workflow](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421951#content) | Decode the binary document and map its text into the prompt. The last node must select the response text to display.
+34 | Video | [Onwards To A Code-based Solution!](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421953#content) | Supply one file or inline text and inspect the saved summary. The interface changes while the task stays the same.
+35 | Video | [Exploring & Understanding A Code-based Workflow](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421955#content) | Follow main from source validation through the model call to the file write. A failure can leave an older file in place.
+36 | Video | [Module Summary](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57421957#content) | Use a workflow when the operations are predictable even if one operation needs language understanding.
+37 | Reading | [LEGACY - PROGRAMMING DEEP DIVE](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/57420613#content) | The remaining deep dive is optional. Its older examples explain how the pieces work under the hood.
 ```
 
 # Tab: OpenAI SDK
 
 ## The big idea
 
-Mina enters `Friday proposed. Monday confirmed.` in a Python script. She wants a short X draft that mentions only the decision. Where does the instruction come from, and where does the text come back?
+Suppose you enter `Friday proposed. Monday confirmed.` in a Python script. You want a short X draft that mentions only the decision. Where does the instruction come from, and where does the text come back?
 
 The **OpenAI Responses API** is the HTTP service that receives a model request. The **Python SDK** is a library in your application. It turns Python arguments into that HTTP request and the returned JSON into a Python object. The n8n model node hid this exchange.
 
@@ -374,25 +374,25 @@ For example, 100 requests with 800 input tokens and 100 output tokens each use 0
 - Use `responses.create` for prose. The Invoices tab shows how `responses.parse` returns typed fields.
 
 ```lectures
-38 | Video | Tool choice | Python and the editor are conveniences. The HTTP exchange explains how to port the example to another language.
-39 | Video | Environment | Initialize a fresh project with uv init. In a supplied project sync the dependencies it already declares.
-40 | Video | API usage | Credentials identify the paying account. Monitor usage and alerts, and estimate input and output costs separately.
-41 | Video | First task | Turn a topic into one X post. A reusable function supplies the editorial instructions for each run.
-42 | Video | Request anatomy | Send a bearer credential in the header and the model and prompt as JSON. Include any history the task needs.
-43 | Video | Model choice | Compare drafts on the same topics. Spend more only if the quality gain justifies the cost.
-44 | Video | Prompt design | Set a writer role, delimit the topic and define observable constraints such as avoiding hashtags.
-45 | Video | Read the result | Decode JSON and locate the text inside nested output and content arrays. The demo assumes one text message.
-46 | Reading | API variations | Match the request and response examples to the endpoint and provider in use.
-47 | Reading | Code snapshots | Start at the matching project folder. Install its dependencies and configure credentials locally before trying a paid run.
-48 | Video | Documentation | Trace a suggested method back to its documented parameters and sample response before using it.
-49 | Video | SDK | Replace manual request construction and text traversal with a client call. Keep the same topic and prompt for comparison.
+38 | Video | [Understanding Our Development Environment](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112847#content) | Python and the editor are conveniences. The HTTP exchange explains how to port the example to another language.
+39 | Video | [Creating a New Python Project (using "uv")](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112857#content) | Initialize a fresh project with uv init. In a supplied project sync the dependencies it already declares.
+40 | Video | [OpenAI Setup & Pricing](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112863#content) | Credentials identify the paying account. Monitor usage and alerts, and estimate input and output costs separately.
+41 | Video | [Getting Started With A First Example Workflow](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112869#content) | Turn a topic into one X post. A reusable function supplies the editorial instructions for each run.
+42 | Video | [Preparing HTTP Requests For The OpenAI API](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112875#content) | Send a bearer credential in the header and the model and prompt as JSON. Include any history the task needs.
+43 | Video | [Choosing & Using a Model](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112877#content) | Compare drafts on the same topics. Spend more only if the quality gain justifies the cost.
+44 | Video | [Prompt Engineering](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112879#content) | Set a writer role, delimit the topic and define observable constraints such as avoiding hashtags.
+45 | Video | [Extracting & Using the LLM Response](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112887#content) | Decode JSON and locate the text inside nested output and content arrays. The demo assumes one text message.
+46 | Reading | [More on the OpenAI API & SDK](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51113103#content) | Match the request and response examples to the endpoint and provider in use.
+47 | Reading | [Code Deep Dives vs Provided Code Snippets](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51113091#content) | Start at the matching project folder. Install its dependencies and configure credentials locally before trying a paid run.
+48 | Video | [Use Those Docs!](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112891#content) | Trace a suggested method back to its documented parameters and sample response before using it.
+49 | Video | [Using The OpenAI Python SDK](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112895#content) | Replace manual request construction and text traversal with a client call. Keep the same topic and prompt for comparison.
 ```
 
 # Tab: Pipelines
 
 ## The big idea
 
-Mina now wants a release update for the team. She provides two older announcements and today's meeting notes. Those inputs have different jobs. Mixing them up can produce a polished update with the wrong date.
+Suppose you need a release update for the team. You provide two older announcements and today's meeting notes. Those inputs have different jobs. Mixing them up can produce a polished update with the wrong date.
 
 ```drawing
 Two inputs with different jobs | Yesterday’s examples control style. Today’s document supplies facts.
@@ -418,7 +418,7 @@ OpenAI’s [prompt engineering guide](https://developers.openai.com/api/docs/gui
 | --- | --- | --- |
 | Developer instruction | Use only confirmed facts | When editorial policy changes |
 | Style examples | Two past topic and post pairs | When the writing style changes |
-| Current input | Mina's meeting notes | Every run |
+| Current input | Today’s meeting notes | Every run |
 | Output requirement | One line, or a record with defined fields | When the next consumer changes |
 
 A role such as “release editor” gives context. A testable instruction like “If there is no confirmed date, say date pending” gives you a behavior to verify. Delimiters help distinguish the source from the instruction. They cannot enforce permissions.
@@ -501,11 +501,11 @@ The lecture shows a local extraction with some extra material. Judge whether it 
 - The program chooses the order even when three models participate. Section 5 explores what changes when the model chooses the next action.
 
 ```lectures
-50 | Video | Teach style | Pair past topics with desired posts. Test whether a fresh topic produces fewer generic phrases or unwanted hashtags.
-51 | Video | Dynamic examples | Load pairs from JSON and format each into the prompt. Editors can change the examples independently.
-52 | Video | Web pipeline | Replace the topic with a URL. Separate fetching, extraction, summarization and writing so each result can be checked.
-53 | Video | Naming | Some call each model step an agent. Here the program still determines which function runs next.
-54 | Video | Ollama | Keep the same pipeline and change the model adapter. Match context length and model size to the task and available memory.
+50 | Video | [Leveraging Few-Shot Prompting](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112899#content) | Pair past topics with desired posts. Test whether a fresh topic produces fewer generic phrases or unwanted hashtags.
+51 | Video | [Generating Prompts Dynamically With Dynamic Content](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112903#content) | Load pairs from JSON and format each into the prompt. Editors can change the examples independently.
+52 | Video | [Building Multi-Step & Multi-Model Workflows](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112905#content) | Replace the topic with a URL. Separate fetching, extraction, summarization and writing so each result can be checked.
+53 | Video | [Workflows vs Agentic Systems](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112909#content) | Some call each model step an agent. Here the program still determines which function runs next.
+54 | Video | [Using Locally Running Open Models via Ollama](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112911#content) | Keep the same pipeline and change the model adapter. Match context length and model size to the task and available memory.
 ```
 
 # Tab: Invoices
@@ -610,10 +610,10 @@ A request for plain CSV or Markdown can still produce commentary or code fences.
 - A structured field can also drive a decision. Next, a Boolean determines whether a writer revises a draft.
 
 ```lectures
-55 | Video | PDF to database | Collect PDFs, extract text locally and describe invoice fields with JSON Schema before storing records in SQLite.
-56 | Reading | Schema constraints | Check which schema features the chosen provider supports, including required fields and nested objects.
-57 | Video | Typed parsing | Express vendor and customer as nested Pydantic types. The SDK can return an Invoice the database code can read directly.
-58 | Reading | Plain formats | Ask for raw Markdown or CSV when text is the deliverable. Check for wrappers and malformed rows before using it.
+55 | Video | [Enforcing & Using Structured Outputs](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112913#content) | Collect PDFs, extract text locally and describe invoice fields with JSON Schema before storing records in SQLite.
+56 | Reading | [More On JSON Schemas & Structured Outputs](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51113191#content) | Check which schema features the chosen provider supports, including required fields and nested objects.
+57 | Video | [Structured Outputs via SDK & Pydantic](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112915#content) | Express vendor and customer as nested Pydantic types. The SDK can return an Invoice the database code can read directly.
+58 | Reading | [Using Prompt Engineering To Control Output](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51113253#content) | Ask for raw Markdown or CSV when text is the deliverable. Check for wrappers and malformed rows before using it.
 ```
 
 # Tab: Draft & revise
@@ -706,10 +706,10 @@ If you decide the thumbnail must contain the exact headline chosen by the social
 - Schedule independent jobs together after settling their shared input. Decide separately who can approve that input.
 
 ```lectures
-59 | Video | Article draft | Give the writer an outline for facts and prior posts for voice. Separate general instructions from this article’s input.
-60 | Video | Thumbnail | Use the article to request one image and decode the result to bytes. The demo’s wrong date shows why metadata needs review.
-61 | Video | Execution order | Identify dependencies before choosing sequence, conditional branches, repetition or parallel work.
-62 | Video | Control flow | A structured evaluation feeds the next revision. Once editing stops, the thumbnail and LinkedIn jobs can overlap.
+59 | Video | [Onwards To Another Example](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112921#content) | Give the writer an outline for facts and prior posts for voice. Separate general instructions from this article’s input.
+60 | Video | [Generating Images In a Workflow](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112927#content) | Use the article to request one image and decode the result to bytes. The demo’s wrong date shows why metadata needs review.
+61 | Video | [Controlling Workflow Execution with Control Flow Adjustments](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112933#content) | Identify dependencies before choosing sequence, conditional branches, repetition or parallel work.
+62 | Video | [Control Flow In Action](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112937#content) | A structured evaluation feeds the next revision. Once editing stops, the thumbnail and LinkedIn jobs can overlap.
 ```
 
 # Tab: Approval
@@ -838,7 +838,7 @@ The four inputs are independent examples. The first triggers revision. The third
 - Sketch the dependencies, label every exit and decide what proves success. Section 5 changes who can choose the next action.
 
 ```lectures
-63 | Video | Human review | Blank input preserves the evaluator’s decision. Acceptance or written feedback overrides it in opposite directions.
-64 | Video | Slack | Give the app access to the intended channel. Send a completion notice after saving the files and verify the response.
-65 | Reading | Risk review | Test for injected instructions, runaway cost, data exposure, invented facts, unsafe output and loss of oversight before enabling external actions.
+63 | Video | [Adding a "Human In The Loop"](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112945#content) | Blank input preserves the evaluator’s decision. Acceptance or written feedback overrides it in opposite directions.
+64 | Video | [Integrating External Services - Example: Slack](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51112949#content) | Give the app access to the intended channel. Send a completion notice after saving the files and verify the response.
+65 | Reading | [Important: Potential Problems & Security Risks](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51113317#content) | Test for injected instructions, runaway cost, data exposure, invented facts, unsafe output and loss of oversight before enabling external actions.
 ```

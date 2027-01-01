@@ -7,6 +7,7 @@ Level: Beginner
 Tags: practice, evaluation, project design
 Series: AI Agents & Workflows
 Part: 7
+Lectures: 113-114
 
 ## The big idea
 
@@ -67,3 +68,8 @@ Lecture 113 closes with practice. Use this checklist for your next experiment.
 - Save a normal input, an ambiguous input and a failure.
 - Compare a simple baseline with a model-assisted version.
 - Add a tool only when you can describe the evidence it supplies and how the run ends.
+
+```lectures
+113 | Video | [Course Roundup](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51168471#content)
+114 | Reading | [Bonus Lecture](https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/learn/lecture/51168473#content)
+```
