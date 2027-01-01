@@ -1,0 +1,23 @@
+index.html
+  s_f4069d7ee81cda::t_62baab044ce819 81
+courses/ai-agents-and-workflows/07-roundup/lesson.md
+  s_f4069d7ee81cda::t_43ca53dcb633d4 11,15-26,29,33,35-74,77-99,101-104,106-138,142-181,183-203,205-212,214,216,218-221,223,226,228-232,234,237
+courses/ai-agents-and-workflows/07-roundup/index.html
+  s_f4069d7ee81cda::t_43ca53dcb633d4 12,176-194,196-300
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3a5ab3c7507653aee0afc045b0ab943b18388386",
+  "prompts": {},
+  "sessions": {
+    "s_f4069d7ee81cda": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cb95-2233-76f2-aa24-97176557996b",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Ahmed Hamza <34632263+engsulta@users.noreply.github.com>"
+    }
+  }
+}
