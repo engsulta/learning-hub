@@ -1,0 +1,53 @@
+.claude/skills/create-learning-html/assets/udemy.js
+  s_f4069d7ee81cda::t_4b200302787cbc 1-2,4-14,16-25,27-30,32-33
+  s_f4069d7ee81cda::t_deaa79baf1a20f 3,15,26,31
+courses/ai-agents-and-workflows/05-building-agents/index.html
+  s_f4069d7ee81cda::t_a6de557640d57e 12,176-178,186-197,199,210-246,258,262-279,281-296,305-312,321-405,408-489,491-496,515,523-559,567,578-630,639,651-707,717
+  s_f4069d7ee81cda::t_5b6845f6957f72 4-5,9,13,172,179-185,198,200-209,247-248,250-257,259-261,297-304,313-320,497-514,516-522,560-566,568-570,572-573,575-577,631-638,640-650,708-716
+  s_f4069d7ee81cda::t_deaa79baf1a20f 719,731,742,747
+  s_f4069d7ee81cda::t_44c144da94b591 164-171,718,720-730,732-741,743-746,748-750
+  s_f4069d7ee81cda::t_5807434859bc9d 249,280,406-407,571,574
+courses/ai-agents-and-workflows/05-building-agents/lesson.md
+  s_f4069d7ee81cda::t_a6de557640d57e 62-112,224-227,229-300,303,386-394,396,398,400,402-428,430-445,448-456,474-482,484-488,491,508-514,517-562,564-629,631,633-640,642-648,650,654,656,663-690,692-703,706,708,710,712,823-838,840-897,999-1093,1227-1336
+  s_f4069d7ee81cda::t_5b6845f6957f72 1-3,7,10-11,16,18-61,113-128,130-140,148-195,197-223,228,305-317,319-346,351-373,377-385,395,397,399,459-473,483,489-490,493-504,506,563,714-717,719-732,735-750,753-756,763-767,770,772-822,839,898-933,937-964,966-975,978-998,1094-1130,1135-1140,1142-1203,1218-1226,1338-1372,1380
+  s_f4069d7ee81cda::t_5807434859bc9d 129,318,401,429,446-447,457-458,658-662,965,976-977,1204-1217
+  s_f4069d7ee81cda::t_44c144da94b591 15,17,141-147,347-350,757-762,768-769,771,934-936,1131-1134,1141,1373-1379
+  s_f4069d7ee81cda::t_5f8f8d064d81b9 1337
+.claude/skills/create-learning-html/SKILL.md
+  s_f4069d7ee81cda::t_311cad99b06538 47-50,52
+  s_f4069d7ee81cda::t_890499bbc008bc 51
+  s_f4069d7ee81cda::t_deaa79baf1a20f 31
+.claude/skills/create-learning-html/scripts/test_learn.py
+  s_f4069d7ee81cda::t_311cad99b06538 112-120
+  s_f4069d7ee81cda::t_4b200302787cbc 90
+  s_f4069d7ee81cda::t_b0a5d7d6fa4556 121-137
+  s_f4069d7ee81cda::t_deaa79baf1a20f 96-111
+.claude/skills/create-learning-html/scripts/learn.py
+  s_f4069d7ee81cda::t_b0a5d7d6fa4556 174,200-216,254,285-286
+  s_f4069d7ee81cda::t_311cad99b06538 35,261-262
+  s_f4069d7ee81cda::t_4b200302787cbc 101-103,105-121,173,217-219,265,330-332
+.claude/skills/create-learning-html/assets/udemy.css
+  s_f4069d7ee81cda::t_4b200302787cbc 1-8
+.claude/skills/create-learning-html/assets/hub.html
+  s_f4069d7ee81cda::t_4b200302787cbc 146-154
+.claude/skills/create-learning-html/references/format.md
+  s_f4069d7ee81cda::t_deaa79baf1a20f 65,68-69
+  s_f4069d7ee81cda::t_311cad99b06538 23
+  s_f4069d7ee81cda::t_b0a5d7d6fa4556 29-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f99690f248a5f2d3cdfd9771a78af777e428e520",
+  "prompts": {},
+  "sessions": {
+    "s_f4069d7ee81cda": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cb95-2233-76f2-aa24-97176557996b",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Ahmed Hamza <34632263+engsulta@users.noreply.github.com>"
+    }
+  }
+}
