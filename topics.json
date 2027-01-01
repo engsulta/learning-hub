@@ -11,6 +11,7 @@
   {"id": "trading/adam-khoo/fundamental-analysis", "title": "1. Fundamental analysis", "about": "Is it a good business, what is it worth, and when do you sell?"},
   {"id": "trading/adam-khoo/market-and-economy", "title": "2. Market and economy", "about": "Falls, interest rates, bubbles, headlines and forecasts"},
   {"id": "trading/adam-khoo/charts-and-entries", "title": "3. Charts and entries", "about": "Trends, support, reversals, candles and the moment to buy, tested with price data"},
+  {"id": "trading/adam-khoo/trading-and-risk", "title": "4. Trading and risk", "about": "Position size, losing streaks, stops, targets, and whether trading is worth it"},
   {"id": "courses", "title": "Courses", "about": "One folder per course"},
   {"id": "courses/ai-agents-and-workflows", "title": "AI Agents & Workflows – The Practical Guide", "about": "Seven section guides with diagrams, worked examples and quizzes"}
 ]
